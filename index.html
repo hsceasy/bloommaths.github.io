@@ -79,8 +79,8 @@ color:var(--accent)!important;
 .hero{
 display:block;
 position:relative;
-min-height:430px;
-padding:86px 210px 75px 0;
+min-height:0;
+padding:30px 210px 30px 0;
 isolation:isolate;
 }
 .hero>div:first-child{
@@ -101,14 +101,15 @@ max-width:780px;
 font-size:clamp(42px,5vw,68px);
 letter-spacing:-2.7px;
 line-height:1.12;
-margin:20px 0;
+margin:12px 0 16px;
 }
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{
 font-size:18px;
 line-height:1.75;
 color:var(--muted);
-max-width:580px;
+max-width:650px;
+  margin:0;
 }
 .actions{
 display:flex;
@@ -135,8 +136,8 @@ border:1px solid #ddd;
 .floral-corner{
 position:absolute;
 right:0;
-top:16px;
-width:230px;
+top:8px;
+width:210px;
 opacity:.78;
 pointer-events:none;
 z-index:0;
@@ -147,6 +148,8 @@ border-top:1px solid #f0e1d7;
 padding:42px 0 75px;
 scroll-margin-top:25px;
 }
+#curricula{padding-top:26px}
+#curricula > p{margin-bottom:18px}
 .section h2{
 font-size:30px;
 letter-spacing:-1px;
@@ -363,7 +366,7 @@ font-size:13px;
 }
 .links .pill{padding:9px 13px}
 .hero{
-padding:64px 0 48px;
+padding:30px 0 26px;
 min-height:0;
 }
 .floral-corner{
@@ -482,10 +485,7 @@ title="@viorosamaths">
 <h1>Maths made <em>clearer.</em><br/>Confidence made stronger.</h1>
 <p>Free, interactive maths practice tailored to what you learn at school. Find your curriculum, discover your strengths, and grow at your own pace.</p>
 
-<div class="actions">
-<a class="btn" href="#curricula">Explore curricula</a>
-<a class="btn alt" href="nsw.html">Try a maths challenge</a>
-</div>
+
 </div>
 
 <div aria-hidden="true" class="floral-corner">
@@ -535,11 +535,11 @@ title="@viorosamaths">
 <a href="nsw.html">Explore NSW →</a>
 </article>
 
-<article class="card coming">
+<article class="card">
 <div class="flag">🇨🇦</div>
-<h3>Canada · Ontario</h3>
-<p>Course-aligned practice for Ontario students. Curriculum mapping in development.</p>
-<span></span>
+<h3>Canada</h3>
+<p>Ontario and British Columbia · Grade 7. Preview our new learning pathways while resources are in development.</p>
+<a href="canada.html">Explore Canada →</a>
 </article>
 
 <article class="card coming">
