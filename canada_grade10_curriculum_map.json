@@ -1,0 +1,19 @@
+{
+  "ontario": {
+    "systems": "Graphical solutions|Substitution|Elimination|No or infinitely many solutions|Modelling with systems",
+    "analytic": "Slope and line equations|Midpoint|Distance formula|Parallel and perpendicular lines|Triangle and quadrilateral proofs|Circle equations centred at the origin|Perpendicular bisectors and distance to a line",
+    "quadratics": "Second differences|Parabola features|Vertex form and transformations|Quadratic versus exponential patterns|Modelling and optimisation|Investigating quadratic data and exponent patterns",
+    "factoring": "Expanding binomials|Common factors|Factoring trinomials|Difference of squares|Solving by factoring|Completing the square|Quadratic formula|Interpreting roots",
+    "trig": "Similarity and congruence|Right triangle ratios|Missing sides and angles|Indirect measurement|Sine law|Cosine law|Acute triangle applications|Similarity in indirect measurement"
+  },
+  "bc": {
+    "powers": "Prime factorization|GCF and LCM|Integer exponents|Negative exponents|Order of operations|Variable bases|Radicals (extension)",
+    "polynomials": "Distributive property|Area models|Products of binomials|Products involving trinomials",
+    "factoring": "Greatest common factor|Monic trinomials|Difference of squares|Checking by expansion",
+    "functions": "Relations and functions|Domain and range|Function notation|Graphs and contexts",
+    "linear": "Slope|Slope-intercept form|Point-slope form|General form|Parallel and perpendicular lines|Horizontal and vertical lines|Arithmetic sequences|General term",
+    "systems": "Graphing|Inspection|Substitution|Elimination|Interpreting solutions|Applications",
+    "trig": "Primary ratios|Missing sides|Missing angles|Pythagorean theorem|Indirect measurement",
+    "finance": "Types of income|Hourly wages and salary|Gross pay|Income tax and deductions|Net pay|Comparing pay statements"
+  }
+}
