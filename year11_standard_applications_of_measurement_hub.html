@@ -156,4 +156,25 @@ const vmExamMCQ=[{"question": "A running track is 1.35 km long. Mia completes 4 
 const vmExamHost=document.getElementById('exam-list');const examPicker=document.getElementById('exam-skill');examPicker.replaceChildren(new Option('All skills','All'));[...new Set(vmExamMCQ.map(q=>q.category))].forEach(c=>examPicker.add(new Option(c,c)));function vmExamGenerate(){const f=document.getElementById('exam-skill').value;const pool=vmExamMCQ.filter(q=>f==='All'||q.category===f);quiz(vmExamHost,shuffle(pool).slice(0,Number(document.getElementById('vm-ex-count').value)),false)}document.getElementById('exam-new').onclick=vmExamGenerate;document.getElementById('exam-skill').onchange=vmExamGenerate;vmExamGenerate();
 function decorate(){for(const card of document.querySelectorAll('#practice .question[data-q],#skills .question[data-q],#exam .question[data-q]')){if(card.querySelector('.p3-flag'))continue;let b=document.createElement('button');b.type='button';b.className='btn p3-flag';b.textContent='Mark for revision';b.onclick=()=>{let question=card.querySelector('p')?.textContent||card.dataset.q, answer=card.querySelector('.answer')?.textContent||'Review the worked solution in the question bank.';saved['written:'+question]={question,answer};persist();b.textContent='Saved for revision'};card.append(b)}}
 for(const id of [practice.id,'exam'])new MutationObserver(decorate).observe(document.getElementById(id),{childList:true,subtree:true});decorate();drawReview();
-})();</script></body></html>
+})();</script><style id="vm-y11-exam-layout-fix">
+/* Scoped to exam practice only. */
+:is(#exam-list,#examcontent,#wf-bank,#wf-test){background:transparent!important;min-width:0}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) :is(.question,.concept-inner,.sq-card,.exam-card,fieldset){box-sizing:border-box;background:#e4edf3!important;border:1px solid #c6d7e1!important;border-radius:14px!important;padding:22px!important;margin:0 0 18px!important;min-width:0;box-shadow:none!important;color:#51434c!important}
+:is(#exam-list,#examcontent) fieldset{position:relative;padding-top:18px!important}
+:is(#exam-list,#examcontent) fieldset>legend{float:left;width:100%;box-sizing:border-box;padding:0!important;margin:0 0 14px!important;background:transparent!important;color:#51434c!important;font-size:1.08rem!important;font-weight:700!important;line-height:1.5!important;white-space:normal}
+:is(#exam-list,#examcontent) fieldset>legend+*{clear:both}
+:is(#wf-bank,#wf-test) :is(.concept-inner,.sq-card)>h3{font-size:1.08rem!important;line-height:1.5!important;color:#51434c!important;margin:0 0 14px!important;font-weight:700!important}
+:is(#wf-bank,#wf-test) .sq-card>p:not(.meta){font-weight:650;margin:0 0 14px!important}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) :is(label,.opt,.vm-mcq-option){background:transparent!important;border:1px solid transparent!important;border-radius:7px!important;display:flex!important;align-items:baseline;gap:10px;padding:7px 4px!important;margin:2px 0!important;color:#51434c!important;line-height:1.5!important;font-weight:400!important;box-shadow:none!important}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) label:has(input[type=radio]){cursor:pointer}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) label:has(input:checked){background:transparent!important;border-color:#7892a3!important}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) input[type=radio]{appearance:none!important;flex:0 0 16px;width:16px;height:16px;border:1.5px solid #7892a3!important;border-radius:50%;background:transparent!important;margin:0!important;align-self:center}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) input[type=radio]:checked{box-shadow:inset 0 0 0 3px #e4edf3;background:#526c7c!important}
+:is(#wf-bank,#wf-test) label:not(:has(input))::before{content:counter(vm-option,upper-alpha) ".";counter-increment:vm-option;font-weight:600;min-width:1.3em}
+:is(#wf-bank,#wf-test) .concept-inner{counter-reset:vm-option}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) :is(details,.answer,.feedback,.p3-feedback){background:transparent!important;border-color:#b9ccd8!important;color:#51434c!important;box-shadow:none!important}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) details{margin-top:14px!important;padding:10px 0 0!important;border:0!important;border-top:1px solid #b9ccd8!important}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) summary{background:transparent!important;color:#526c7c!important;font-weight:600!important;cursor:pointer}
+:is(#exam-list,#examcontent,#wf-bank,#wf-test) [hidden]{display:none!important}
+@media(max-width:650px){:is(#exam-list,#examcontent,#wf-bank,#wf-test) :is(.question,.concept-inner,.sq-card,.exam-card,fieldset){padding:15px!important}}
+</style></body></html>
