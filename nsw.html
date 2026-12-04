@@ -607,6 +607,11 @@ body.stage4-view main>header{display:none}body.stage4-view .brand-nav{margin-bot
     renderTab('s5','diagnostic');
     renderTab('s5','y'+(nav.stage === '5' ? nav.year : '9'));
     if(nav.stage) renderStage(nav.stage); else renderHome();
+    const backLink = document.querySelector('.brand-nav .home-link');
+    if (backLink) {
+      backLink.setAttribute('href', nav.stage ? 'nsw.html' : 'australia.html');
+      backLink.textContent = nav.stage ? '← NSW' : '← Australia';
+    }
     document.body.classList.toggle("nsw-year-home", !nav.stage);
     document.body.classList.toggle('stage4-view',nav.stage === '4');
     document.body.classList.toggle('stage5-course-view',nav.stage === '5' && nav.tab === 'learning');
