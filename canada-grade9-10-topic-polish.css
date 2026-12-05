@@ -31,3 +31,8 @@ body main .v7topicgrid>a.g9-topic:nth-child(4n+4),body main a.tile[href*="_hub.h
 body main .v7topicgrid>a.g9-topic:hover,body main a.tile[href*="_hub.html"]:hover{transform:translateY(-2px);border-color:#ad8299!important}
 body main a.g9-topic[href="ontario_eqao.html"]{background:linear-gradient(110deg,#eadff3,#f6e3e9)!important;border:1px solid #d6bfdc!important;border-radius:18px!important;min-height:100px;box-shadow:none!important;display:flex;align-items:center;gap:18px}
 .eqao-card-copy{display:flex;flex-direction:column;gap:5px}.eqao-card-copy small{font-weight:400;color:#685563}.eqao-card-arrow{margin-left:auto;font-size:1.5rem;color:#896580}
+
+/* BC landing cards and topic navigation */
+body.bc-pastel-fix a.g9-topic,body.bc-pastel-fix a.tile[href*="_hub.html"]{background:var(--topic-pastel,#f5e5ec)!important;border-color:#dfcfd9!important;box-shadow:none!important} 
+body.bc-pastel-fix .growth-center,body.bc-pastel-fix .growth-layout,body.bc-pastel-fix .ca-tabs,body.bc-pastel-fix .y8tabs{background:transparent!important;border:0!important;box-shadow:none!important} 
+body.bc-pastel-fix .ca-tabs button,body.bc-pastel-fix .y8tabs button{background:var(--tab-colour,#f2e7ef)!important} 
