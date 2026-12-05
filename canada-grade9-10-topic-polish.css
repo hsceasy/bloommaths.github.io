@@ -1,0 +1,12 @@
+/* Scoped to Canadian Grade 9–10 topic hubs. */
+.ca910-terms{background:#f1e6ef!important;border:1px solid #e3d2df!important;border-radius:14px;padding:14px!important;margin:12px 0 18px!important;box-shadow:none!important}.ca910-terms dl{display:block!important;margin:12px 0}.ca910-terms dt{display:block!important;font-weight:750!important;margin:10px 0 3px}.ca910-terms dd{display:block!important;margin:0 0 10px!important}.ca-g9-nsw [data-panel="1"] fieldset,.ca30-hub #diagnostic fieldset{display:block;min-width:0;box-sizing:border-box;background:#e5edf5!important;border:1px solid #cbdce9!important;border-radius:14px;padding:18px!important;margin:16px 0!important;overflow-wrap:anywhere}.ca910-question-heading{font-weight:750;color:#50404b;margin:0 0 12px;line-height:1.5}.ca-g9-nsw [data-panel="1"] fieldset label,.ca30-hub #diagnostic fieldset label{max-width:100%;box-sizing:border-box}.ca30-hub #notes,.ca-g9-nsw [data-panel="0"]>article{background:#f7eaf0!important}.ca30-hub #diagnostic,.ca-g9-nsw [data-panel="1"]>article{background:#edf3f8!important}.ca30-hub #practice,.ca-g9-nsw [data-panel="2"]>article{background:#edf3e8!important}.ca30-hub #test,.ca-g9-nsw [data-panel="3"]>article{background:#f1eaf6!important}
+
+/* Readable mathematics and responsive assessment diagrams. */
+.ca30-hub .ca26-frac,.ca-g9-nsw .ca26-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .16em;white-space:nowrap;font-variant-numeric:lining-nums}
+.ca30-hub .ca26-frac>span:first-child,.ca-g9-nsw .ca26-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em .08em}
+.ca30-hub .ca26-frac>span:last-child,.ca-g9-nsw .ca26-frac>span:last-child{padding:.08em .2em 0}
+.ca30-hub .ca10-question{min-width:0;box-sizing:border-box;line-height:1.65;overflow-wrap:anywhere}
+.ca30-hub .ca10-question label{line-height:1.6;max-width:100%;box-sizing:border-box}
+.ca30-hub .ca10-question svg,.ca30-hub .ca26-visual svg,.ca-g9-nsw .ca26-visual svg{display:block;max-width:100%;height:auto;margin:12px auto;overflow:visible}
+.ca30-hub .ca26-visual,.ca-g9-nsw .ca26-visual{max-width:100%;margin:16px 0;box-sizing:border-box}
+.ca30-hub .ca26-visual figcaption,.ca-g9-nsw .ca26-visual figcaption{line-height:1.5;text-align:center}
