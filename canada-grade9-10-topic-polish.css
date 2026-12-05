@@ -10,3 +10,24 @@
 .ca30-hub .ca10-question svg,.ca30-hub .ca26-visual svg,.ca-g9-nsw .ca26-visual svg{display:block;max-width:100%;height:auto;margin:12px auto;overflow:visible}
 .ca30-hub .ca26-visual,.ca-g9-nsw .ca26-visual{max-width:100%;margin:16px 0;box-sizing:border-box}
 .ca30-hub .ca26-visual figcaption,.ca-g9-nsw .ca26-visual figcaption{line-height:1.5;text-align:center}
+
+/* Viorosa pastel refresh: remove redundant outer shells, retain coloured learning panels. */
+body.ca-g9-nsw .growth-layout,body.ca-g9-nsw .growth-center,body.ca-g9-nsw .growth-center>section,body.ca-g9-nsw .ca-tabs,body.ca30-hub main.wrap,body.ca30-hub .y8tabs{background:transparent!important;border:0!important;box-shadow:none!important}
+body.ca-g9-nsw .growth-center>section{padding:0!important;margin:18px 0!important}
+body.ca-g9-nsw .growth-center>section>article{margin:0!important;padding:clamp(16px,3vw,28px)!important;border-radius:18px!important;box-shadow:none!important}
+body.ca30-hub main>section.panel{box-shadow:none!important;border:1px solid #e2d5df!important;border-radius:18px!important}
+body.ca-g9-nsw .ca-tabs button,body.ca30-hub .y8tabs button{background:var(--tab-colour,#f2e7ef)!important;color:#594452!important;border:1px solid #d9cbd6!important;box-shadow:none!important}
+.ca-tabs button[data-tab="1"],.y8tabs button[data-section="diagnostic"]{--tab-colour:#e5edf5}
+.ca-tabs button[data-tab="0"],.y8tabs button[data-section="notes"]{--tab-colour:#f5e3eb}
+.ca-tabs button[data-tab="2"],.y8tabs button[data-section="practice"]{--tab-colour:#e5eddf}
+.ca-tabs button[data-tab="3"],.y8tabs button[data-section="test"]{--tab-colour:#eee5f5}
+body.ca-g9-nsw .ca-tabs button[aria-selected="true"],body.ca30-hub .y8tabs button[aria-selected="true"]{outline:2px solid #9c7189;outline-offset:-3px}
+body.ca-g9-nsw [data-panel="1"] fieldset label,body.ca30-hub #diagnostic fieldset label{background:#f0f5f9!important;border-color:#cbdce9!important}
+/* Course landing cards only; no shared styles outside grades 9–10. */
+body main .v7topicgrid>a.g9-topic,body main a.tile[href*="_hub.html"]{background:var(--topic-pastel,#f5e5ec)!important;border:1px solid #dfcfd9!important;box-shadow:none!important;color:#50404b!important;transition:transform .15s ease,border-color .15s ease}
+body main .v7topicgrid>a.g9-topic:nth-child(4n+2),body main a.tile[href*="_hub.html"]:nth-child(4n+2){--topic-pastel:#e9e3f3}
+body main .v7topicgrid>a.g9-topic:nth-child(4n+3),body main a.tile[href*="_hub.html"]:nth-child(4n+3){--topic-pastel:#e5eddf}
+body main .v7topicgrid>a.g9-topic:nth-child(4n+4),body main a.tile[href*="_hub.html"]:nth-child(4n+4){--topic-pastel:#f7e8d9}
+body main .v7topicgrid>a.g9-topic:hover,body main a.tile[href*="_hub.html"]:hover{transform:translateY(-2px);border-color:#ad8299!important}
+body main a.g9-topic[href="ontario_eqao.html"]{background:linear-gradient(110deg,#eadff3,#f6e3e9)!important;border:1px solid #d6bfdc!important;border-radius:18px!important;min-height:100px;box-shadow:none!important;display:flex;align-items:center;gap:18px}
+.eqao-card-copy{display:flex;flex-direction:column;gap:5px}.eqao-card-copy small{font-weight:400;color:#685563}.eqao-card-arrow{margin-left:auto;font-size:1.5rem;color:#896580}
