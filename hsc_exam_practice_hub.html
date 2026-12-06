@@ -70,4 +70,20 @@ const years=[2026,2025,2024,2023,2022,2021,2020,2019];if(course==='advanced')yea
 document.getElementById('officialCards').innerHTML=years.map(y=>card(`${y} HSC Exam Pack`,`${c.name}: official exam paper, marking guidelines and any published feedback.`,[{label:'Open NESA exam pack',url:`${c.nesa}/${y}`}])).join('')+card('All available exam years','Browse the official collection and choose another year.',[{label:'Browse NESA archive',url:c.nesa,style:'teal'}]);
 document.getElementById('trialCards').innerHTML=card('THSC Online — Trial Papers',`Browse the THSC Online Year 12 collection and select ${course==='advanced'?'Maths Advanced (2U)':'Standard Maths'}. Use the site search to narrow by school or year.`,[{label:'Open THSC Online',url:thsc,style:'alt'}])+card('Finding the right paper','Use the THSC Online search for your course, school and year. Check that the syllabus and level match your class.',[{label:'Search trial archive',url:thsc,style:'teal'}]);}
 document.querySelectorAll('[data-course]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.course)));render('standard2');
-</script></body></html>
+</script></body><style id="viorosa-cream-canvas">
+/* Viorosa: cream canvas, pastel active learning sections */
+html body{background:#fffcf7!important;background-image:none!important}
+body .hero,body .ca30-hero{background:#fffcf7!important;background-image:none!important}
+body .vic-hub,body .growth-center,body .growth-rail{background:transparent!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button{background:#fffcf7!important;background-image:none!important;color:#50404b!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button:is([aria-selected=true],[aria-pressed=true],[aria-expanded=true]){background:var(--vm-section,#f6e2e9)!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,section.panel[id=diagnostic],section.panel[id=notes],section.panel[id=practice],section.panel[id=test],.vic-hub>details.hub-section){background:var(--vm-section,#f6e2e9)!important;background-image:none!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,.vic-hub>details.hub-section)>:is(article,.resource-block){background:transparent!important;box-shadow:none!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms):not([open]){background:#fffcf7!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms)[open]{background:#eee3f5!important}
+body :is(.vm-ca-idea,.g8-idea,.ca10-key,.vic-note-key,.vic-key){background:#f8dfe8!important}
+body :is(.vm-ca-worked,.g8-worked,.ca10-example,.vic-note-example,.vic-mini-lesson .example){background:#e4eddf!important}
+body :is(.vm-ca-try,.g8-try,.ca10-try,.vic-note-try,.vic-mini-lesson .practice){background:#f9edc9!important}
+body [hidden]{display:none!important}
+
+</style></html>
