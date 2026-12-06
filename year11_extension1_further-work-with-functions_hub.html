@@ -1544,4 +1544,20 @@ s=s.replace(/[ \t\u2009]*([=≤≥≠≈<>])[ \t\u2009]*/g,'\u2009$1\u2009').rep
 // Render parenthesised radicals with an overbar, only for balanced groups in a single text node.
 const f=document.createDocumentFragment();let last=0,changed=false;for(let i=0;i<s.length-1;i++){if(s[i]!=='√'||s[i+1]!=='(')continue;let depth=1,j=i+2;for(;j<s.length&&depth;j++){if(s[j]==='(')depth++;if(s[j]===')')depth--;}if(depth)continue;const body=s.slice(i+2,j-1);if(!body||body.includes('√'))continue;const el=document.createElement('span');el.className='vr-math-root';el.setAttribute('aria-label','square root of '+body);const sign=document.createElement('span');sign.className='vr-math-root-sign';sign.textContent='√';const b=document.createElement('span');b.className='vr-math-root-body';b.textContent=body;el.append(sign,b);f.append(s.slice(last,i),el);last=j;i=j-1;changed=true;}if(changed){f.append(s.slice(last));t.replaceWith(f);}else if(s!==t.data)t.data=s;}
 function scan(n){if(n.nodeType===3){process(n);return;}if(n.nodeType!==1||n.closest(excluded))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(process);}
-scan(document.body);new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')process(r.target);else for(const n of r.addedNodes)scan(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();</script><style id="vr-option-alignment">fieldset.surface label{align-items:center!important;gap:10px!important}fieldset.surface .vr-option-text{display:block;min-width:0;line-height:1.65}fieldset.surface .vr-stacked-frac{margin-inline:.06em;vertical-align:middle}fieldset.surface .vr-frac-top,fieldset.surface .vr-frac-bottom{padding-inline:.10em}</style></body></html>
+scan(document.body);new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')process(r.target);else for(const n of r.addedNodes)scan(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();</script><style id="vr-option-alignment">fieldset.surface label{align-items:center!important;gap:10px!important}fieldset.surface .vr-option-text{display:block;min-width:0;line-height:1.65}fieldset.surface .vr-stacked-frac{margin-inline:.06em;vertical-align:middle}fieldset.surface .vr-frac-top,fieldset.surface .vr-frac-bottom{padding-inline:.10em}</style></body><style id="viorosa-cream-canvas">
+/* Viorosa: cream canvas, pastel active learning sections */
+html body{background:#fffcf7!important;background-image:none!important}
+body .hero,body .ca30-hero{background:#fffcf7!important;background-image:none!important}
+body .vic-hub,body .growth-center,body .growth-rail{background:transparent!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button{background:#fffcf7!important;background-image:none!important;color:#50404b!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button:is([aria-selected=true],[aria-pressed=true],[aria-expanded=true]){background:var(--vm-section,#f6e2e9)!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,section.panel[id=diagnostic],section.panel[id=notes],section.panel[id=practice],section.panel[id=test],.vic-hub>details.hub-section){background:var(--vm-section,#f6e2e9)!important;background-image:none!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,.vic-hub>details.hub-section)>:is(article,.resource-block){background:transparent!important;box-shadow:none!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms):not([open]){background:#fffcf7!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms)[open]{background:#eee3f5!important}
+body :is(.vm-ca-idea,.g8-idea,.ca10-key,.vic-note-key,.vic-key){background:#f8dfe8!important}
+body :is(.vm-ca-worked,.g8-worked,.ca10-example,.vic-note-example,.vic-mini-lesson .example){background:#e4eddf!important}
+body :is(.vm-ca-try,.g8-try,.ca10-try,.vic-note-try,.vic-mini-lesson .practice){background:#f9edc9!important}
+body [hidden]{display:none!important}
+
+</style></html>
