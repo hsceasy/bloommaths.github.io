@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+
+<html lang="en-CA"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex" name="robots"/><title>Trigonometric identities and equations | Pre-calculus 12 | Viorosa Maths</title><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#fffcf7;color:#50404b;font:16px/1.65 system-ui,sans-serif}main,nav{max-width:1000px;margin:auto;padding:20px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #eadbd3}a{color:#87465d}h1,h2,h3,summary{color:#87465d}h1{font-size:clamp(28px,5vw,42px);line-height:1.2}header,.tile,details{background:white;border:1px solid #eadbd3;border-radius:15px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:700} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.tile{margin:0}.tile a{font-weight:700}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#87465d}.concept-step{padding:16px;background:#f8e9ef;border-radius:12px;margin:14px 0}.question{background:#e8edf9;padding:14px;border-radius:10px;margin:12px 0}.try-card{background:#e8f0e3;padding:14px;border-radius:10px;margin:12px 0}.meta{font-weight:700}.equation{overflow:auto}svg,img{max-width:100%;height:auto}progress{width:100%;accent-color:#a16b83}small{color:#756575} .flower{display:flex;gap:12px;align-items:center}.flower svg{width:55px;flex:none} [hidden]{display:none!important}
+.vm-note-card,.el-rule,.ta-rule{background:#f8e9ef;border-radius:10px;padding:12px;margin:12px 0}.ta-frac,.frac,.rv-frac,.vm-teach-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.ta-frac>span:first-child,.frac>span:first-child,.rv-frac>span:first-child,.vm-teach-frac>span:first-child{border-bottom:1px solid currentColor}table{border-collapse:collapse;max-width:100%;margin:12px 0}td,th{padding:6px;border:1px solid #eadbd3}.concept-inner,.lesson-body{min-width:0;overflow-wrap:break-word}.vm-step,.vm-teach-line{margin:12px 0}.vm-example-label{font-weight:700}.concept-step svg{display:block;margin:12px auto}.concept-step{overflow-x:auto}
+[data-assess] fieldset,[data-mixed] fieldset{border:1px solid #eadbd3;border-radius:12px;margin:16px 0;padding:12px}fieldset legend{font-weight:600}fieldset label,[data-mixed] label{display:block;padding:7px}button,select{font:inherit;padding:8px 14px;border:1px solid #c9a7b6;border-radius:8px;margin:8px;background:#fff;color:#87465d}button{cursor:pointer;background:#87465d;color:white}button:disabled{opacity:.6}
+
+/* NSW Year 11 visual system, scoped to Canadian senior courses */
+main{max-width:1120px;padding:30px 22px 60px} .viorosa-nav{max-width:none;margin:0;padding:14px 22px;background:#fffcf7;gap:16px;flex-wrap:wrap;font-size:14px}.viorosa-nav a{text-decoration:none;font-weight:650}.viorosa-wordmark{font:700 27px Georgia,serif!important;letter-spacing:-1px;color:#a64e65}.viorosa-wordmark small{display:block;text-align:center;font:700 9px system-ui;letter-spacing:3px;color:#a64e65}.hero{position:relative;overflow:hidden;padding:38px 34px;background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);border-radius:24px;margin:0 0 22px}.hero-copy{position:relative;z-index:1;max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:#50404b;margin:0 0 12px}.hero svg{position:absolute;right:15px;bottom:0;width:23%;height:95%;max-width:230px}.tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#87465a}h2{font:500 1.65rem Georgia,serif}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.topic{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:17px;border-top:4px solid #e6b7ac;box-shadow:0 5px 20px #50404b08}.topic:nth-child(3n+2){border-top-color:#c4cdb6}.topic:nth-child(3n){border-top-color:#d9c8e8}.topic h3{margin:0;color:#50404b}.open{display:block;background:#87465a;color:white;padding:10px 15px;border-radius:10px;text-decoration:none;margin-top:auto;text-align:center}.mixed-panel{background:linear-gradient(110deg,#fff5ed,#fff9e8);padding:24px;border-radius:17px}.resource-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.resource-tabs button{margin:0;padding:13px 16px;border:1px solid #e5cfc4;border-radius:13px;background:#fff4e9;color:#87465a;font-weight:650}.resource-tabs button[aria-pressed=true]{background:#87465a;color:white}.hub-tab{background:white;border:1px solid #eadbd3;border-radius:17px;padding:22px;box-shadow:0 5px 20px #50404b08}.lesson-fold{background:#fffaf5;border-radius:14px}.concept-step{background:transparent;padding:0;overflow:visible}.teaching-key,.teaching-worked,.teaching-try,.concept-step .question,.concept-step .try-card{padding:16px 18px;margin:14px 0;border-radius:12px;border:1px solid;overflow-x:auto}.teaching-key{background:#fff0e4;border-color:#ebd2bd}.teaching-worked,.concept-step .question{background:#e9f0e4;border-color:#cbdac2}.teaching-try,.concept-step .try-card{background:#f3eaf8;border-color:#e0cfe9}.teaching-label,.meta{font-weight:750;color:#87465a}.teaching-key .vm-note-card,.teaching-key .el-rule,.teaching-key .ta-rule{background:#fffaf5}.concept-step .answer{background:#ffffff80;padding:12px;border-radius:10px}.concept-step details{background:#ffffff80}.flower{padding:14px;background:#fffaf5;border:1px solid #eadbd3;border-radius:14px}.flower>div{flex:1}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a64e65;outline-offset:3px}@media(max-width:650px){main{padding:20px 14px}.hero{padding:25px 20px}.hero-copy{max-width:100%}.hero svg{opacity:.18;width:40%}.topics{grid-template-columns:1fr}.resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-tab{padding:13px}}
+
+/* Keep banner botanical art compact; do not resize teaching diagrams. */
+.hero > svg.hero-botanical{position:absolute;right:24px;bottom:12px;width:100px;height:128px;max-width:100px;max-height:128px;pointer-events:none}
+.hero-copy{max-width:calc(100% - 120px)}
+@media(max-width:650px){.hero > svg.hero-botanical{right:12px;bottom:8px;width:62px;height:80px;max-width:62px;max-height:80px;opacity:.35}.hero-copy{max-width:100%}}
+
+/* Match NSW senior page geometry, independent of shared site styles. */
+main .hero{background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);padding:38px 34px;min-height:245px;display:flex;align-items:center;margin-top:4px}.hero-copy{max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;color:#50404b;margin:22px 0}.hero .tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.hero > svg.hero-botanical{width:23%;height:90%;max-width:190px;max-height:220px;right:24px;bottom:10px}.learning-overview{background:#fcf7f2;border:1px solid #eadbd3;border-radius:16px;padding:18px 20px;margin:18px 0}.learning-overview h2{margin:0 0 8px}.learning-overview p{margin:8px 0}.resource-tabs button{min-height:50px}.course-back{display:inline-block;margin-bottom:4px}.lesson-fold>summary{padding:8px 0}.hub-tab:not([hidden]){display:block!important}.lesson-fold label{display:block;padding:12px;background:#edf2e9;border-radius:10px} @media(max-width:650px){main .hero{padding:25px 20px;min-height:0}.hero-copy{max-width:100%}.hero > svg.hero-botanical{width:75px;height:100px;opacity:.2;right:10px}.hero h1{margin:14px 0}}</style><style>.lesson-complete-flower{width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px;display:inline-block}.lesson-complete-flower[hidden]{display:none!important}.key-mini-examples{margin:12px 0;padding:12px 15px;border-left:3px solid #d7a58c;background:#fff9f3;border-radius:8px}.key-mini-examples p{margin:6px 0;line-height:1.65}</style><style>details.lesson-fold > summary > .lesson-complete-flower {display:none!important} details.lesson-fold:has(input[data-lesson]:checked) > summary > .lesson-complete-flower {display:inline-block!important; width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px}</style><style id="viorosa-grade9-12-type">
+/* Match the Ontario Grade 10 typography; leave the wordmark and maths rendering alone. */
+body{font-family:system-ui,sans-serif!important}
+main h1,.ca-welcome h1,.g9-title{font-family:Georgia,serif!important;font-weight:400!important;letter-spacing:normal!important}
+main h2,main h3,main h4,main summary,.ca-section h2,.ca-choice h3,.growth-center>section h2{font-family:system-ui,sans-serif!important}
+main button,main select,main input,main textarea{font-family:system-ui,sans-serif!important}
+</style>
+<style id="viorosa-batch43">
+body{background:#fff5f5;color:#50404b;font-family:system-ui,sans-serif!important}
+main h1,main h2,main h3,main h4,main summary{text-align:left}
+main .hero{background:linear-gradient(115deg,#f9e3e8,#f9eddb 75%,#eee5f4);min-height:0;padding:30px 28px}
+main .hero h1{margin:12px 0;line-height:1.2} .hero-copy{max-width:calc(100% - 125px)}
+main .hero > svg.hero-botanical{width:100px;height:128px;right:20px;bottom:10px;max-width:100px}
+main .tile,main .topic,main .hub-tab,main .lesson-fold,main .learning-overview,main .flower,main .mixed-panel,main .v-mixed-collapse,main details.v42{background:#fae9ed!important;border-color:#e6cbd3;box-shadow:none}
+main .topic:nth-child(3n+2){background:#e9efe3!important}main .topic:nth-child(3n){background:#eee5f4!important}
+main .concept-step,main .lesson-body{background:transparent!important}
+main .teaching-key{background:#f8e2e9!important;border-color:#e6c2d0}
+main .teaching-worked,main .concept-step .question,main .y12-worked-example{background:#e7efe1!important;border-color:#cbdac2}
+main .teaching-try,main .concept-step .try-card{background:#fff1ce!important;border-color:#e9d9a9}
+main .concept-step .answer,main .concept-step details,main .key-mini-examples,main .teaching-key .vm-note-card,main .teaching-key .el-rule,main .teaching-key .ta-rule{background:transparent!important;border-color:#d7bfc7}
+main .resource-tabs button{background:#f4dfe7;color:#713e52;border-color:#dfbdcb}main .resource-tabs button:nth-child(2){background:#e5eddf}main .resource-tabs button:nth-child(3){background:#f9edcd}main .resource-tabs button:nth-child(4){background:#eae0f2}main .resource-tabs button[aria-pressed=true]{background:#87465a;color:#fff}
+main .lesson-fold>summary{line-height:1.5;padding:8px 0}main .lesson-fold h4{margin:0 0 10px}main .lesson-body p{margin:9px 0;line-height:1.65}main .lesson-body figure{max-width:100%;overflow-x:auto}main fieldset{min-width:0;overflow-wrap:anywhere}main select{max-width:100%}main button{white-space:normal}main .ca-choice{background:#f8e4ea!important}main .ca-choice:nth-child(3n+2){background:#e8efe3!important}main .ca-choice:nth-child(3n){background:#eee5f4!important}
+@media(max-width:650px){main .hero{padding:22px 16px}main .hero-copy{max-width:100%}main .hero > svg.hero-botanical{width:65px;height:85px;opacity:.18}main .hub-tab{padding:12px}main .teaching-key,main .concept-step .question,main .concept-step .try-card{padding:12px}main .resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body><nav class="viorosa-nav"><a class="viorosa-wordmark" href="index.html">viorosa<small>M A T H S</small></a><a href="bc_grade12_precalculus.html">← Back to course</a></nav><main><a class="course-back" href="bc_grade12_precalculus.html">← Back to course</a><header class="hero"><div class="hero-copy"><p class="eyebrow">VIOROSA MATHS · BRITISH COLUMBIA · GRADE 12</p><h1>Trigonometric identities and equations</h1><p class="tagline">Confidence that grows.</p><p>Build understanding with worked examples and practice.</p></div><svg aria-hidden="true" class="hero-botanical" height="128" preserveaspectratio="xMidYMid meet" viewbox="0 0 180 230" width="100"><g fill="none" stroke="#829676" stroke-width="1.8"><path d="M90 230Q50 150 72 70M90 230Q132 140 128 35M90 230Q100 155 35 115"></path><path d="M82 175Q25 140 50 180Q65 192 82 175M100 170Q153 125 147 165Q125 183 100 170" fill="#b8c5a9"></path></g><g fill="#e5b1bc" stroke="#bc8493"><circle cx="72" cy="70" r="20"></circle><path d="M60 72Q55 50 78 58Q92 80 67 82Q55 68 78 65Q82 76 70 74" fill="none"></path></g><g fill="#c9b7df" stroke="#a68dbd"><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(0 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(72 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(144 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(216 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(288 128 35)"></ellipse></g><circle cx="128" cy="35" fill="#d7b66c" r="5"></circle><g fill="#f1d5a5" stroke="#d5b578"><circle cx="35" cy="115" r="12"></circle></g></svg></header><section class="learning-overview"><h2>What you’ll learn</h2><p>1. Fundamental identities</p><p>2. Compound and double angles</p><p>3. Solving trigonometric equations</p></section><div aria-label="Topic resources" class="resource-tabs" role="group"><button aria-controls="ca-tab-0" aria-pressed="false" data-ca-tab="" type="button">Diagnostic Test</button><button aria-controls="ca-tab-1" aria-pressed="false" data-ca-tab="" type="button">Course Notes</button><button aria-controls="ca-tab-2" aria-pressed="false" data-ca-tab="" type="button">Skills Quiz</button><button aria-controls="ca-tab-3" aria-pressed="false" data-ca-tab="" type="button">Exam Practice</button></div><section class="hub-tab" hidden="" id="ca-tab-0"><h2>Diagnostic Test</h2><div data-assess="diagnostic"></div></section><section class="hub-tab" hidden="" id="ca-tab-1"><h2>Course Notes</h2><details class="lesson-fold"><summary>1. Fundamental identities<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>sin²x+cos²x=1 follows from the unit circle. tan x=sin x/cos x where cos x≠0. Reciprocal identities: sec x=1/cos x, csc x=1/sin x, cot x=cos x/sin x. Preserve domain restrictions when simplifying.</p><p>An identity is true for every angle in its common domain. On the unit circle, the horizontal and vertical coordinates form a right triangle with hypotenuse 1, so Pythagoras gives cos²x + sin²x = 1. To prove an identity, transform one side using known identities until it matches the other. Never cancel a factor without checking where it is zero.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Simplify (1−cos²x)/sin x.</p><div class="answer"><p>Replace numerator with sin²x.</p><p>Divide by sin x to get sin x, provided sin x≠0.</p><p>The original denominator requires sin x ≠ 0, so x cannot be an integer multiple of π. Replace 1 − cos²x by sin²x, then cancel one nonzero factor of sin x. The simplified expression does not restore the excluded values.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.509773</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg15768-figure_1">
+<g id="svg15768-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg15768-axes_1">
+<g id="svg15768-patch_2">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+L 315.9225 10.8 
+L 116.0775 10.8 
+L 116.0775 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg15768-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="svg15768-m575ddd0153" style="stroke: #98617d"></path>
+</defs>
+<g clip-path="url(#svg15768-pe345adfb5c)">
+<use style="fill: #98617d; stroke: #98617d" x="253.008333" xlink:href="#svg15768-m575ddd0153" y="35.519686"></use>
+</g>
+</g>
+<g id="svg15768-matplotlib.axis_1">
+<g id="svg15768-xtick_1">
+<g id="svg15768-line2d_1">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 141.983333 188.44 
+L 141.983333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg15768-m21da6b70c4" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="141.983333" xlink:href="#svg15768-m21da6b70c4" y="188.44"></use>
+</g>
+</g>
+<g id="svg15768-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 141.983333 203.038437)" x="141.983333" y="203.038437">−1.0</text>
+</g>
+</g>
+<g id="svg15768-xtick_2">
+<g id="svg15768-line2d_3">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 178.991667 188.44 
+L 178.991667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="178.991667" xlink:href="#svg15768-m21da6b70c4" y="188.44"></use>
+</g>
+</g>
+<g id="svg15768-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 178.991667 203.038437)" x="178.991667" y="203.038437">−0.5</text>
+</g>
+</g>
+<g id="svg15768-xtick_3">
+<g id="svg15768-line2d_5">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="216" xlink:href="#svg15768-m21da6b70c4" y="188.44"></use>
+</g>
+</g>
+<g id="svg15768-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 203.038437)" x="216" y="203.038437">0.0</text>
+</g>
+</g>
+<g id="svg15768-xtick_4">
+<g id="svg15768-line2d_7">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 253.008333 188.44 
+L 253.008333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="253.008333" xlink:href="#svg15768-m21da6b70c4" y="188.44"></use>
+</g>
+</g>
+<g id="svg15768-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 253.008333 203.038437)" x="253.008333" y="203.038437">0.5</text>
+</g>
+</g>
+<g id="svg15768-xtick_5">
+<g id="svg15768-line2d_9">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 290.016667 188.44 
+L 290.016667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_10">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="290.016667" xlink:href="#svg15768-m21da6b70c4" y="188.44"></use>
+</g>
+</g>
+<g id="svg15768-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 290.016667 203.038437)" x="290.016667" y="203.038437">1.0</text>
+</g>
+</g>
+<g id="svg15768-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 216.716562)" x="216" y="216.716562">cos θ</text>
+</g>
+</g>
+<g id="svg15768-matplotlib.axis_2">
+<g id="svg15768-ytick_1">
+<g id="svg15768-line2d_11">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 173.636667 
+L 315.9225 173.636667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg15768-ma3efb0c145" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15768-ma3efb0c145" y="173.636667"></use>
+</g>
+</g>
+<g id="svg15768-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 177.435885)" x="109.0775" y="177.435885">−1.0</text>
+</g>
+</g>
+<g id="svg15768-ytick_2">
+<g id="svg15768-line2d_13">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 136.628333 
+L 315.9225 136.628333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15768-ma3efb0c145" y="136.628333"></use>
+</g>
+</g>
+<g id="svg15768-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 140.427552)" x="109.0775" y="140.427552">−0.5</text>
+</g>
+</g>
+<g id="svg15768-ytick_3">
+<g id="svg15768-line2d_15">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15768-ma3efb0c145" y="99.62"></use>
+</g>
+</g>
+<g id="svg15768-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 103.419219)" x="109.0775" y="103.419219">0.0</text>
+</g>
+</g>
+<g id="svg15768-ytick_4">
+<g id="svg15768-line2d_17">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 62.611667 
+L 315.9225 62.611667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_18">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15768-ma3efb0c145" y="62.611667"></use>
+</g>
+</g>
+<g id="svg15768-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 66.410885)" x="109.0775" y="66.410885">0.5</text>
+</g>
+</g>
+<g id="svg15768-ytick_5">
+<g id="svg15768-line2d_19">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 25.603333 
+L 315.9225 25.603333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_20">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15768-ma3efb0c145" y="25.603333"></use>
+</g>
+</g>
+<g id="svg15768-text_11">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 29.402552)" x="109.0775" y="29.402552">1.0</text>
+</g>
+</g>
+<g id="svg15768-text_12">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 78.715 99.62)" x="78.715" y="99.62">sin θ</text>
+</g>
+</g>
+<g id="svg15768-line2d_21">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 290.016667 99.62 
+L 289.869879 94.960822 
+L 289.430098 90.320125 
+L 288.699068 85.716314 
+L 287.679688 81.167649 
+L 286.376002 76.692173 
+L 284.793181 72.307637 
+L 282.937503 68.031431 
+L 280.816327 63.880516 
+L 278.438067 59.871356 
+L 275.812157 56.019853 
+L 272.949011 52.341283 
+L 269.859986 48.850236 
+L 266.557333 45.56056 
+L 263.054153 42.485303 
+L 259.36434 39.636661 
+L 255.502529 37.025933 
+L 251.484037 34.663476 
+L 247.324803 32.558658 
+L 243.041325 30.719828 
+L 238.650591 29.15428 
+L 234.170017 27.868224 
+L 229.617375 26.866759 
+L 225.010722 26.153859 
+L 220.368329 25.732351 
+L 215.70861 25.603907 
+L 211.050046 25.769036 
+L 206.411116 26.227083 
+L 201.810218 26.976232 
+L 197.265602 28.013511 
+L 192.795293 29.334806 
+L 188.417022 30.934876 
+L 184.148155 32.807375 
+L 180.005622 34.944876 
+L 176.005856 37.3389 
+L 172.164721 39.979953 
+L 168.497451 42.857558 
+L 165.018593 45.960303 
+L 161.741944 49.275881 
+L 158.680501 52.791141 
+L 155.846408 56.49214 
+L 153.250904 60.364199 
+L 150.904285 64.39196 
+L 148.815857 68.559448 
+L 146.993905 72.850132 
+L 145.445655 77.246995 
+L 144.177248 81.732597 
+L 143.193714 86.289147 
+L 142.498955 90.898571 
+L 142.095726 95.542588 
+L 141.985628 100.202776 
+L 142.169095 104.860654 
+L 142.645402 109.497745 
+L 143.412658 114.095658 
+L 144.46782 118.636155 
+L 145.806703 123.101227 
+L 147.423997 127.473165 
+L 149.313288 131.734628 
+L 151.46708 135.868713 
+L 153.876833 139.859023 
+L 156.532987 143.689732 
+L 159.425007 147.345645 
+L 162.541424 150.812261 
+L 165.869876 154.075831 
+L 169.397161 157.123411 
+L 173.109288 159.942913 
+L 176.991536 162.523153 
+L 181.028504 164.853898 
+L 185.204181 166.925902 
+L 189.502005 168.730948 
+L 193.904929 170.261877 
+L 198.395489 171.512615 
+L 202.955876 172.478203 
+L 207.567999 173.15481 
+L 212.213567 173.539753 
+L 216.874153 173.631505 
+L 221.531272 173.429701 
+L 226.166453 172.935143 
+L 230.761309 172.149792 
+L 235.297617 171.076763 
+L 239.757384 169.720311 
+L 244.122921 168.085818 
+L 248.376913 166.179766 
+L 252.502487 164.009715 
+L 256.48328 161.584272 
+L 260.303501 158.913058 
+L 263.948001 156.006667 
+L 267.402321 152.876627 
+L 270.652763 149.535353 
+L 273.686433 145.996097 
+L 276.491298 142.272899 
+L 279.056235 138.380524 
+L 281.371069 134.334411 
+L 283.426618 130.150609 
+L 285.214731 125.845712 
+L 286.728314 121.436795 
+L 287.961364 116.941346 
+L 288.908991 112.377193 
+L 289.567436 107.762442 
+L 289.934087 103.115394 
+L 290.016667 99.62 
+L 290.016667 99.62 
+" style="fill: none; stroke: #608575; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_22">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_23">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_24">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 216 99.62 
+L 253.008333 35.519686 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-line2d_25">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 253.008333 99.62 
+L 253.008333 35.519686 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #98617d; stroke-width: 1.5"></path>
+</g>
+<g id="svg15768-line2d_26">
+<path clip-path="url(#svg15768-pe345adfb5c)" d="M 216 99.62 
+L 253.008333 99.62 
+" style="fill: none; stroke: #608575; stroke-width: 2; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-patch_3">
+<path d="M 116.0775 188.44 
+L 116.0775 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-patch_4">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg15768-text_13">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 258.008333 30.519686)" x="258.008333" y="30.519686">θ</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg15768-pe345adfb5c">
+<rect height="177.64" width="199.845" x="116.0775" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>The radius is 1, so the squares of the two coordinate lengths add to 1.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Simplify tan x cos x.</p><details><summary>Show solution</summary><div class="answer"><p>(sin x/cos x)cos x=sin x, where cos x≠0.</p></div></details></div></div></section><label><input data-lesson="1" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>2. Compound and double angles<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>sin(A±B)=sin A cos B ± cos A sin B. cos(A±B)=cos A cos B ∓ sin A sin B. Hence sin 2x=2sin x cos x and cos 2x=cos²x−sin²x=1−2sin²x.</p><p>Use a compound-angle formula when an unfamiliar angle can be written as a sum or difference of familiar angles. For cosine, the subtraction formula has a plus sign. Double-angle formulas follow by setting A = B. Substituting sin²x + cos²x = 1 also gives cos 2x = 2cos²x − 1.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Find exact sin(π/12).</p><div class="answer"><p>π/12=π/4−π/6.</p><p>sin(π/4)cos(π/6)−cos(π/4)sin(π/6)</p><p>=(√6−√2)/4.</p><p>Write 15° as 45° − 30°. The sine difference formula subtracts the product cos 45° sin 30° from sin 45° cos 30°. Substituting the exact values gives √6/4 − √2/4, or (√6 − √2)/4.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.599040</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg32003-figure_1">
+<g id="svg32003-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg32003-axes_1">
+<g id="svg32003-patch_2">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+L 315.9225 10.8 
+L 116.0775 10.8 
+L 116.0775 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg32003-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="svg32003-mda4a73d5d1" style="stroke: #98617d"></path>
+</defs>
+<g clip-path="url(#svg32003-p44e6886050)">
+<use style="fill: #98617d; stroke: #98617d" x="280.100314" xlink:href="#svg32003-mda4a73d5d1" y="62.611667"></use>
+</g>
+</g>
+<g id="svg32003-PathCollection_2">
+<g clip-path="url(#svg32003-p44e6886050)">
+<use style="fill: #98617d; stroke: #98617d" x="268.337687" xlink:href="#svg32003-mda4a73d5d1" y="47.282313"></use>
+</g>
+</g>
+<g id="svg32003-PathCollection_3">
+<g clip-path="url(#svg32003-p44e6886050)">
+<use style="fill: #98617d; stroke: #98617d" x="287.49461" xlink:href="#svg32003-mda4a73d5d1" y="80.463077"></use>
+</g>
+</g>
+<g id="svg32003-matplotlib.axis_1">
+<g id="svg32003-xtick_1">
+<g id="svg32003-line2d_1">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 141.983333 188.44 
+L 141.983333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg32003-mbdb65c1cab" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="141.983333" xlink:href="#svg32003-mbdb65c1cab" y="188.44"></use>
+</g>
+</g>
+<g id="svg32003-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 141.983333 203.038437)" x="141.983333" y="203.038437">−1.0</text>
+</g>
+</g>
+<g id="svg32003-xtick_2">
+<g id="svg32003-line2d_3">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 178.991667 188.44 
+L 178.991667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="178.991667" xlink:href="#svg32003-mbdb65c1cab" y="188.44"></use>
+</g>
+</g>
+<g id="svg32003-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 178.991667 203.038437)" x="178.991667" y="203.038437">−0.5</text>
+</g>
+</g>
+<g id="svg32003-xtick_3">
+<g id="svg32003-line2d_5">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="216" xlink:href="#svg32003-mbdb65c1cab" y="188.44"></use>
+</g>
+</g>
+<g id="svg32003-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 203.038437)" x="216" y="203.038437">0.0</text>
+</g>
+</g>
+<g id="svg32003-xtick_4">
+<g id="svg32003-line2d_7">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 253.008333 188.44 
+L 253.008333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="253.008333" xlink:href="#svg32003-mbdb65c1cab" y="188.44"></use>
+</g>
+</g>
+<g id="svg32003-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 253.008333 203.038437)" x="253.008333" y="203.038437">0.5</text>
+</g>
+</g>
+<g id="svg32003-xtick_5">
+<g id="svg32003-line2d_9">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 290.016667 188.44 
+L 290.016667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_10">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="290.016667" xlink:href="#svg32003-mbdb65c1cab" y="188.44"></use>
+</g>
+</g>
+<g id="svg32003-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 290.016667 203.038437)" x="290.016667" y="203.038437">1.0</text>
+</g>
+</g>
+<g id="svg32003-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 216.716562)" x="216" y="216.716562">cos θ</text>
+</g>
+</g>
+<g id="svg32003-matplotlib.axis_2">
+<g id="svg32003-ytick_1">
+<g id="svg32003-line2d_11">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 173.636667 
+L 315.9225 173.636667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg32003-mdff205f0ec" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg32003-mdff205f0ec" y="173.636667"></use>
+</g>
+</g>
+<g id="svg32003-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 177.435885)" x="109.0775" y="177.435885">−1.0</text>
+</g>
+</g>
+<g id="svg32003-ytick_2">
+<g id="svg32003-line2d_13">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 136.628333 
+L 315.9225 136.628333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg32003-mdff205f0ec" y="136.628333"></use>
+</g>
+</g>
+<g id="svg32003-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 140.427552)" x="109.0775" y="140.427552">−0.5</text>
+</g>
+</g>
+<g id="svg32003-ytick_3">
+<g id="svg32003-line2d_15">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg32003-mdff205f0ec" y="99.62"></use>
+</g>
+</g>
+<g id="svg32003-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 103.419219)" x="109.0775" y="103.419219">0.0</text>
+</g>
+</g>
+<g id="svg32003-ytick_4">
+<g id="svg32003-line2d_17">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 62.611667 
+L 315.9225 62.611667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_18">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg32003-mdff205f0ec" y="62.611667"></use>
+</g>
+</g>
+<g id="svg32003-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 66.410885)" x="109.0775" y="66.410885">0.5</text>
+</g>
+</g>
+<g id="svg32003-ytick_5">
+<g id="svg32003-line2d_19">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 25.603333 
+L 315.9225 25.603333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_20">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg32003-mdff205f0ec" y="25.603333"></use>
+</g>
+</g>
+<g id="svg32003-text_11">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 29.402552)" x="109.0775" y="29.402552">1.0</text>
+</g>
+</g>
+<g id="svg32003-text_12">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 78.715 99.62)" x="78.715" y="99.62">sin θ</text>
+</g>
+</g>
+<g id="svg32003-line2d_21">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 290.016667 99.62 
+L 289.869879 94.960822 
+L 289.430098 90.320125 
+L 288.699068 85.716314 
+L 287.679688 81.167649 
+L 286.376002 76.692173 
+L 284.793181 72.307637 
+L 282.937503 68.031431 
+L 280.816327 63.880516 
+L 278.438067 59.871356 
+L 275.812157 56.019853 
+L 272.949011 52.341283 
+L 269.859986 48.850236 
+L 266.557333 45.56056 
+L 263.054153 42.485303 
+L 259.36434 39.636661 
+L 255.502529 37.025933 
+L 251.484037 34.663476 
+L 247.324803 32.558658 
+L 243.041325 30.719828 
+L 238.650591 29.15428 
+L 234.170017 27.868224 
+L 229.617375 26.866759 
+L 225.010722 26.153859 
+L 220.368329 25.732351 
+L 215.70861 25.603907 
+L 211.050046 25.769036 
+L 206.411116 26.227083 
+L 201.810218 26.976232 
+L 197.265602 28.013511 
+L 192.795293 29.334806 
+L 188.417022 30.934876 
+L 184.148155 32.807375 
+L 180.005622 34.944876 
+L 176.005856 37.3389 
+L 172.164721 39.979953 
+L 168.497451 42.857558 
+L 165.018593 45.960303 
+L 161.741944 49.275881 
+L 158.680501 52.791141 
+L 155.846408 56.49214 
+L 153.250904 60.364199 
+L 150.904285 64.39196 
+L 148.815857 68.559448 
+L 146.993905 72.850132 
+L 145.445655 77.246995 
+L 144.177248 81.732597 
+L 143.193714 86.289147 
+L 142.498955 90.898571 
+L 142.095726 95.542588 
+L 141.985628 100.202776 
+L 142.169095 104.860654 
+L 142.645402 109.497745 
+L 143.412658 114.095658 
+L 144.46782 118.636155 
+L 145.806703 123.101227 
+L 147.423997 127.473165 
+L 149.313288 131.734628 
+L 151.46708 135.868713 
+L 153.876833 139.859023 
+L 156.532987 143.689732 
+L 159.425007 147.345645 
+L 162.541424 150.812261 
+L 165.869876 154.075831 
+L 169.397161 157.123411 
+L 173.109288 159.942913 
+L 176.991536 162.523153 
+L 181.028504 164.853898 
+L 185.204181 166.925902 
+L 189.502005 168.730948 
+L 193.904929 170.261877 
+L 198.395489 171.512615 
+L 202.955876 172.478203 
+L 207.567999 173.15481 
+L 212.213567 173.539753 
+L 216.874153 173.631505 
+L 221.531272 173.429701 
+L 226.166453 172.935143 
+L 230.761309 172.149792 
+L 235.297617 171.076763 
+L 239.757384 169.720311 
+L 244.122921 168.085818 
+L 248.376913 166.179766 
+L 252.502487 164.009715 
+L 256.48328 161.584272 
+L 260.303501 158.913058 
+L 263.948001 156.006667 
+L 267.402321 152.876627 
+L 270.652763 149.535353 
+L 273.686433 145.996097 
+L 276.491298 142.272899 
+L 279.056235 138.380524 
+L 281.371069 134.334411 
+L 283.426618 130.150609 
+L 285.214731 125.845712 
+L 286.728314 121.436795 
+L 287.961364 116.941346 
+L 288.908991 112.377193 
+L 289.567436 107.762442 
+L 289.934087 103.115394 
+L 290.016667 99.62 
+L 290.016667 99.62 
+" style="fill: none; stroke: #608575; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_22">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_23">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_24">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 216 99.62 
+L 280.100314 62.611667 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_25">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 216 99.62 
+L 268.337687 47.282313 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-line2d_26">
+<path clip-path="url(#svg32003-p44e6886050)" d="M 216 99.62 
+L 287.49461 80.463077 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-patch_3">
+<path d="M 116.0775 188.44 
+L 116.0775 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-patch_4">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg32003-text_13">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 285.100314 57.611667)" x="285.100314" y="57.611667">π/6</text>
+</g>
+<g id="svg32003-text_14">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 273.337687 42.282313)" x="273.337687" y="42.282313">π/4</text>
+</g>
+<g id="svg32003-text_15">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 292.49461 75.463077)" x="292.49461" y="75.463077">π/12</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg32003-p44e6886050">
+<rect height="177.64" width="199.845" x="116.0775" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>The three radii show 15°, 30° and 45°: the difference between 45° and 30° is 15°.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Find cos(π/12).</p><details><summary>Show solution</summary><div class="answer"><p>cos(π/4−π/6)=(√6+√2)/4.</p></div></details></div></div></section><label><input data-lesson="2" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>3. Solving trigonometric equations<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>Find a reference angle, use quadrant signs, and list all solutions in the given interval. For general solutions add full periods. For equations in 2x, solve on the doubled interval first, then divide by 2.</p><p>First isolate the trigonometric function. Find the reference angle, then identify every quadrant with the correct sign. If the argument is 2x, double the original interval before listing solutions. Sine and cosine repeat every 2π in their argument; tangent repeats every π. Check endpoints against the original interval.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Solve sin(2x)=1/2 for 0≤x&lt;2π.</p><div class="answer"><p>0≤2x&lt;4π.</p><p>2x=π/6, 5π/6, 13π/6, 17π/6.</p><p>x=π/12, 5π/12, 13π/12, 17π/12.</p><p>Let u = 2x. In the first cycle, sin u = ½ at π/6 and 5π/6. Add 2π to each for the second cycle. Divide all four values by 2 and check that each lies in the original interval.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.678653</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg49361-figure_1">
+<g id="svg49361-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg49361-axes_1">
+<g id="svg49361-patch_2">
+<path d="M 56.09 188.44 
+L 421.2 188.44 
+L 421.2 10.8 
+L 56.09 10.8 
+L 56.09 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg49361-matplotlib.axis_1">
+<g id="svg49361-xtick_1">
+<g id="svg49361-line2d_1">
+<path clip-path="url(#svg49361-p903806d854)" d="M 71.302917 188.44 
+L 71.302917 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg49361-m552f4cd4f2" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="71.302917" xlink:href="#svg49361-m552f4cd4f2" y="188.44"></use>
+</g>
+</g>
+<g id="svg49361-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 71.302917 203.038437)" x="71.302917" y="203.038437">π/12</text>
+</g>
+</g>
+<g id="svg49361-xtick_2">
+<g id="svg49361-line2d_3">
+<path clip-path="url(#svg49361-p903806d854)" d="M 132.154583 188.44 
+L 132.154583 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="132.154583" xlink:href="#svg49361-m552f4cd4f2" y="188.44"></use>
+</g>
+</g>
+<g id="svg49361-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 132.154583 203.038437)" x="132.154583" y="203.038437">5π/12</text>
+</g>
+</g>
+<g id="svg49361-xtick_3">
+<g id="svg49361-line2d_5">
+<path clip-path="url(#svg49361-p903806d854)" d="M 253.857917 188.44 
+L 253.857917 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="253.857917" xlink:href="#svg49361-m552f4cd4f2" y="188.44"></use>
+</g>
+</g>
+<g id="svg49361-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 253.857917 203.038437)" x="253.857917" y="203.038437">13π/12</text>
+</g>
+</g>
+<g id="svg49361-xtick_4">
+<g id="svg49361-line2d_7">
+<path clip-path="url(#svg49361-p903806d854)" d="M 314.709583 188.44 
+L 314.709583 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="314.709583" xlink:href="#svg49361-m552f4cd4f2" y="188.44"></use>
+</g>
+</g>
+<g id="svg49361-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 314.709583 203.038437)" x="314.709583" y="203.038437">17π/12</text>
+</g>
+</g>
+<g id="svg49361-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 238.645 216.716562)" x="238.645" y="216.716562">x (radians)</text>
+</g>
+</g>
+<g id="svg49361-matplotlib.axis_2">
+<g id="svg49361-ytick_1">
+<g id="svg49361-line2d_9">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 180.365732 
+L 421.2 180.365732 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_10">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg49361-mbb92b14142" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="56.09" xlink:href="#svg49361-mbb92b14142" y="180.365732"></use>
+</g>
+</g>
+<g id="svg49361-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 49.09 184.164951)" x="49.09" y="184.164951">−1.0</text>
+</g>
+</g>
+<g id="svg49361-ytick_2">
+<g id="svg49361-line2d_11">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 139.992866 
+L 421.2 139.992866 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_12">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="56.09" xlink:href="#svg49361-mbb92b14142" y="139.992866"></use>
+</g>
+</g>
+<g id="svg49361-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 49.09 143.792085)" x="49.09" y="143.792085">−0.5</text>
+</g>
+</g>
+<g id="svg49361-ytick_3">
+<g id="svg49361-line2d_13">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="56.09" xlink:href="#svg49361-mbb92b14142" y="99.62"></use>
+</g>
+</g>
+<g id="svg49361-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 49.09 103.419219)" x="49.09" y="103.419219">0.0</text>
+</g>
+</g>
+<g id="svg49361-ytick_4">
+<g id="svg49361-line2d_15">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 59.247134 
+L 421.2 59.247134 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="56.09" xlink:href="#svg49361-mbb92b14142" y="59.247134"></use>
+</g>
+</g>
+<g id="svg49361-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 49.09 63.046353)" x="49.09" y="63.046353">0.5</text>
+</g>
+</g>
+<g id="svg49361-ytick_5">
+<g id="svg49361-line2d_17">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 18.874268 
+L 421.2 18.874268 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_18">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="56.09" xlink:href="#svg49361-mbb92b14142" y="18.874268"></use>
+</g>
+</g>
+<g id="svg49361-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 49.09 22.673487)" x="49.09" y="22.673487">1.0</text>
+</g>
+</g>
+<g id="svg49361-text_11">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 18.7275 99.62)" x="18.7275" y="99.62">y</text>
+</g>
+</g>
+<g id="svg49361-line2d_19">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 99.62 
+L 64.013923 77.870524 
+L 68.280651 66.726176 
+L 71.937846 57.728759 
+L 74.985509 50.731517 
+L 78.033172 44.271696 
+L 80.471302 39.53872 
+L 82.909432 35.228579 
+L 85.347563 31.371606 
+L 87.785693 27.994945 
+L 89.61429 25.792082 
+L 91.442888 23.881557 
+L 93.271486 22.270935 
+L 95.100083 20.966595 
+L 96.928681 19.973701 
+L 98.757279 19.296184 
+L 100.585876 18.936728 
+L 102.414474 18.896755 
+L 104.243072 19.176425 
+L 106.071669 19.774629 
+L 107.900267 20.688999 
+L 109.728865 21.915914 
+L 111.557462 23.450516 
+L 113.38606 25.286728 
+L 115.214658 27.41728 
+L 117.043255 29.833735 
+L 119.481386 33.483716 
+L 121.919516 37.599146 
+L 124.357646 42.15106 
+L 127.405309 48.405681 
+L 130.452972 55.22329 
+L 134.110167 64.041656 
+L 138.376895 75.030959 
+L 143.862688 89.903347 
+L 156.662871 125.014424 
+L 160.929599 135.9567 
+L 164.586795 144.721715 
+L 167.634457 151.486302 
+L 170.68212 157.680733 
+L 173.12025 162.179778 
+L 175.558381 166.238544 
+L 177.996511 169.82847 
+L 179.825109 172.197908 
+L 181.653706 174.279958 
+L 183.482304 176.066375 
+L 185.310902 177.550086 
+L 187.139499 178.725214 
+L 188.968097 179.587107 
+L 190.796694 180.132353 
+L 192.625292 180.358791 
+L 194.45389 180.265526 
+L 196.282487 179.852927 
+L 198.111085 179.122627 
+L 199.939683 178.077519 
+L 201.76828 176.72174 
+L 203.596878 175.060659 
+L 205.425476 173.100854 
+L 207.254073 170.850085 
+L 209.692204 167.412014 
+L 212.130334 163.496843 
+L 214.568464 159.132126 
+L 217.006594 154.34858 
+L 220.054257 147.831717 
+L 223.10192 140.784873 
+L 226.759115 131.738515 
+L 231.025843 120.55262 
+L 237.121169 103.852954 
+L 246.873689 77.056061 
+L 251.140417 65.954488 
+L 254.797613 57.007001 
+L 257.845275 50.060131 
+L 260.892938 43.658061 
+L 263.331068 38.976177 
+L 265.769199 34.721087 
+L 268.207329 30.922736 
+L 270.645459 27.607856 
+L 272.474057 25.453141 
+L 274.302654 23.592106 
+L 276.131252 22.032121 
+L 277.95985 20.779363 
+L 279.788447 19.838792 
+L 281.617045 19.214133 
+L 283.445643 18.907859 
+L 285.27424 18.921184 
+L 287.102838 19.254053 
+L 288.931436 19.90515 
+L 290.760033 20.871896 
+L 292.588631 22.150463 
+L 294.417229 23.735788 
+L 296.245826 25.621594 
+L 298.074424 27.800413 
+L 299.903022 30.263618 
+L 302.341152 33.973254 
+L 304.779282 38.144893 
+L 307.217412 42.749176 
+L 310.265075 49.063298 
+L 313.312738 55.933179 
+L 316.969933 64.803926 
+L 321.236661 75.839049 
+L 326.722454 90.74469 
+L 339.522638 125.817014 
+L 343.789366 136.711058 
+L 347.446561 145.421757 
+L 350.494224 152.132577 
+L 353.541886 158.266138 
+L 355.980017 162.711818 
+L 358.418147 166.713476 
+L 360.856277 170.242949 
+L 362.684875 172.565111 
+L 364.513472 174.59843 
+L 366.34207 176.334855 
+L 368.170668 177.767511 
+L 369.999265 178.890723 
+L 371.827863 179.700045 
+L 373.656461 180.192272 
+L 375.485058 180.365455 
+L 377.313656 180.218907 
+L 379.142254 179.75321 
+L 380.970851 178.970208 
+L 382.799449 177.873 
+L 384.628047 176.465932 
+L 386.456644 174.754575 
+L 388.285242 172.745705 
+L 390.11384 170.447278 
+L 392.55197 166.948176 
+L 394.9901 162.975238 
+L 397.42823 158.556424 
+L 399.866361 153.722834 
+L 402.914023 147.149646 
+L 405.961686 140.053976 
+L 409.618881 130.959673 
+L 413.885609 119.73346 
+L 419.980935 103.006922 
+L 421.2 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-line2d_20">
+<path clip-path="url(#svg49361-p903806d854)" d="M 56.09 59.247134 
+L 421.2 59.247134 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #608575; stroke-width: 1.5"></path>
+</g>
+<g id="svg49361-patch_3">
+<path d="M 56.09 188.44 
+L 56.09 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-patch_4">
+<path d="M 56.09 188.44 
+L 421.2 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="svg49361-mc9b3246f91" style="stroke: #98617d"></path>
+</defs>
+<g clip-path="url(#svg49361-p903806d854)">
+<use style="fill: #98617d; stroke: #98617d" x="71.302917" xlink:href="#svg49361-mc9b3246f91" y="59.247134"></use>
+<use style="fill: #98617d; stroke: #98617d" x="132.154583" xlink:href="#svg49361-mc9b3246f91" y="59.247134"></use>
+<use style="fill: #98617d; stroke: #98617d" x="253.857917" xlink:href="#svg49361-mc9b3246f91" y="59.247134"></use>
+<use style="fill: #98617d; stroke: #98617d" x="314.709583" xlink:href="#svg49361-mc9b3246f91" y="59.247134"></use>
+</g>
+</g>
+<g id="svg49361-legend_1">
+<g id="svg49361-patch_5">
+<path d="M 360.60125 40.685 
+L 415.6 40.685 
+Q 417.2 40.685 417.2 39.085 
+L 417.2 16.4 
+Q 417.2 14.8 415.6 14.8 
+L 360.60125 14.8 
+Q 359.00125 14.8 359.00125 16.4 
+L 359.00125 39.085 
+Q 359.00125 40.685 360.60125 40.685 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"></path>
+</g>
+<g id="svg49361-line2d_21">
+<path d="M 362.20125 21.27875 
+L 370.20125 21.27875 
+L 378.20125 21.27875 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg49361-text_12">
+<text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 384.60125 24.07875)" x="384.60125" y="24.07875">sin(2x)</text>
+</g>
+<g id="svg49361-line2d_22">
+<path d="M 362.20125 33.02125 
+L 370.20125 33.02125 
+L 378.20125 33.02125 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #608575; stroke-width: 1.5"></path>
+</g>
+<g id="svg49361-text_13">
+<text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 384.60125 35.82125)" x="384.60125" y="35.82125">y = 1/2</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg49361-p903806d854">
+<rect height="177.64" width="365.11" x="56.09" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>The four intersections of sin(2x) with y = ½ are the four solutions.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Solve cos x=−1/2 for 0≤x&lt;2π.</p><details><summary>Show solution</summary><div class="answer"><p>Reference π/3; quadrants II and III.</p><p>x=2π/3, 4π/3.</p></div></details></div></div></section><label><input data-lesson="3" type="checkbox"/> Lesson complete</label></details><details><summary>Key terms</summary><p>Identity: equality true throughout its common domain. Reference angle: acute angle to the horizontal axis. General solution: all solutions expressed using integer parameters.</p></details></section><section class="hub-tab" hidden="" id="ca-tab-2"><h2>Skills Quiz</h2><div data-assess="skills"></div></section><section class="hub-tab" hidden="" id="ca-tab-3"><h2>Exam Practice</h2><div data-assess="exam"></div></section><script>document.querySelectorAll('[data-lesson]').forEach(c=>{const key='viorosa-ca11:'+location.pathname+':'+c.dataset.lesson;try{c.checked=localStorage.getItem(key)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(key,c.checked?'1':'0')}catch(e){}update()})});function update(){document.querySelectorAll('[data-lesson]').forEach(c=>{const f=c.closest('.lesson-fold')?.querySelector('.lesson-complete-flower');if(f)f.setAttribute("aria-hidden",String(!c.checked));});}update();
+document.querySelectorAll('[data-ca-tab]').forEach(b=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('[data-ca-tab]').forEach(t=>{const active=t===b&&!was;t.setAttribute('aria-pressed',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});}));
+</script><script>window.ca11Bank=[{"q": "sin²x+cos²x equals?", "options": ["2", "0", "1", "sin x"], "answer": 2, "solution": "Unit circle identity.", "pre": true}, {"q": "tan x equals?", "options": ["sin x cos x", "sin x/cos x", "cos x/sin x", "1/sin x"], "answer": 1, "solution": "Quotient identity.", "pre": true}, {"q": "Solve 2u=π.", "options": ["π/4", "2π", "π", "π/2"], "answer": 3, "solution": "Divide by 2.", "pre": true}, {"q": "Simplify 1−sin²x.", "options": ["tan²x", "sin²x", "cos²x", "cos x"], "answer": 2, "solution": "Pythagorean identity.", "pre": false}, {"q": "Simplify sec x cos x where defined.", "options": ["cos²x", "1", "sec²x", "0"], "answer": 1, "solution": "Reciprocals.", "pre": false}, {"q": "Simplify cot x sin x where defined.", "options": ["sin x", "tan x", "1", "cos x"], "answer": 3, "solution": "cot x=cos x/sin x.", "pre": false}, {"q": "sin 2x equals?", "options": ["sin²x", "cos²x−sin²x", "2sin x", "2sin x cos x"], "answer": 3, "solution": "Double-angle identity.", "pre": false}, {"q": "cos 2x equals?", "options": ["1−2sin²x", "2sin x cos x", "1+2sin²x", "2cos x"], "answer": 0, "solution": "Double-angle identity.", "pre": false}, {"q": "Exact sin(π/12)?", "options": ["√2/2", "(√6−√2)/4", "(√6+√2)/4", "1/2"], "answer": 1, "solution": "Use π/4−π/6.", "pre": false}, {"q": "Exact cos(π/12)?", "options": ["(√6+√2)/4", "1/2", "(√6−√2)/4", "√3/2"], "answer": 0, "solution": "Use cosine difference.", "pre": false}, {"q": "cos(A+B) equals?", "options": ["cos A cos B−sin A sin B", "cos A+cos B", "sin A cos B+cos A sin B", "cos A cos B+sin A sin B"], "answer": 0, "solution": "Compound-angle formula.", "pre": false}, {"q": "sin(A−B) equals?", "options": ["cos A cos B−sin A sin B", "sin A−sin B", "sin A cos B+cos A sin B", "sin A cos B−cos A sin B"], "answer": 3, "solution": "Difference formula.", "pre": false}, {"q": "Solve sin x=0 on [0,2π).", "options": ["π/2, 3π/2", "0, π", "0 only", "π only"], "answer": 1, "solution": "Sine zero on horizontal axis.", "pre": false}, {"q": "Solve cos x=0 on [0,2π).", "options": ["π, 2π", "0, π", "π/2 only", "π/2, 3π/2"], "answer": 3, "solution": "Cosine zero on vertical axis.", "pre": false}, {"q": "Solve tan x=1 on [0,2π).", "options": ["π/4 only", "π/4, 3π/4", "π/2, 3π/2", "π/4, 5π/4"], "answer": 3, "solution": "Tangent positive in I and III.", "pre": false}, {"q": "Solve sin x=−1 on [0,2π).", "options": ["π/2", "0", "3π/2", "π"], "answer": 2, "solution": "Bottom of circle.", "pre": false}, {"q": "Solve cos x=1/2 on [0,2π).", "options": ["π/3, 5π/3", "π/6, 11π/6", "π/3, 2π/3", "π/3 only"], "answer": 0, "solution": "Quadrants I and IV.", "pre": false}, {"q": "Solve sin x=√3/2 on [0,2π).", "options": ["π/6, 5π/6", "2π/3 only", "π/3, 5π/3", "π/3, 2π/3"], "answer": 3, "solution": "Quadrants I and II.", "pre": false}, {"q": "General solution tan x=0, integer n?", "options": ["x=π/2+nπ", "x=nπ", "x=2nπ", "x=π/4+nπ"], "answer": 1, "solution": "Tangent period π.", "pre": false}, {"q": "General solution cos x=1, integer n?", "options": ["x=nπ", "x=π/2+nπ", "x=π+2nπ", "x=2nπ"], "answer": 3, "solution": "Cosine maximum each full turn.", "pre": false}, {"q": "How many solutions to sin(2x)=0 on [0,2π)?", "options": ["5", "4", "2", "3"], "answer": 1, "solution": "x=0, π/2, π, 3π/2.", "pre": false}, {"q": "Solve 2cos²x=1 on [0,π).", "options": ["π/3, 2π/3", "π/2", "π/4, 3π/4", "π/4 only"], "answer": 2, "solution": "cos x=±√2/2.", "pre": false}, {"q": "Which equation has no real solution?", "options": ["tan x=2", "sin x=2", "sin x=−1", "cos x=0"], "answer": 1, "solution": "Sine range [−1,1].", "pre": false}, {"q": "Simplify (1−cos 2x)/2.", "options": ["tan²x", "sin²x", "sin x", "cos²x"], "answer": 1, "solution": "cos 2x=1−2sin²x.", "pre": false}];</script><script>(()=>{const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function drawGraph(v){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');const put=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,val])=>n.setAttribute(k,val));if(text!==undefined)n.textContent=text;svg.append(n);return n};svg.setAttribute('viewBox','0 0 340 340');svg.setAttribute('role','img');svg.setAttribute('aria-label','Coordinate graph for this question');svg.style.cssText='display:block;width:100%;max-width:340px;margin:12px auto;background:white;border:1px solid #d9dce2;border-radius:8px';const X=x=>170+24*x,Y=y=>170-24*y;for(let i=-6;i<=6;i++){put('line',{x1:X(i),x2:X(i),y1:Y(-6),y2:Y(6),stroke:i===0?'#374151':'#e2e5ea'});put('line',{x1:X(-6),x2:X(6),y1:Y(i),y2:Y(i),stroke:i===0?'#374151':'#e2e5ea'});if(i){put('text',{x:X(i),y:184,'font-size':10,'text-anchor':'middle',fill:'#374151'},i);put('text',{x:163,y:Y(i)+3,'font-size':10,'text-anchor':'end',fill:'#374151'},i)}}put('text',{x:322,y:164,'font-size':12,fill:'#374151'},'x');put('text',{x:177,y:19,'font-size':12,fill:'#374151'},'y');const defs=put('defs',{}),clip=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');const id='ca11clip'+(++graphId);clip.setAttribute('id',id);for(const [k,val] of Object.entries({x:26,y:26,width:288,height:288}))rect.setAttribute(k,val);clip.append(rect);defs.append(clip);[v.points,v.second].filter(Boolean).forEach((pts,i)=>{put('polyline',{points:pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(' '),fill:'none',stroke:i?'#b45309':'#6750a4','stroke-width':2.5,'clip-path':`url(#${id})`});if(pts.length===2&& !v.second)pts.forEach(([x,y])=>put('circle',{cx:X(x),cy:Y(y),r:4,fill:'#6750a4'}))});return svg}let graphId=0;function render(root,qs){const form=el('form');root.append(form);qs.forEach((q,i)=>{const f=el('fieldset');f.append(el('legend',`${i+1}. ${q.q}`));if(q.visual)f.append(drawGraph(q.visual));q.options.forEach((o,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='q'+i;r.value=j;r.required=true;l.append(r,document.createTextNode(' '+o));f.append(l)});form.append(f)});const submit=el('button','Finish test');submit.type='submit';form.append(submit);form.addEventListener('submit',e=>{e.preventDefault();let score=0;qs.forEach((q,i)=>{const f=form.querySelectorAll('fieldset')[i],v=Number(form.elements['q'+i].value),ok=v===q.answer;score+=ok;f.append(el('p',(ok?'Correct. ':'Correct answer: '+q.options[q.answer]+'. ')+q.solution));f.disabled=true});submit.disabled=true;const result=el('h3',`Score: ${score} / ${qs.length}`);result.setAttribute('role','status');form.prepend(result);result.scrollIntoView({block:'nearest'})})}function setup(root,mode,bank){const controls=el('div'),out=el('div'),sel=el('select');[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of questions');const b=el('button',mode==='diagnostic'?'Start diagnostic':'Generate questions');b.type='button';if(mode!=='diagnostic')controls.append(el('label','Number of questions'),sel);controls.append(b);root.append(controls,out);b.onclick=()=>{out.replaceChildren();const content=bank.filter(q=>!q.pre);const qs=mode==='diagnostic'?[...shuffle(bank.filter(q=>q.pre)).slice(0,3),...shuffle(content).slice(0,7)]:shuffle(content).slice(0,Number(sel.value));render(out,qs)}}document.querySelectorAll('[data-assess]').forEach(r=>setup(r,r.dataset.assess,window.ca11Bank||[]));const mixed=document.querySelector('[data-mixed]');if(mixed){const choices=el('div'),out=el('div'),sel=el('select');Object.entries(window.ca11Topics).forEach(([file,name])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;c.value=file;l.append(c,document.createTextNode(' '+name));choices.append(l)});[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of mixed exam questions');const b=el('button','Generate mixed exam');b.type='button';mixed.append(choices,el('label','Number of questions'),sel,b,out);b.onclick=async()=>{out.replaceChildren();const files=[...choices.querySelectorAll('input:checked')].map(c=>c.value);if(!files.length){out.textContent='Select at least one topic.';return}b.disabled=true;try{const pools=[];for(const file of files){const bank=window.ca11EmbeddedBanks?.[file];if(!bank)throw Error('Bank unavailable');pools.push(shuffle(bank.filter(q=>!q.pre)))}const qs=[],seen=new Set();while(qs.length<Number(sel.value)&&pools.some(p=>p.length)){for(const pool of pools){if(qs.length>=Number(sel.value))break;if(pool.length){const q=pool.pop();if(!seen.has(q.q)){seen.add(q.q);qs.push(q)}}}}if(qs.length<Number(sel.value))out.append(el("p",`Only ${qs.length} distinct questions are available for this selection.`));render(out,shuffle(qs))}catch(e){out.textContent='Unable to load questions. Please try again.'}finally{b.disabled=false}}}})();
+</script></main></body></html>

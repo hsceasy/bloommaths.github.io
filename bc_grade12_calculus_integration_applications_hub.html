@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+
+<html lang="en-CA"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex" name="robots"/><title>Integration techniques and applications | Calculus 12 | Viorosa Maths</title><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#fffcf7;color:#50404b;font:16px/1.65 system-ui,sans-serif}main,nav{max-width:1000px;margin:auto;padding:20px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #eadbd3}a{color:#87465d}h1,h2,h3,summary{color:#87465d}h1{font-size:clamp(28px,5vw,42px);line-height:1.2}header,.tile,details{background:white;border:1px solid #eadbd3;border-radius:15px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:700} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.tile{margin:0}.tile a{font-weight:700}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#87465d}.concept-step{padding:16px;background:#f8e9ef;border-radius:12px;margin:14px 0}.question{background:#e8edf9;padding:14px;border-radius:10px;margin:12px 0}.try-card{background:#e8f0e3;padding:14px;border-radius:10px;margin:12px 0}.meta{font-weight:700}.equation{overflow:auto}svg,img{max-width:100%;height:auto}progress{width:100%;accent-color:#a16b83}small{color:#756575} .flower{display:flex;gap:12px;align-items:center}.flower svg{width:55px;flex:none} [hidden]{display:none!important}
+.vm-note-card,.el-rule,.ta-rule{background:#f8e9ef;border-radius:10px;padding:12px;margin:12px 0}.ta-frac,.frac,.rv-frac,.vm-teach-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.ta-frac>span:first-child,.frac>span:first-child,.rv-frac>span:first-child,.vm-teach-frac>span:first-child{border-bottom:1px solid currentColor}table{border-collapse:collapse;max-width:100%;margin:12px 0}td,th{padding:6px;border:1px solid #eadbd3}.concept-inner,.lesson-body{min-width:0;overflow-wrap:break-word}.vm-step,.vm-teach-line{margin:12px 0}.vm-example-label{font-weight:700}.concept-step svg{display:block;margin:12px auto}.concept-step{overflow-x:auto}
+[data-assess] fieldset,[data-mixed] fieldset{border:1px solid #eadbd3;border-radius:12px;margin:16px 0;padding:12px}fieldset legend{font-weight:600}fieldset label,[data-mixed] label{display:block;padding:7px}button,select{font:inherit;padding:8px 14px;border:1px solid #c9a7b6;border-radius:8px;margin:8px;background:#fff;color:#87465d}button{cursor:pointer;background:#87465d;color:white}button:disabled{opacity:.6}
+
+/* NSW Year 11 visual system, scoped to Canadian senior courses */
+main{max-width:1120px;padding:30px 22px 60px} .viorosa-nav{max-width:none;margin:0;padding:14px 22px;background:#fffcf7;gap:16px;flex-wrap:wrap;font-size:14px}.viorosa-nav a{text-decoration:none;font-weight:650}.viorosa-wordmark{font:700 27px Georgia,serif!important;letter-spacing:-1px;color:#a64e65}.viorosa-wordmark small{display:block;text-align:center;font:700 9px system-ui;letter-spacing:3px;color:#a64e65}.hero{position:relative;overflow:hidden;padding:38px 34px;background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);border-radius:24px;margin:0 0 22px}.hero-copy{position:relative;z-index:1;max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:#50404b;margin:0 0 12px}.hero svg{position:absolute;right:15px;bottom:0;width:23%;height:95%;max-width:230px}.tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#87465a}h2{font:500 1.65rem Georgia,serif}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.topic{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:17px;border-top:4px solid #e6b7ac;box-shadow:0 5px 20px #50404b08}.topic:nth-child(3n+2){border-top-color:#c4cdb6}.topic:nth-child(3n){border-top-color:#d9c8e8}.topic h3{margin:0;color:#50404b}.open{display:block;background:#87465a;color:white;padding:10px 15px;border-radius:10px;text-decoration:none;margin-top:auto;text-align:center}.mixed-panel{background:linear-gradient(110deg,#fff5ed,#fff9e8);padding:24px;border-radius:17px}.resource-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.resource-tabs button{margin:0;padding:13px 16px;border:1px solid #e5cfc4;border-radius:13px;background:#fff4e9;color:#87465a;font-weight:650}.resource-tabs button[aria-pressed=true]{background:#87465a;color:white}.hub-tab{background:white;border:1px solid #eadbd3;border-radius:17px;padding:22px;box-shadow:0 5px 20px #50404b08}.lesson-fold{background:#fffaf5;border-radius:14px}.concept-step{background:transparent;padding:0;overflow:visible}.teaching-key,.teaching-worked,.teaching-try,.concept-step .question,.concept-step .try-card{padding:16px 18px;margin:14px 0;border-radius:12px;border:1px solid;overflow-x:auto}.teaching-key{background:#fff0e4;border-color:#ebd2bd}.teaching-worked,.concept-step .question{background:#e9f0e4;border-color:#cbdac2}.teaching-try,.concept-step .try-card{background:#f3eaf8;border-color:#e0cfe9}.teaching-label,.meta{font-weight:750;color:#87465a}.teaching-key .vm-note-card,.teaching-key .el-rule,.teaching-key .ta-rule{background:#fffaf5}.concept-step .answer{background:#ffffff80;padding:12px;border-radius:10px}.concept-step details{background:#ffffff80}.flower{padding:14px;background:#fffaf5;border:1px solid #eadbd3;border-radius:14px}.flower>div{flex:1}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a64e65;outline-offset:3px}@media(max-width:650px){main{padding:20px 14px}.hero{padding:25px 20px}.hero-copy{max-width:100%}.hero svg{opacity:.18;width:40%}.topics{grid-template-columns:1fr}.resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-tab{padding:13px}}
+
+/* Keep banner botanical art compact; do not resize teaching diagrams. */
+.hero > svg.hero-botanical{position:absolute;right:24px;bottom:12px;width:100px;height:128px;max-width:100px;max-height:128px;pointer-events:none}
+.hero-copy{max-width:calc(100% - 120px)}
+@media(max-width:650px){.hero > svg.hero-botanical{right:12px;bottom:8px;width:62px;height:80px;max-width:62px;max-height:80px;opacity:.35}.hero-copy{max-width:100%}}
+
+/* Match NSW senior page geometry, independent of shared site styles. */
+main .hero{background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);padding:38px 34px;min-height:245px;display:flex;align-items:center;margin-top:4px}.hero-copy{max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;color:#50404b;margin:22px 0}.hero .tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.hero > svg.hero-botanical{width:23%;height:90%;max-width:190px;max-height:220px;right:24px;bottom:10px}.learning-overview{background:#fcf7f2;border:1px solid #eadbd3;border-radius:16px;padding:18px 20px;margin:18px 0}.learning-overview h2{margin:0 0 8px}.learning-overview p{margin:8px 0}.resource-tabs button{min-height:50px}.course-back{display:inline-block;margin-bottom:4px}.lesson-fold>summary{padding:8px 0}.hub-tab:not([hidden]){display:block!important}.lesson-fold label{display:block;padding:12px;background:#edf2e9;border-radius:10px} @media(max-width:650px){main .hero{padding:25px 20px;min-height:0}.hero-copy{max-width:100%}.hero > svg.hero-botanical{width:75px;height:100px;opacity:.2;right:10px}.hero h1{margin:14px 0}}</style><style>.lesson-complete-flower{width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px;display:inline-block}.lesson-complete-flower[hidden]{display:none!important}.key-mini-examples{margin:12px 0;padding:12px 15px;border-left:3px solid #d7a58c;background:#fff9f3;border-radius:8px}.key-mini-examples p{margin:6px 0;line-height:1.65}</style><style>details.lesson-fold > summary > .lesson-complete-flower {display:none!important} details.lesson-fold:has(input[data-lesson]:checked) > summary > .lesson-complete-flower {display:inline-block!important; width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px}</style><style id="viorosa-grade9-12-type">
+/* Match the Ontario Grade 10 typography; leave the wordmark and maths rendering alone. */
+body{font-family:system-ui,sans-serif!important}
+main h1,.ca-welcome h1,.g9-title{font-family:Georgia,serif!important;font-weight:400!important;letter-spacing:normal!important}
+main h2,main h3,main h4,main summary,.ca-section h2,.ca-choice h3,.growth-center>section h2{font-family:system-ui,sans-serif!important}
+main button,main select,main input,main textarea{font-family:system-ui,sans-serif!important}
+</style>
+<style id="viorosa-batch43">
+body{background:#fff5f5;color:#50404b;font-family:system-ui,sans-serif!important}
+main h1,main h2,main h3,main h4,main summary{text-align:left}
+main .hero{background:linear-gradient(115deg,#f9e3e8,#f9eddb 75%,#eee5f4);min-height:0;padding:30px 28px}
+main .hero h1{margin:12px 0;line-height:1.2} .hero-copy{max-width:calc(100% - 125px)}
+main .hero > svg.hero-botanical{width:100px;height:128px;right:20px;bottom:10px;max-width:100px}
+main .tile,main .topic,main .hub-tab,main .lesson-fold,main .learning-overview,main .flower,main .mixed-panel,main .v-mixed-collapse,main details.v42{background:#fae9ed!important;border-color:#e6cbd3;box-shadow:none}
+main .topic:nth-child(3n+2){background:#e9efe3!important}main .topic:nth-child(3n){background:#eee5f4!important}
+main .concept-step,main .lesson-body{background:transparent!important}
+main .teaching-key{background:#f8e2e9!important;border-color:#e6c2d0}
+main .teaching-worked,main .concept-step .question,main .y12-worked-example{background:#e7efe1!important;border-color:#cbdac2}
+main .teaching-try,main .concept-step .try-card{background:#fff1ce!important;border-color:#e9d9a9}
+main .concept-step .answer,main .concept-step details,main .key-mini-examples,main .teaching-key .vm-note-card,main .teaching-key .el-rule,main .teaching-key .ta-rule{background:transparent!important;border-color:#d7bfc7}
+main .resource-tabs button{background:#f4dfe7;color:#713e52;border-color:#dfbdcb}main .resource-tabs button:nth-child(2){background:#e5eddf}main .resource-tabs button:nth-child(3){background:#f9edcd}main .resource-tabs button:nth-child(4){background:#eae0f2}main .resource-tabs button[aria-pressed=true]{background:#87465a;color:#fff}
+main .lesson-fold>summary{line-height:1.5;padding:8px 0}main .lesson-fold h4{margin:0 0 10px}main .lesson-body p{margin:9px 0;line-height:1.65}main .lesson-body figure{max-width:100%;overflow-x:auto}main fieldset{min-width:0;overflow-wrap:anywhere}main select{max-width:100%}main button{white-space:normal}main .ca-choice{background:#f8e4ea!important}main .ca-choice:nth-child(3n+2){background:#e8efe3!important}main .ca-choice:nth-child(3n){background:#eee5f4!important}
+@media(max-width:650px){main .hero{padding:22px 16px}main .hero-copy{max-width:100%}main .hero > svg.hero-botanical{width:65px;height:85px;opacity:.18}main .hub-tab{padding:12px}main .teaching-key,main .concept-step .question,main .concept-step .try-card{padding:12px}main .resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body><nav class="viorosa-nav"><a class="viorosa-wordmark" href="index.html">viorosa<small>M A T H S</small></a><a href="bc_grade12_calculus.html">← Back to course</a></nav><main><a class="course-back" href="bc_grade12_calculus.html">← Back to course</a><header class="hero"><div class="hero-copy"><p class="eyebrow">VIOROSA MATHS · BRITISH COLUMBIA · GRADE 12</p><h1>Integration techniques and applications</h1><p class="tagline">Confidence that grows.</p><p>Build understanding with worked examples and practice.</p></div><svg aria-hidden="true" class="hero-botanical" height="128" preserveaspectratio="xMidYMid meet" viewbox="0 0 180 230" width="100"><g fill="none" stroke="#829676" stroke-width="1.8"><path d="M90 230Q50 150 72 70M90 230Q132 140 128 35M90 230Q100 155 35 115"></path><path d="M82 175Q25 140 50 180Q65 192 82 175M100 170Q153 125 147 165Q125 183 100 170" fill="#b8c5a9"></path></g><g fill="#e5b1bc" stroke="#bc8493"><circle cx="72" cy="70" r="20"></circle><path d="M60 72Q55 50 78 58Q92 80 67 82Q55 68 78 65Q82 76 70 74" fill="none"></path></g><g fill="#c9b7df" stroke="#a68dbd"><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(0 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(72 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(144 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(216 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(288 128 35)"></ellipse></g><circle cx="128" cy="35" fill="#d7b66c" r="5"></circle><g fill="#f1d5a5" stroke="#d5b578"><circle cx="35" cy="115" r="12"></circle></g></svg></header><section class="learning-overview"><h2>What you’ll learn</h2><p>1. Substitution</p><p>2. Accumulation and motion</p><p>3. Numerical integration</p></section><div aria-label="Topic resources" class="resource-tabs" role="group"><button aria-controls="ca-tab-0" aria-pressed="false" data-ca-tab="" type="button">Diagnostic Test</button><button aria-controls="ca-tab-1" aria-pressed="false" data-ca-tab="" type="button">Course Notes</button><button aria-controls="ca-tab-2" aria-pressed="false" data-ca-tab="" type="button">Skills Quiz</button><button aria-controls="ca-tab-3" aria-pressed="false" data-ca-tab="" type="button">Exam Practice</button></div><section class="hub-tab" hidden="" id="ca-tab-0"><h2>Diagnostic Test</h2><div data-assess="diagnostic"></div></section><section class="hub-tab" hidden="" id="ca-tab-1"><h2>Course Notes</h2><details class="lesson-fold"><summary>1. Substitution<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>Reverse the chain rule: choose u=g(x), so du=g′(x) dx. Rewrite the entire integral in u, integrate, then substitute back. For definite integrals either change both bounds or return to x before evaluating.</p><p>Look for an inner expression whose derivative appears as a factor. Replace both the inner expression and its differential; no x should remain in the integral in u.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Find ∫2x(x²+1)³ dx.</p><div class="answer"><p>u=x²+1, du=2x dx.</p><p>∫u³ du=u⁴/4+C.</p><p>=(x²+1)⁴/4+C.</p><p>Choose u=x²+1 because its derivative is 2x. Replace 2x dx by du. Integrate u³ and replace u with x²+1. Differentiation confirms the result.</p><figure style="margin:12px 0"><div style="padding:12px;text-align:center;border:1px solid #b9cdbb;border-radius:10px">x² + 1 → u<br/>2x dx → du<br/>∫u³ du → u⁴/4 + C → (x² + 1)⁴/4 + C</div></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Find ∫3x²e^(x³) dx.</p><details><summary>Show solution</summary><div class="answer"><p>u=x³, du=3x² dx.</p><p>e^(x³)+C.</p><p>The derivative of x³ is 3x², so the entire integrand becomes eᵘ du. Integrate and substitute back.</p></div></details></div></div></section><label><input data-lesson="1" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>2. Accumulation and motion<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>Integrating a rate gives net change. Position change is ∫v(t) dt; total distance is ∫|v(t)| dt. Split at velocity zeros. Accumulation F(x)=∫ₐˣ f(t) dt has derivative f(x) when f is continuous.</p><p>Velocity is signed: negative velocity indicates motion in the opposite direction. Displacement adds signed areas; distance adds their magnitudes. Find all zeros of velocity before calculating distance.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Velocity v(t)=2t−4 on [0,3]. Find displacement and distance.</p><div class="answer"><p>Displacement=[t²−4t]₀³=−3.</p><p>Velocity changes sign at t=2.</p><p>Distance=4+1=5.</p><p>From 0 to 2 the triangular signed area is −4; from 2 to 3 it is +1. Displacement is −4+1=−3, whereas distance is 4+1=5.</p><figure style="margin:12px 0"><svg style="width:100%;height:auto;max-width:540px" role="img" aria-label="Worked example graph"  xmlns:xlink="http://www.w3.org/1999/xlink" width="388.8pt" height="201.6pt" viewBox="0 0 388.8 201.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T00:46:16.845015</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg17652-figure_1">
+  <g id="svg17652-patch_1">
+   <path d="M 0 201.6 
+L 388.8 201.6 
+L 388.8 0 
+L 0 0 
+L 0 201.6 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="svg17652-axes_1">
+   <g id="svg17652-patch_2">
+    <path d="M 32.56 159.64 
+L 378 159.64 
+L 378 10.8 
+L 32.56 10.8 
+L 32.56 159.64 
+z
+" style="fill: none; opacity: 0"/>
+   </g>
+   <g id="svg17652-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="svg17652-m5c86ed4af3" d="M 48.261818 -48.725455 
+L 48.261818 -138.931515 
+L 49.832 -138.931515 
+L 51.402182 -138.931515 
+L 52.972364 -138.931515 
+L 54.542545 -138.931515 
+L 56.112727 -138.931515 
+L 57.682909 -138.931515 
+L 59.253091 -138.931515 
+L 60.823273 -138.931515 
+L 62.393455 -138.931515 
+L 63.963636 -138.931515 
+L 65.533818 -138.931515 
+L 67.104 -138.931515 
+L 68.674182 -138.931515 
+L 70.244364 -138.931515 
+L 71.814545 -138.931515 
+L 73.384727 -138.931515 
+L 74.954909 -138.931515 
+L 76.525091 -138.931515 
+L 78.095273 -138.931515 
+L 79.665455 -138.931515 
+L 81.235636 -138.931515 
+L 82.805818 -138.931515 
+L 84.376 -138.931515 
+L 85.946182 -138.931515 
+L 87.516364 -138.931515 
+L 89.086545 -138.931515 
+L 90.656727 -138.931515 
+L 92.226909 -138.931515 
+L 93.797091 -138.931515 
+L 95.367273 -138.931515 
+L 96.937455 -138.931515 
+L 98.507636 -138.931515 
+L 100.077818 -138.931515 
+L 101.648 -138.931515 
+L 103.218182 -138.931515 
+L 104.788364 -138.931515 
+L 106.358545 -138.931515 
+L 107.928727 -138.931515 
+L 109.498909 -138.931515 
+L 111.069091 -138.931515 
+L 112.639273 -138.931515 
+L 114.209455 -138.931515 
+L 115.779636 -138.931515 
+L 117.349818 -138.931515 
+L 118.92 -138.931515 
+L 120.490182 -138.931515 
+L 122.060364 -138.931515 
+L 123.630545 -138.931515 
+L 125.200727 -138.931515 
+L 126.770909 -138.931515 
+L 128.341091 -138.931515 
+L 129.911273 -138.931515 
+L 131.481455 -138.931515 
+L 133.051636 -138.931515 
+L 134.621818 -138.931515 
+L 136.192 -138.931515 
+L 137.762182 -138.931515 
+L 139.332364 -138.931515 
+L 140.902545 -138.931515 
+L 142.472727 -138.931515 
+L 144.042909 -138.931515 
+L 145.613091 -138.931515 
+L 147.183273 -138.931515 
+L 148.753455 -138.931515 
+L 150.323636 -138.931515 
+L 151.893818 -138.931515 
+L 153.464 -138.931515 
+L 155.034182 -138.931515 
+L 156.604364 -138.931515 
+L 158.174545 -138.931515 
+L 159.744727 -138.931515 
+L 161.314909 -138.931515 
+L 162.885091 -138.931515 
+L 164.455273 -138.931515 
+L 166.025455 -138.931515 
+L 167.595636 -138.931515 
+L 169.165818 -138.931515 
+L 170.736 -138.931515 
+L 172.306182 -138.931515 
+L 173.876364 -138.931515 
+L 175.446545 -138.931515 
+L 177.016727 -138.931515 
+L 178.586909 -138.931515 
+L 180.157091 -138.931515 
+L 181.727273 -138.931515 
+L 183.297455 -138.931515 
+L 184.867636 -138.931515 
+L 186.437818 -138.931515 
+L 188.008 -138.931515 
+L 189.578182 -138.931515 
+L 191.148364 -138.931515 
+L 192.718545 -138.931515 
+L 194.288727 -138.931515 
+L 195.858909 -138.931515 
+L 197.429091 -138.931515 
+L 198.999273 -138.931515 
+L 200.569455 -138.931515 
+L 202.139636 -138.931515 
+L 203.709818 -138.931515 
+L 205.28 -138.931515 
+L 206.850182 -138.931515 
+L 208.420364 -138.931515 
+L 209.990545 -138.931515 
+L 211.560727 -138.931515 
+L 213.130909 -138.931515 
+L 214.701091 -138.931515 
+L 216.271273 -138.931515 
+L 217.841455 -138.931515 
+L 219.411636 -138.931515 
+L 220.981818 -138.931515 
+L 222.552 -138.931515 
+L 224.122182 -138.931515 
+L 225.692364 -138.931515 
+L 227.262545 -138.931515 
+L 228.832727 -138.931515 
+L 230.402909 -138.931515 
+L 231.973091 -138.931515 
+L 233.543273 -138.931515 
+L 235.113455 -138.931515 
+L 236.683636 -138.931515 
+L 238.253818 -138.931515 
+L 239.824 -138.931515 
+L 241.394182 -138.931515 
+L 242.964364 -138.931515 
+L 244.534545 -138.931515 
+L 246.104727 -138.931515 
+L 247.674909 -138.931515 
+L 249.245091 -138.931515 
+L 250.815273 -138.931515 
+L 252.385455 -138.931515 
+L 253.955636 -138.931515 
+L 255.525818 -138.931515 
+L 257.096 -138.931515 
+L 257.096 -138.706 
+L 257.096 -138.706 
+L 255.525818 -138.029455 
+L 253.955636 -137.352909 
+L 252.385455 -136.676364 
+L 250.815273 -135.999818 
+L 249.245091 -135.323273 
+L 247.674909 -134.646727 
+L 246.104727 -133.970182 
+L 244.534545 -133.293636 
+L 242.964364 -132.617091 
+L 241.394182 -131.940545 
+L 239.824 -131.264 
+L 238.253818 -130.587455 
+L 236.683636 -129.910909 
+L 235.113455 -129.234364 
+L 233.543273 -128.557818 
+L 231.973091 -127.881273 
+L 230.402909 -127.204727 
+L 228.832727 -126.528182 
+L 227.262545 -125.851636 
+L 225.692364 -125.175091 
+L 224.122182 -124.498545 
+L 222.552 -123.822 
+L 220.981818 -123.145455 
+L 219.411636 -122.468909 
+L 217.841455 -121.792364 
+L 216.271273 -121.115818 
+L 214.701091 -120.439273 
+L 213.130909 -119.762727 
+L 211.560727 -119.086182 
+L 209.990545 -118.409636 
+L 208.420364 -117.733091 
+L 206.850182 -117.056545 
+L 205.28 -116.38 
+L 203.709818 -115.703455 
+L 202.139636 -115.026909 
+L 200.569455 -114.350364 
+L 198.999273 -113.673818 
+L 197.429091 -112.997273 
+L 195.858909 -112.320727 
+L 194.288727 -111.644182 
+L 192.718545 -110.967636 
+L 191.148364 -110.291091 
+L 189.578182 -109.614545 
+L 188.008 -108.938 
+L 186.437818 -108.261455 
+L 184.867636 -107.584909 
+L 183.297455 -106.908364 
+L 181.727273 -106.231818 
+L 180.157091 -105.555273 
+L 178.586909 -104.878727 
+L 177.016727 -104.202182 
+L 175.446545 -103.525636 
+L 173.876364 -102.849091 
+L 172.306182 -102.172545 
+L 170.736 -101.496 
+L 169.165818 -100.819455 
+L 167.595636 -100.142909 
+L 166.025455 -99.466364 
+L 164.455273 -98.789818 
+L 162.885091 -98.113273 
+L 161.314909 -97.436727 
+L 159.744727 -96.760182 
+L 158.174545 -96.083636 
+L 156.604364 -95.407091 
+L 155.034182 -94.730545 
+L 153.464 -94.054 
+L 151.893818 -93.377455 
+L 150.323636 -92.700909 
+L 148.753455 -92.024364 
+L 147.183273 -91.347818 
+L 145.613091 -90.671273 
+L 144.042909 -89.994727 
+L 142.472727 -89.318182 
+L 140.902545 -88.641636 
+L 139.332364 -87.965091 
+L 137.762182 -87.288545 
+L 136.192 -86.612 
+L 134.621818 -85.935455 
+L 133.051636 -85.258909 
+L 131.481455 -84.582364 
+L 129.911273 -83.905818 
+L 128.341091 -83.229273 
+L 126.770909 -82.552727 
+L 125.200727 -81.876182 
+L 123.630545 -81.199636 
+L 122.060364 -80.523091 
+L 120.490182 -79.846545 
+L 118.92 -79.17 
+L 117.349818 -78.493455 
+L 115.779636 -77.816909 
+L 114.209455 -77.140364 
+L 112.639273 -76.463818 
+L 111.069091 -75.787273 
+L 109.498909 -75.110727 
+L 107.928727 -74.434182 
+L 106.358545 -73.757636 
+L 104.788364 -73.081091 
+L 103.218182 -72.404545 
+L 101.648 -71.728 
+L 100.077818 -71.051455 
+L 98.507636 -70.374909 
+L 96.937455 -69.698364 
+L 95.367273 -69.021818 
+L 93.797091 -68.345273 
+L 92.226909 -67.668727 
+L 90.656727 -66.992182 
+L 89.086545 -66.315636 
+L 87.516364 -65.639091 
+L 85.946182 -64.962545 
+L 84.376 -64.286 
+L 82.805818 -63.609455 
+L 81.235636 -62.932909 
+L 79.665455 -62.256364 
+L 78.095273 -61.579818 
+L 76.525091 -60.903273 
+L 74.954909 -60.226727 
+L 73.384727 -59.550182 
+L 71.814545 -58.873636 
+L 70.244364 -58.197091 
+L 68.674182 -57.520545 
+L 67.104 -56.844 
+L 65.533818 -56.167455 
+L 63.963636 -55.490909 
+L 62.393455 -54.814364 
+L 60.823273 -54.137818 
+L 59.253091 -53.461273 
+L 57.682909 -52.784727 
+L 56.112727 -52.108182 
+L 54.542545 -51.431636 
+L 52.972364 -50.755091 
+L 51.402182 -50.078545 
+L 49.832 -49.402 
+L 48.261818 -48.725455 
+z
+" style="stroke: #896079; stroke-opacity: 0.3"/>
+    </defs>
+    <g clip-path="url(#svg17652-p801371b996)">
+     <use xlink:href="#svg17652-m5c86ed4af3" x="0" y="201.6" style="fill: #896079; fill-opacity: 0.3; stroke: #896079; stroke-opacity: 0.3"/>
+    </g>
+   </g>
+   <g id="svg17652-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="svg17652-mb5707063e2" d="M 258.666182 -139.382545 
+L 258.666182 -138.931515 
+L 260.236364 -138.931515 
+L 261.806545 -138.931515 
+L 263.376727 -138.931515 
+L 264.946909 -138.931515 
+L 266.517091 -138.931515 
+L 268.087273 -138.931515 
+L 269.657455 -138.931515 
+L 271.227636 -138.931515 
+L 272.797818 -138.931515 
+L 274.368 -138.931515 
+L 275.938182 -138.931515 
+L 277.508364 -138.931515 
+L 279.078545 -138.931515 
+L 280.648727 -138.931515 
+L 282.218909 -138.931515 
+L 283.789091 -138.931515 
+L 285.359273 -138.931515 
+L 286.929455 -138.931515 
+L 288.499636 -138.931515 
+L 290.069818 -138.931515 
+L 291.64 -138.931515 
+L 293.210182 -138.931515 
+L 294.780364 -138.931515 
+L 296.350545 -138.931515 
+L 297.920727 -138.931515 
+L 299.490909 -138.931515 
+L 301.061091 -138.931515 
+L 302.631273 -138.931515 
+L 304.201455 -138.931515 
+L 305.771636 -138.931515 
+L 307.341818 -138.931515 
+L 308.912 -138.931515 
+L 310.482182 -138.931515 
+L 312.052364 -138.931515 
+L 313.622545 -138.931515 
+L 315.192727 -138.931515 
+L 316.762909 -138.931515 
+L 318.333091 -138.931515 
+L 319.903273 -138.931515 
+L 321.473455 -138.931515 
+L 323.043636 -138.931515 
+L 324.613818 -138.931515 
+L 326.184 -138.931515 
+L 327.754182 -138.931515 
+L 329.324364 -138.931515 
+L 330.894545 -138.931515 
+L 332.464727 -138.931515 
+L 334.034909 -138.931515 
+L 335.605091 -138.931515 
+L 337.175273 -138.931515 
+L 338.745455 -138.931515 
+L 340.315636 -138.931515 
+L 341.885818 -138.931515 
+L 343.456 -138.931515 
+L 345.026182 -138.931515 
+L 346.596364 -138.931515 
+L 348.166545 -138.931515 
+L 349.736727 -138.931515 
+L 351.306909 -138.931515 
+L 352.877091 -138.931515 
+L 354.447273 -138.931515 
+L 356.017455 -138.931515 
+L 357.587636 -138.931515 
+L 359.157818 -138.931515 
+L 360.728 -138.931515 
+L 362.298182 -138.931515 
+L 362.298182 -184.034545 
+L 362.298182 -184.034545 
+L 360.728 -183.358 
+L 359.157818 -182.681455 
+L 357.587636 -182.004909 
+L 356.017455 -181.328364 
+L 354.447273 -180.651818 
+L 352.877091 -179.975273 
+L 351.306909 -179.298727 
+L 349.736727 -178.622182 
+L 348.166545 -177.945636 
+L 346.596364 -177.269091 
+L 345.026182 -176.592545 
+L 343.456 -175.916 
+L 341.885818 -175.239455 
+L 340.315636 -174.562909 
+L 338.745455 -173.886364 
+L 337.175273 -173.209818 
+L 335.605091 -172.533273 
+L 334.034909 -171.856727 
+L 332.464727 -171.180182 
+L 330.894545 -170.503636 
+L 329.324364 -169.827091 
+L 327.754182 -169.150545 
+L 326.184 -168.474 
+L 324.613818 -167.797455 
+L 323.043636 -167.120909 
+L 321.473455 -166.444364 
+L 319.903273 -165.767818 
+L 318.333091 -165.091273 
+L 316.762909 -164.414727 
+L 315.192727 -163.738182 
+L 313.622545 -163.061636 
+L 312.052364 -162.385091 
+L 310.482182 -161.708545 
+L 308.912 -161.032 
+L 307.341818 -160.355455 
+L 305.771636 -159.678909 
+L 304.201455 -159.002364 
+L 302.631273 -158.325818 
+L 301.061091 -157.649273 
+L 299.490909 -156.972727 
+L 297.920727 -156.296182 
+L 296.350545 -155.619636 
+L 294.780364 -154.943091 
+L 293.210182 -154.266545 
+L 291.64 -153.59 
+L 290.069818 -152.913455 
+L 288.499636 -152.236909 
+L 286.929455 -151.560364 
+L 285.359273 -150.883818 
+L 283.789091 -150.207273 
+L 282.218909 -149.530727 
+L 280.648727 -148.854182 
+L 279.078545 -148.177636 
+L 277.508364 -147.501091 
+L 275.938182 -146.824545 
+L 274.368 -146.148 
+L 272.797818 -145.471455 
+L 271.227636 -144.794909 
+L 269.657455 -144.118364 
+L 268.087273 -143.441818 
+L 266.517091 -142.765273 
+L 264.946909 -142.088727 
+L 263.376727 -141.412182 
+L 261.806545 -140.735636 
+L 260.236364 -140.059091 
+L 258.666182 -139.382545 
+z
+" style="stroke: #779b83; stroke-opacity: 0.4"/>
+    </defs>
+    <g clip-path="url(#svg17652-p801371b996)">
+     <use xlink:href="#svg17652-mb5707063e2" x="0" y="201.6" style="fill: #779b83; fill-opacity: 0.4; stroke: #779b83; stroke-opacity: 0.4"/>
+    </g>
+   </g>
+   <g id="svg17652-matplotlib.axis_1">
+    <g id="svg17652-xtick_1">
+     <g id="svg17652-line2d_1">
+      <path d="M 48.261818 159.64 
+L 48.261818 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_2">
+      <defs>
+       <path id="svg17652-m38635122bd" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="48.261818" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_1">
+      <!-- 0.0 -->
+      <g transform="translate(40.310256 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-30" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+        <path id="svg17652-DejaVuSans-2e" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-30"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-30" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_2">
+     <g id="svg17652-line2d_3">
+      <path d="M 100.601212 159.64 
+L 100.601212 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_4">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="100.601212" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_2">
+      <!-- 0.5 -->
+      <g transform="translate(92.64965 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-35" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-30"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-35" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_3">
+     <g id="svg17652-line2d_5">
+      <path d="M 152.940606 159.64 
+L 152.940606 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_6">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="152.940606" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_3">
+      <!-- 1.0 -->
+      <g transform="translate(144.989044 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-31" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-31"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-30" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_4">
+     <g id="svg17652-line2d_7">
+      <path d="M 205.28 159.64 
+L 205.28 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_8">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="205.28" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_4">
+      <!-- 1.5 -->
+      <g transform="translate(197.328438 174.238437) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-31"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-35" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_5">
+     <g id="svg17652-line2d_9">
+      <path d="M 257.619394 159.64 
+L 257.619394 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_10">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="257.619394" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_5">
+      <!-- 2.0 -->
+      <g transform="translate(249.667831 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-32" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-32"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-30" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_6">
+     <g id="svg17652-line2d_11">
+      <path d="M 309.958788 159.64 
+L 309.958788 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_12">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="309.958788" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_6">
+      <!-- 2.5 -->
+      <g transform="translate(302.007225 174.238437) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-32"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-35" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-xtick_7">
+     <g id="svg17652-line2d_13">
+      <path d="M 362.298182 159.64 
+L 362.298182 10.8 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_14">
+      <g>
+       <use xlink:href="#svg17652-m38635122bd" x="362.298182" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_7">
+      <!-- 3.0 -->
+      <g transform="translate(354.346619 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-33" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-33"/>
+       <use xlink:href="#svg17652-DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#svg17652-DejaVuSans-30" transform="translate(95.410156 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-text_8">
+     <!-- t -->
+     <g transform="translate(203.319844 187.916562) scale(0.1 -0.1)">
+      <defs>
+       <path id="svg17652-DejaVuSans-74" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#svg17652-DejaVuSans-74"/>
+     </g>
+    </g>
+   </g>
+   <g id="svg17652-matplotlib.axis_2">
+    <g id="svg17652-ytick_1">
+     <g id="svg17652-line2d_15">
+      <path d="M 32.56 152.874545 
+L 378 152.874545 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_16">
+      <defs>
+       <path id="svg17652-m183702f3a8" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="152.874545" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_9">
+      <!-- −4 -->
+      <g transform="translate(10.817813 156.673764) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg17652-DejaVuSans-2212" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+        <path id="svg17652-DejaVuSans-34" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg17652-DejaVuSans-2212"/>
+       <use xlink:href="#svg17652-DejaVuSans-34" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_2">
+     <g id="svg17652-line2d_17">
+      <path d="M 32.56 130.32303 
+L 378 130.32303 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_18">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="130.32303" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_10">
+      <!-- −3 -->
+      <g transform="translate(10.817813 134.122249) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-2212"/>
+       <use xlink:href="#svg17652-DejaVuSans-33" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_3">
+     <g id="svg17652-line2d_19">
+      <path d="M 32.56 107.771515 
+L 378 107.771515 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_20">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="107.771515" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_11">
+      <!-- −2 -->
+      <g transform="translate(10.817813 111.570734) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-2212"/>
+       <use xlink:href="#svg17652-DejaVuSans-32" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_4">
+     <g id="svg17652-line2d_21">
+      <path d="M 32.56 85.22 
+L 378 85.22 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_22">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="85.22" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_12">
+      <!-- −1 -->
+      <g transform="translate(10.817813 89.019219) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-2212"/>
+       <use xlink:href="#svg17652-DejaVuSans-31" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_5">
+     <g id="svg17652-line2d_23">
+      <path d="M 32.56 62.668485 
+L 378 62.668485 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_24">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="62.668485" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_13">
+      <!-- 0 -->
+      <g transform="translate(19.1975 66.467704) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_6">
+     <g id="svg17652-line2d_25">
+      <path d="M 32.56 40.11697 
+L 378 40.11697 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_26">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="40.11697" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_14">
+      <!-- 1 -->
+      <g transform="translate(19.1975 43.916188) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-31"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg17652-ytick_7">
+     <g id="svg17652-line2d_27">
+      <path d="M 32.56 17.565455 
+L 378 17.565455 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg17652-line2d_28">
+      <g>
+       <use xlink:href="#svg17652-m183702f3a8" x="32.56" y="17.565455" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg17652-text_15">
+      <!-- 2 -->
+      <g transform="translate(19.1975 21.364673) scale(0.1 -0.1)">
+       <use xlink:href="#svg17652-DejaVuSans-32"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="svg17652-line2d_29">
+    <path d="M 48.261818 152.874545 
+L 362.298182 17.565455 
+L 362.298182 17.565455 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #896079; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-line2d_30">
+    <path d="M 32.56 62.668485 
+L 378 62.668485 
+" clip-path="url(#svg17652-p801371b996)" style="fill: none; stroke: #777777; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-patch_3">
+    <path d="M 32.56 159.64 
+L 32.56 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-patch_4">
+    <path d="M 378 159.64 
+L 378 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-patch_5">
+    <path d="M 32.56 159.64 
+L 378 159.64 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-patch_6">
+    <path d="M 32.56 10.8 
+L 378 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg17652-text_16">
+    <!-- −4 -->
+    <g transform="translate(111.069091 85.22) scale(0.1 -0.1)">
+     <use xlink:href="#svg17652-DejaVuSans-2212"/>
+     <use xlink:href="#svg17652-DejaVuSans-34" transform="translate(83.789062 0)"/>
+    </g>
+   </g>
+   <g id="svg17652-text_17">
+    <!-- +1 -->
+    <g transform="translate(315.192727 55.90303) scale(0.1 -0.1)">
+     <defs>
+      <path id="svg17652-DejaVuSans-2b" d="M 2944 4013 
+L 2944 2272 
+L 4684 2272 
+L 4684 1741 
+L 2944 1741 
+L 2944 0 
+L 2419 0 
+L 2419 1741 
+L 678 1741 
+L 678 2272 
+L 2419 2272 
+L 2419 4013 
+L 2944 4013 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#svg17652-DejaVuSans-2b"/>
+     <use xlink:href="#svg17652-DejaVuSans-31" transform="translate(83.789062 0)"/>
+    </g>
+   </g>
+   <g id="svg17652-legend_1">
+    <g id="svg17652-patch_7">
+     <path d="M 38.16 28.9425 
+L 114.7675 28.9425 
+Q 116.3675 28.9425 116.3675 27.3425 
+L 116.3675 16.4 
+Q 116.3675 14.8 114.7675 14.8 
+L 38.16 14.8 
+Q 36.56 14.8 36.56 16.4 
+L 36.56 27.3425 
+Q 36.56 28.9425 38.16 28.9425 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="svg17652-line2d_31">
+     <path d="M 39.76 21.27875 
+L 47.76 21.27875 
+L 55.76 21.27875 
+" style="fill: none; stroke: #896079; stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="svg17652-text_18">
+     <!-- v(t) = 2t − 4 -->
+     <g transform="translate(62.16 24.07875) scale(0.08 -0.08)">
+      <defs>
+       <path id="svg17652-DejaVuSans-76" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg17652-DejaVuSans-28" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg17652-DejaVuSans-29" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg17652-DejaVuSans-20" transform="scale(0.015625)"/>
+       <path id="svg17652-DejaVuSans-3d" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#svg17652-DejaVuSans-76"/>
+      <use xlink:href="#svg17652-DejaVuSans-28" transform="translate(59.179688 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-74" transform="translate(98.193359 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-29" transform="translate(137.402344 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-20" transform="translate(176.416016 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-3d" transform="translate(208.203125 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-20" transform="translate(291.992188 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-32" transform="translate(323.779297 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-74" transform="translate(387.402344 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-20" transform="translate(426.611328 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-2212" transform="translate(458.398438 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-20" transform="translate(542.1875 0)"/>
+      <use xlink:href="#svg17652-DejaVuSans-34" transform="translate(573.974609 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg17652-p801371b996">
+   <rect x="32.56" y="10.8" width="345.44" height="148.84"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure></div></div><div class="try-card"><h4>Now You Try</h4><p>A tank fills at 3t L/min for 4 minutes. Find added volume.</p><details><summary>Show solution</summary><div class="answer"><p>∫₀⁴3t dt=24 L.</p><p>The rate graph is a triangle of base 4 and height 12 L/min. Its area is ½×4×12=24 L.</p></div></details></div></div></section><label><input data-lesson="2" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>3. Numerical integration<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>For equally spaced samples with width h, trapezoidal estimate = h/2 × (first + twice the interior sum + last). It approximates signed area using straight segments.</p><p>Join adjacent sample points with straight segments. Each strip has area equal to its width times the average of its two endpoint heights. Interior heights occur twice when adding the strips.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Estimate ∫₀² f(x) dx with values 1,4,9 at x=0,1,2.</p><div class="answer"><p>h=1.</p><p>Estimate=(1+8+9)/2=9.</p><p>The first trapezoid contributes (1+4)/2=2.5 and the second contributes (4+9)/2=6.5. Their sum is 9. The true curve between samples is not known.</p><figure style="margin:12px 0"><svg style="width:100%;height:auto;max-width:540px" role="img" aria-label="Worked example graph"  xmlns:xlink="http://www.w3.org/1999/xlink" width="388.8pt" height="201.6pt" viewBox="0 0 388.8 201.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T00:46:16.762037</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg49844-figure_1">
+  <g id="svg49844-patch_1">
+   <path d="M 0 201.6 
+L 388.8 201.6 
+L 388.8 0 
+L 0 0 
+L 0 201.6 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="svg49844-axes_1">
+   <g id="svg49844-patch_2">
+    <path d="M 24.19 159.64 
+L 378 159.64 
+L 378 10.8 
+L 24.19 10.8 
+L 24.19 159.64 
+z
+" style="fill: none; opacity: 0"/>
+   </g>
+   <g id="svg49844-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="svg49844-maa0afb1fa8" d="M 40.272273 -63.759798 
+L 40.272273 -48.725455 
+L 201.095 -48.725455 
+L 361.917727 -48.725455 
+L 361.917727 -184.034545 
+L 361.917727 -184.034545 
+L 201.095 -108.862828 
+L 40.272273 -63.759798 
+z
+" style="stroke: #779b83; stroke-opacity: 0.3"/>
+    </defs>
+    <g clip-path="url(#svg49844-pde0139d537)">
+     <use xlink:href="#svg49844-maa0afb1fa8" x="0" y="201.6" style="fill: #779b83; fill-opacity: 0.3; stroke: #779b83; stroke-opacity: 0.3"/>
+    </g>
+   </g>
+   <g id="svg49844-matplotlib.axis_1">
+    <g id="svg49844-xtick_1">
+     <g id="svg49844-line2d_1">
+      <path d="M 40.272273 159.64 
+L 40.272273 10.8 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_2">
+      <defs>
+       <path id="svg49844-m60938c0331" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#svg49844-m60938c0331" x="40.272273" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_1">
+      <!-- 0 -->
+      <g transform="translate(37.091023 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-30" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-xtick_2">
+     <g id="svg49844-line2d_3">
+      <path d="M 201.095 159.64 
+L 201.095 10.8 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_4">
+      <g>
+       <use xlink:href="#svg49844-m60938c0331" x="201.095" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_2">
+      <!-- 1 -->
+      <g transform="translate(197.91375 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-31" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-31"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-xtick_3">
+     <g id="svg49844-line2d_5">
+      <path d="M 361.917727 159.64 
+L 361.917727 10.8 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_6">
+      <g>
+       <use xlink:href="#svg49844-m60938c0331" x="361.917727" y="159.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_3">
+      <!-- 2 -->
+      <g transform="translate(358.736477 174.238437) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-32" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-32"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-text_4">
+     <!-- x -->
+     <g transform="translate(198.135625 187.916562) scale(0.1 -0.1)">
+      <defs>
+       <path id="svg49844-DejaVuSans-78" d="M 3513 3500 
+L 2247 1797 
+L 3578 0 
+L 2900 0 
+L 1881 1375 
+L 863 0 
+L 184 0 
+L 1544 1831 
+L 300 3500 
+L 978 3500 
+L 1906 2253 
+L 2834 3500 
+L 3513 3500 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#svg49844-DejaVuSans-78"/>
+     </g>
+    </g>
+   </g>
+   <g id="svg49844-matplotlib.axis_2">
+    <g id="svg49844-ytick_1">
+     <g id="svg49844-line2d_7">
+      <path d="M 24.19 152.874545 
+L 378 152.874545 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_8">
+      <defs>
+       <path id="svg49844-m5944d0cb6f" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#svg49844-m5944d0cb6f" x="24.19" y="152.874545" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_5">
+      <!-- 0 -->
+      <g transform="translate(10.8275 156.673764) scale(0.1 -0.1)">
+       <use xlink:href="#svg49844-DejaVuSans-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-ytick_2">
+     <g id="svg49844-line2d_9">
+      <path d="M 24.19 122.805859 
+L 378 122.805859 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_10">
+      <g>
+       <use xlink:href="#svg49844-m5944d0cb6f" x="24.19" y="122.805859" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_6">
+      <!-- 2 -->
+      <g transform="translate(10.8275 126.605077) scale(0.1 -0.1)">
+       <use xlink:href="#svg49844-DejaVuSans-32"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-ytick_3">
+     <g id="svg49844-line2d_11">
+      <path d="M 24.19 92.737172 
+L 378 92.737172 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_12">
+      <g>
+       <use xlink:href="#svg49844-m5944d0cb6f" x="24.19" y="92.737172" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_7">
+      <!-- 4 -->
+      <g transform="translate(10.8275 96.53639) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-34" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-34"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-ytick_4">
+     <g id="svg49844-line2d_13">
+      <path d="M 24.19 62.668485 
+L 378 62.668485 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_14">
+      <g>
+       <use xlink:href="#svg49844-m5944d0cb6f" x="24.19" y="62.668485" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_8">
+      <!-- 6 -->
+      <g transform="translate(10.8275 66.467704) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-36" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-36"/>
+      </g>
+     </g>
+    </g>
+    <g id="svg49844-ytick_5">
+     <g id="svg49844-line2d_15">
+      <path d="M 24.19 32.599798 
+L 378 32.599798 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="svg49844-line2d_16">
+      <g>
+       <use xlink:href="#svg49844-m5944d0cb6f" x="24.19" y="32.599798" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="svg49844-text_9">
+      <!-- 8 -->
+      <g transform="translate(10.8275 36.399017) scale(0.1 -0.1)">
+       <defs>
+        <path id="svg49844-DejaVuSans-38" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#svg49844-DejaVuSans-38"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="svg49844-line2d_17">
+    <path d="M 40.272273 137.840202 
+L 201.095 92.737172 
+L 361.917727 17.565455 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #896079; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="svg49844-m0bf9dc16bc" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #896079"/>
+    </defs>
+    <g clip-path="url(#svg49844-pde0139d537)">
+     <use xlink:href="#svg49844-m0bf9dc16bc" x="40.272273" y="137.840202" style="fill: #896079; stroke: #896079"/>
+     <use xlink:href="#svg49844-m0bf9dc16bc" x="201.095" y="92.737172" style="fill: #896079; stroke: #896079"/>
+     <use xlink:href="#svg49844-m0bf9dc16bc" x="361.917727" y="17.565455" style="fill: #896079; stroke: #896079"/>
+    </g>
+   </g>
+   <g id="svg49844-LineCollection_1">
+    <path d="M 40.272273 152.874545 
+L 40.272273 137.840202 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #779b83; stroke-width: 1.5"/>
+    <path d="M 201.095 152.874545 
+L 201.095 92.737172 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #779b83; stroke-width: 1.5"/>
+    <path d="M 361.917727 152.874545 
+L 361.917727 17.565455 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #779b83; stroke-width: 1.5"/>
+   </g>
+   <g id="svg49844-line2d_18">
+    <path d="M 24.19 152.874545 
+L 378 152.874545 
+" clip-path="url(#svg49844-pde0139d537)" style="fill: none; stroke: #777777; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="svg49844-patch_3">
+    <path d="M 24.19 159.64 
+L 24.19 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg49844-patch_4">
+    <path d="M 378 159.64 
+L 378 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg49844-patch_5">
+    <path d="M 24.19 159.64 
+L 378 159.64 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg49844-patch_6">
+    <path d="M 24.19 10.8 
+L 378 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="svg49844-legend_1">
+    <g id="svg49844-patch_7">
+     <path d="M 29.79 28.9425 
+L 133.85875 28.9425 
+Q 135.45875 28.9425 135.45875 27.3425 
+L 135.45875 16.4 
+Q 135.45875 14.8 133.85875 14.8 
+L 29.79 14.8 
+Q 28.19 14.8 28.19 16.4 
+L 28.19 27.3425 
+Q 28.19 28.9425 29.79 28.9425 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="svg49844-line2d_19">
+     <path d="M 31.39 21.27875 
+L 39.39 21.27875 
+L 47.39 21.27875 
+" style="fill: none; stroke: #896079; stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#svg49844-m0bf9dc16bc" x="39.39" y="21.27875" style="fill: #896079; stroke: #896079"/>
+     </g>
+    </g>
+    <g id="svg49844-text_10">
+     <!-- Linear interpolation -->
+     <g transform="translate(53.79 24.07875) scale(0.08 -0.08)">
+      <defs>
+       <path id="svg49844-DejaVuSans-4c" d="M 628 4666 
+L 1259 4666 
+L 1259 531 
+L 3531 531 
+L 3531 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-69" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-6e" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-65" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-61" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-72" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-20" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-74" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-70" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-6f" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="svg49844-DejaVuSans-6c" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#svg49844-DejaVuSans-4c"/>
+      <use xlink:href="#svg49844-DejaVuSans-69" transform="translate(55.712891 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6e" transform="translate(83.496094 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-65" transform="translate(146.875 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-61" transform="translate(208.398438 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-72" transform="translate(269.677734 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-20" transform="translate(310.791016 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-69" transform="translate(342.578125 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6e" transform="translate(370.361328 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-74" transform="translate(433.740234 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-65" transform="translate(472.949219 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-72" transform="translate(534.472656 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-70" transform="translate(575.585938 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6f" transform="translate(639.0625 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6c" transform="translate(700.244141 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-61" transform="translate(728.027344 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-74" transform="translate(789.306641 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-69" transform="translate(828.515625 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6f" transform="translate(856.298828 0)"/>
+      <use xlink:href="#svg49844-DejaVuSans-6e" transform="translate(917.480469 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg49844-pde0139d537">
+   <rect x="24.19" y="10.8" width="353.81" height="148.84"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Estimate using values 2,5,8 at x=0,2,4.</p><details><summary>Show solution</summary><div class="answer"><p>h=2; estimate=2/2(2+10+8)=20.</p><p>Each strip has width 2. Areas are 2×(2+5)/2=7 and 2×(5+8)/2=13, giving 20.</p></div></details></div></div></section><label><input data-lesson="3" type="checkbox"/> Lesson complete</label></details><details><summary>Key terms</summary><p>Substitution: reverse chain rule. Accumulation: net change from a rate. Trapezoidal rule: numerical integration using straight segments.</p></details></section><section class="hub-tab" hidden="" id="ca-tab-2"><h2>Skills Quiz</h2><div data-assess="skills"></div></section><section class="hub-tab" hidden="" id="ca-tab-3"><h2>Exam Practice</h2><div data-assess="exam"></div></section><script>document.querySelectorAll('[data-lesson]').forEach(c=>{const key='viorosa-ca11:'+location.pathname+':'+c.dataset.lesson;try{c.checked=localStorage.getItem(key)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(key,c.checked?'1':'0')}catch(e){}update()})});function update(){document.querySelectorAll('[data-lesson]').forEach(c=>{const f=c.closest('.lesson-fold')?.querySelector('.lesson-complete-flower');if(f)f.setAttribute("aria-hidden",String(!c.checked));});}update();
+document.querySelectorAll('[data-ca-tab]').forEach(b=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('[data-ca-tab]').forEach(t=>{const active=t===b&&!was;t.setAttribute('aria-pressed',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});}));
+</script><script>window.ca11Bank=[{"q": "Differentiate x².", "options": ["x³/3", "2x", "2", "x"], "answer": 1, "solution": "Power rule.", "pre": true}, {"q": "Differentiate e^(3x).", "options": ["e^(3x)/3", "3e^(3x)", "3e^x", "e^(3x)"], "answer": 1, "solution": "Chain rule.", "pre": true}, {"q": "Evaluate 4²−2².", "options": ["16", "8", "12", "4"], "answer": 2, "solution": "16−4=12.", "pre": true}, {"q": "Find ∫2x cos(x²) dx.", "options": ["sin(x²)+C", "−sin(x²)+C", "cos(x²)+C", "2sin(x²)+C"], "answer": 0, "solution": "u=x².", "pre": false}, {"q": "Find ∫3x²(x³+1)² dx.", "options": ["(x³+1)³/3+C", "x³+C", "(x³+1)²/2+C", "(x³+1)³+C"], "answer": 0, "solution": "u=x³+1.", "pre": false}, {"q": "Find ∫2/(2x+1) dx.", "options": ["1/(2x+1)+C", "ln|x|+C", "ln|2x+1|+C", "2ln|2x+1|+C"], "answer": 2, "solution": "u=2x+1.", "pre": false}, {"q": "Find ∫4e^(4x) dx.", "options": ["e^(4x)+C", "4e^(4x)+C", "e^(4x)/4+C", "e^x+C"], "answer": 0, "solution": "Reverse chain rule.", "pre": false}, {"q": "For u=x²+1, du equals:", "options": ["(x²+1) dx", "2x dx", "dx", "x dx"], "answer": 1, "solution": "Differentiate u.", "pre": false}, {"q": "Evaluate ∫₀¹2x(x²+1) dx.", "options": ["3/2", "2", "3", "1/2"], "answer": 0, "solution": "[u²/2] from 1 to 2.", "pre": false}, {"q": "Evaluate ∫₀²3x² dx.", "options": ["4", "8", "12", "6"], "answer": 1, "solution": "[x³]₀².", "pre": false}, {"q": "Derivative of F(x)=∫₀ˣ cos(t) dt?", "options": ["−sin x", "0", "sin x", "cos x"], "answer": 3, "solution": "Fundamental theorem.", "pre": false}, {"q": "Derivative of F(x)=∫₁ˣ² t dt?", "options": ["x²", "2x", "x⁴/2", "2x³"], "answer": 3, "solution": "Chain rule: x²×2x.", "pre": false}, {"q": "Rate 5 L/min for 6 min adds:", "options": ["1 L", "30 L", "11 L", "5/6 L"], "answer": 1, "solution": "Rate times time.", "pre": false}, {"q": "Velocity 3t on [0,2], displacement?", "options": ["3", "6", "12", "9"], "answer": 1, "solution": "[3t²/2]₀².", "pre": false}, {"q": "Velocity t−1 on [0,2], displacement?", "options": ["−1", "0", "1", "2"], "answer": 1, "solution": "Symmetric signed areas cancel.", "pre": false}, {"q": "Velocity t−1 on [0,2], distance?", "options": ["4", "1", "0", "2"], "answer": 1, "solution": "Two triangles each 1/2.", "pre": false}, {"q": "If initial position 7 and displacement −3, final position?", "options": ["−4", "−3", "4", "10"], "answer": 2, "solution": "7−3=4.", "pre": false}, {"q": "Trapezoid estimate on [0,2] with endpoints 3 and 5?", "options": ["8", "16", "4", "10"], "answer": 0, "solution": "2(3+5)/2.", "pre": false}, {"q": "Trapezoid estimate with h=1 and values 2,4,6?", "options": ["12", "6", "8", "10"], "answer": 2, "solution": "(2+8+6)/2.", "pre": false}, {"q": "Trapezoid estimate with h=2 and values 1,3,5?", "options": ["18", "6", "12", "9"], "answer": 2, "solution": "2/2(1+6+5).", "pre": false}, {"q": "Trapezoidal rule is exact for which function?", "options": ["Linear", "Every cubic", "Every exponential", "Every quadratic"], "answer": 0, "solution": "Straight segments match a line.", "pre": false}, {"q": "If f is positive on [a,b], its integral represents:", "options": ["Negative area", "Always zero", "Positive area", "Slope at b"], "answer": 2, "solution": "Signed area is positive.", "pre": false}, {"q": "If ∫₀² f=4 and ∫₂⁵ f=7, ∫₀⁵ f=?", "options": ["28", "11", "3", "−3"], "answer": 1, "solution": "Add adjacent integrals.", "pre": false}, {"q": "A population grows at rate 2t+1 per day for 3 days. Increase?", "options": ["7", "15", "12", "9"], "answer": 2, "solution": "[t²+t]₀³=12.", "pre": false}];</script><script>(()=>{const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function drawGraph(v){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');const put=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,val])=>n.setAttribute(k,val));if(text!==undefined)n.textContent=text;svg.append(n);return n};svg.setAttribute('viewBox','0 0 340 340');svg.setAttribute('role','img');svg.setAttribute('aria-label','Coordinate graph for this question');svg.style.cssText='display:block;width:100%;max-width:340px;margin:12px auto;background:white;border:1px solid #d9dce2;border-radius:8px';const X=x=>170+24*x,Y=y=>170-24*y;for(let i=-6;i<=6;i++){put('line',{x1:X(i),x2:X(i),y1:Y(-6),y2:Y(6),stroke:i===0?'#374151':'#e2e5ea'});put('line',{x1:X(-6),x2:X(6),y1:Y(i),y2:Y(i),stroke:i===0?'#374151':'#e2e5ea'});if(i){put('text',{x:X(i),y:184,'font-size':10,'text-anchor':'middle',fill:'#374151'},i);put('text',{x:163,y:Y(i)+3,'font-size':10,'text-anchor':'end',fill:'#374151'},i)}}put('text',{x:322,y:164,'font-size':12,fill:'#374151'},'x');put('text',{x:177,y:19,'font-size':12,fill:'#374151'},'y');const defs=put('defs',{}),clip=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');const id='ca11clip'+(++graphId);clip.setAttribute('id',id);for(const [k,val] of Object.entries({x:26,y:26,width:288,height:288}))rect.setAttribute(k,val);clip.append(rect);defs.append(clip);[v.points,v.second].filter(Boolean).forEach((pts,i)=>{put('polyline',{points:pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(' '),fill:'none',stroke:i?'#b45309':'#6750a4','stroke-width':2.5,'clip-path':`url(#${id})`});if(pts.length===2&& !v.second)pts.forEach(([x,y])=>put('circle',{cx:X(x),cy:Y(y),r:4,fill:'#6750a4'}))});return svg}let graphId=0;function render(root,qs){const form=el('form');root.append(form);qs.forEach((q,i)=>{const f=el('fieldset');f.append(el('legend',`${i+1}. ${q.q}`));if(q.visual)f.append(drawGraph(q.visual));q.options.forEach((o,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='q'+i;r.value=j;r.required=true;l.append(r,document.createTextNode(' '+o));f.append(l)});form.append(f)});const submit=el('button','Finish test');submit.type='submit';form.append(submit);form.addEventListener('submit',e=>{e.preventDefault();let score=0;qs.forEach((q,i)=>{const f=form.querySelectorAll('fieldset')[i],v=Number(form.elements['q'+i].value),ok=v===q.answer;score+=ok;f.append(el('p',(ok?'Correct. ':'Correct answer: '+q.options[q.answer]+'. ')+q.solution));f.disabled=true});submit.disabled=true;const result=el('h3',`Score: ${score} / ${qs.length}`);result.setAttribute('role','status');form.prepend(result);result.scrollIntoView({block:'nearest'})})}function setup(root,mode,bank){const controls=el('div'),out=el('div'),sel=el('select');[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of questions');const b=el('button',mode==='diagnostic'?'Start diagnostic':'Generate questions');b.type='button';if(mode!=='diagnostic')controls.append(el('label','Number of questions'),sel);controls.append(b);root.append(controls,out);b.onclick=()=>{out.replaceChildren();const content=bank.filter(q=>!q.pre);const qs=mode==='diagnostic'?[...shuffle(bank.filter(q=>q.pre)).slice(0,3),...shuffle(content).slice(0,7)]:shuffle(content).slice(0,Number(sel.value));render(out,qs)}}document.querySelectorAll('[data-assess]').forEach(r=>setup(r,r.dataset.assess,window.ca11Bank||[]));const mixed=document.querySelector('[data-mixed]');if(mixed){const choices=el('div'),out=el('div'),sel=el('select');Object.entries(window.ca11Topics).forEach(([file,name])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;c.value=file;l.append(c,document.createTextNode(' '+name));choices.append(l)});[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of mixed exam questions');const b=el('button','Generate mixed exam');b.type='button';mixed.append(choices,el('label','Number of questions'),sel,b,out);b.onclick=async()=>{out.replaceChildren();const files=[...choices.querySelectorAll('input:checked')].map(c=>c.value);if(!files.length){out.textContent='Select at least one topic.';return}b.disabled=true;try{const pools=[];for(const file of files){const bank=window.ca11EmbeddedBanks?.[file];if(!bank)throw Error('Bank unavailable');pools.push(shuffle(bank.filter(q=>!q.pre)))}const qs=[],seen=new Set();while(qs.length<Number(sel.value)&&pools.some(p=>p.length)){for(const pool of pools){if(qs.length>=Number(sel.value))break;if(pool.length){const q=pool.pop();if(!seen.has(q.q)){seen.add(q.q);qs.push(q)}}}}if(qs.length<Number(sel.value))out.append(el("p",`Only ${qs.length} distinct questions are available for this selection.`));render(out,shuffle(qs))}catch(e){out.textContent='Unable to load questions. Please try again.'}finally{b.disabled=false}}}})();
+</script></main></body></html>

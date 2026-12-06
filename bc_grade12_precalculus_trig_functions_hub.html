@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+
+<html lang="en-CA"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex" name="robots"/><title>Trigonometric functions | Pre-calculus 12 | Viorosa Maths</title><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#fffcf7;color:#50404b;font:16px/1.65 system-ui,sans-serif}main,nav{max-width:1000px;margin:auto;padding:20px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #eadbd3}a{color:#87465d}h1,h2,h3,summary{color:#87465d}h1{font-size:clamp(28px,5vw,42px);line-height:1.2}header,.tile,details{background:white;border:1px solid #eadbd3;border-radius:15px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:700} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.tile{margin:0}.tile a{font-weight:700}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#87465d}.concept-step{padding:16px;background:#f8e9ef;border-radius:12px;margin:14px 0}.question{background:#e8edf9;padding:14px;border-radius:10px;margin:12px 0}.try-card{background:#e8f0e3;padding:14px;border-radius:10px;margin:12px 0}.meta{font-weight:700}.equation{overflow:auto}svg,img{max-width:100%;height:auto}progress{width:100%;accent-color:#a16b83}small{color:#756575} .flower{display:flex;gap:12px;align-items:center}.flower svg{width:55px;flex:none} [hidden]{display:none!important}
+.vm-note-card,.el-rule,.ta-rule{background:#f8e9ef;border-radius:10px;padding:12px;margin:12px 0}.ta-frac,.frac,.rv-frac,.vm-teach-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.ta-frac>span:first-child,.frac>span:first-child,.rv-frac>span:first-child,.vm-teach-frac>span:first-child{border-bottom:1px solid currentColor}table{border-collapse:collapse;max-width:100%;margin:12px 0}td,th{padding:6px;border:1px solid #eadbd3}.concept-inner,.lesson-body{min-width:0;overflow-wrap:break-word}.vm-step,.vm-teach-line{margin:12px 0}.vm-example-label{font-weight:700}.concept-step svg{display:block;margin:12px auto}.concept-step{overflow-x:auto}
+[data-assess] fieldset,[data-mixed] fieldset{border:1px solid #eadbd3;border-radius:12px;margin:16px 0;padding:12px}fieldset legend{font-weight:600}fieldset label,[data-mixed] label{display:block;padding:7px}button,select{font:inherit;padding:8px 14px;border:1px solid #c9a7b6;border-radius:8px;margin:8px;background:#fff;color:#87465d}button{cursor:pointer;background:#87465d;color:white}button:disabled{opacity:.6}
+
+/* NSW Year 11 visual system, scoped to Canadian senior courses */
+main{max-width:1120px;padding:30px 22px 60px} .viorosa-nav{max-width:none;margin:0;padding:14px 22px;background:#fffcf7;gap:16px;flex-wrap:wrap;font-size:14px}.viorosa-nav a{text-decoration:none;font-weight:650}.viorosa-wordmark{font:700 27px Georgia,serif!important;letter-spacing:-1px;color:#a64e65}.viorosa-wordmark small{display:block;text-align:center;font:700 9px system-ui;letter-spacing:3px;color:#a64e65}.hero{position:relative;overflow:hidden;padding:38px 34px;background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);border-radius:24px;margin:0 0 22px}.hero-copy{position:relative;z-index:1;max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:#50404b;margin:0 0 12px}.hero svg{position:absolute;right:15px;bottom:0;width:23%;height:95%;max-width:230px}.tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#87465a}h2{font:500 1.65rem Georgia,serif}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.topic{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:17px;border-top:4px solid #e6b7ac;box-shadow:0 5px 20px #50404b08}.topic:nth-child(3n+2){border-top-color:#c4cdb6}.topic:nth-child(3n){border-top-color:#d9c8e8}.topic h3{margin:0;color:#50404b}.open{display:block;background:#87465a;color:white;padding:10px 15px;border-radius:10px;text-decoration:none;margin-top:auto;text-align:center}.mixed-panel{background:linear-gradient(110deg,#fff5ed,#fff9e8);padding:24px;border-radius:17px}.resource-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.resource-tabs button{margin:0;padding:13px 16px;border:1px solid #e5cfc4;border-radius:13px;background:#fff4e9;color:#87465a;font-weight:650}.resource-tabs button[aria-pressed=true]{background:#87465a;color:white}.hub-tab{background:white;border:1px solid #eadbd3;border-radius:17px;padding:22px;box-shadow:0 5px 20px #50404b08}.lesson-fold{background:#fffaf5;border-radius:14px}.concept-step{background:transparent;padding:0;overflow:visible}.teaching-key,.teaching-worked,.teaching-try,.concept-step .question,.concept-step .try-card{padding:16px 18px;margin:14px 0;border-radius:12px;border:1px solid;overflow-x:auto}.teaching-key{background:#fff0e4;border-color:#ebd2bd}.teaching-worked,.concept-step .question{background:#e9f0e4;border-color:#cbdac2}.teaching-try,.concept-step .try-card{background:#f3eaf8;border-color:#e0cfe9}.teaching-label,.meta{font-weight:750;color:#87465a}.teaching-key .vm-note-card,.teaching-key .el-rule,.teaching-key .ta-rule{background:#fffaf5}.concept-step .answer{background:#ffffff80;padding:12px;border-radius:10px}.concept-step details{background:#ffffff80}.flower{padding:14px;background:#fffaf5;border:1px solid #eadbd3;border-radius:14px}.flower>div{flex:1}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a64e65;outline-offset:3px}@media(max-width:650px){main{padding:20px 14px}.hero{padding:25px 20px}.hero-copy{max-width:100%}.hero svg{opacity:.18;width:40%}.topics{grid-template-columns:1fr}.resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-tab{padding:13px}}
+
+/* Keep banner botanical art compact; do not resize teaching diagrams. */
+.hero > svg.hero-botanical{position:absolute;right:24px;bottom:12px;width:100px;height:128px;max-width:100px;max-height:128px;pointer-events:none}
+.hero-copy{max-width:calc(100% - 120px)}
+@media(max-width:650px){.hero > svg.hero-botanical{right:12px;bottom:8px;width:62px;height:80px;max-width:62px;max-height:80px;opacity:.35}.hero-copy{max-width:100%}}
+
+/* Match NSW senior page geometry, independent of shared site styles. */
+main .hero{background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);padding:38px 34px;min-height:245px;display:flex;align-items:center;margin-top:4px}.hero-copy{max-width:76%}.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;color:#50404b;margin:22px 0}.hero .tagline{font:italic 1.25rem Georgia,serif;color:#87465a}.hero > svg.hero-botanical{width:23%;height:90%;max-width:190px;max-height:220px;right:24px;bottom:10px}.learning-overview{background:#fcf7f2;border:1px solid #eadbd3;border-radius:16px;padding:18px 20px;margin:18px 0}.learning-overview h2{margin:0 0 8px}.learning-overview p{margin:8px 0}.resource-tabs button{min-height:50px}.course-back{display:inline-block;margin-bottom:4px}.lesson-fold>summary{padding:8px 0}.hub-tab:not([hidden]){display:block!important}.lesson-fold label{display:block;padding:12px;background:#edf2e9;border-radius:10px} @media(max-width:650px){main .hero{padding:25px 20px;min-height:0}.hero-copy{max-width:100%}.hero > svg.hero-botanical{width:75px;height:100px;opacity:.2;right:10px}.hero h1{margin:14px 0}}</style><style>.lesson-complete-flower{width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px;display:inline-block}.lesson-complete-flower[hidden]{display:none!important}.key-mini-examples{margin:12px 0;padding:12px 15px;border-left:3px solid #d7a58c;background:#fff9f3;border-radius:8px}.key-mini-examples p{margin:6px 0;line-height:1.65}</style><style>details.lesson-fold > summary > .lesson-complete-flower {display:none!important} details.lesson-fold:has(input[data-lesson]:checked) > summary > .lesson-complete-flower {display:inline-block!important; width:26px!important;height:26px!important;vertical-align:middle;margin-left:10px}</style><style id="viorosa-grade9-12-type">
+/* Match the Ontario Grade 10 typography; leave the wordmark and maths rendering alone. */
+body{font-family:system-ui,sans-serif!important}
+main h1,.ca-welcome h1,.g9-title{font-family:Georgia,serif!important;font-weight:400!important;letter-spacing:normal!important}
+main h2,main h3,main h4,main summary,.ca-section h2,.ca-choice h3,.growth-center>section h2{font-family:system-ui,sans-serif!important}
+main button,main select,main input,main textarea{font-family:system-ui,sans-serif!important}
+</style>
+<style id="viorosa-batch43">
+body{background:#fff5f5;color:#50404b;font-family:system-ui,sans-serif!important}
+main h1,main h2,main h3,main h4,main summary{text-align:left}
+main .hero{background:linear-gradient(115deg,#f9e3e8,#f9eddb 75%,#eee5f4);min-height:0;padding:30px 28px}
+main .hero h1{margin:12px 0;line-height:1.2} .hero-copy{max-width:calc(100% - 125px)}
+main .hero > svg.hero-botanical{width:100px;height:128px;right:20px;bottom:10px;max-width:100px}
+main .tile,main .topic,main .hub-tab,main .lesson-fold,main .learning-overview,main .flower,main .mixed-panel,main .v-mixed-collapse,main details.v42{background:#fae9ed!important;border-color:#e6cbd3;box-shadow:none}
+main .topic:nth-child(3n+2){background:#e9efe3!important}main .topic:nth-child(3n){background:#eee5f4!important}
+main .concept-step,main .lesson-body{background:transparent!important}
+main .teaching-key{background:#f8e2e9!important;border-color:#e6c2d0}
+main .teaching-worked,main .concept-step .question,main .y12-worked-example{background:#e7efe1!important;border-color:#cbdac2}
+main .teaching-try,main .concept-step .try-card{background:#fff1ce!important;border-color:#e9d9a9}
+main .concept-step .answer,main .concept-step details,main .key-mini-examples,main .teaching-key .vm-note-card,main .teaching-key .el-rule,main .teaching-key .ta-rule{background:transparent!important;border-color:#d7bfc7}
+main .resource-tabs button{background:#f4dfe7;color:#713e52;border-color:#dfbdcb}main .resource-tabs button:nth-child(2){background:#e5eddf}main .resource-tabs button:nth-child(3){background:#f9edcd}main .resource-tabs button:nth-child(4){background:#eae0f2}main .resource-tabs button[aria-pressed=true]{background:#87465a;color:#fff}
+main .lesson-fold>summary{line-height:1.5;padding:8px 0}main .lesson-fold h4{margin:0 0 10px}main .lesson-body p{margin:9px 0;line-height:1.65}main .lesson-body figure{max-width:100%;overflow-x:auto}main fieldset{min-width:0;overflow-wrap:anywhere}main select{max-width:100%}main button{white-space:normal}main .ca-choice{background:#f8e4ea!important}main .ca-choice:nth-child(3n+2){background:#e8efe3!important}main .ca-choice:nth-child(3n){background:#eee5f4!important}
+@media(max-width:650px){main .hero{padding:22px 16px}main .hero-copy{max-width:100%}main .hero > svg.hero-botanical{width:65px;height:85px;opacity:.18}main .hub-tab{padding:12px}main .teaching-key,main .concept-step .question,main .concept-step .try-card{padding:12px}main .resource-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body><nav class="viorosa-nav"><a class="viorosa-wordmark" href="index.html">viorosa<small>M A T H S</small></a><a href="bc_grade12_precalculus.html">← Back to course</a></nav><main><a class="course-back" href="bc_grade12_precalculus.html">← Back to course</a><header class="hero"><div class="hero-copy"><p class="eyebrow">VIOROSA MATHS · BRITISH COLUMBIA · GRADE 12</p><h1>Trigonometric functions</h1><p class="tagline">Confidence that grows.</p><p>Build understanding with worked examples and practice.</p></div><svg aria-hidden="true" class="hero-botanical" height="128" preserveaspectratio="xMidYMid meet" viewbox="0 0 180 230" width="100"><g fill="none" stroke="#829676" stroke-width="1.8"><path d="M90 230Q50 150 72 70M90 230Q132 140 128 35M90 230Q100 155 35 115"></path><path d="M82 175Q25 140 50 180Q65 192 82 175M100 170Q153 125 147 165Q125 183 100 170" fill="#b8c5a9"></path></g><g fill="#e5b1bc" stroke="#bc8493"><circle cx="72" cy="70" r="20"></circle><path d="M60 72Q55 50 78 58Q92 80 67 82Q55 68 78 65Q82 76 70 74" fill="none"></path></g><g fill="#c9b7df" stroke="#a68dbd"><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(0 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(72 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(144 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(216 128 35)"></ellipse><ellipse cx="128" cy="21" rx="8" ry="14" transform="rotate(288 128 35)"></ellipse></g><circle cx="128" cy="35" fill="#d7b66c" r="5"></circle><g fill="#f1d5a5" stroke="#d5b578"><circle cx="35" cy="115" r="12"></circle></g></svg></header><section class="learning-overview"><h2>What you’ll learn</h2><p>1. Radians and exact values</p><p>2. Graph transformations</p><p>3. Sinusoidal modelling</p></section><div aria-label="Topic resources" class="resource-tabs" role="group"><button aria-controls="ca-tab-0" aria-pressed="false" data-ca-tab="" type="button">Diagnostic Test</button><button aria-controls="ca-tab-1" aria-pressed="false" data-ca-tab="" type="button">Course Notes</button><button aria-controls="ca-tab-2" aria-pressed="false" data-ca-tab="" type="button">Skills Quiz</button><button aria-controls="ca-tab-3" aria-pressed="false" data-ca-tab="" type="button">Exam Practice</button></div><section class="hub-tab" hidden="" id="ca-tab-0"><h2>Diagnostic Test</h2><div data-assess="diagnostic"></div></section><section class="hub-tab" hidden="" id="ca-tab-1"><h2>Course Notes</h2><details class="lesson-fold"><summary>1. Radians and exact values<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>Radians measure arc length divided by radius. A full turn is 2π radians = 360°. Multiply degrees by π/180 to convert to radians. On the unit circle, coordinates are (cos θ, sin θ).</p><p>At π/6, sine is 1/2 and cosine is √3/2. At π/4 both are √2/2. At π/3 these values reverse from π/6. Use quadrant signs for other angles.</p><p>Radians compare an arc length with its radius. An arc equal to the radius subtends one radian. Since a full circumference is 2π times the radius, a full turn is 2π radians. To find exact values, locate the angle on the unit circle and read its horizontal coordinate for cosine or vertical coordinate for sine.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Find sin(5π/6).</p><div class="answer"><p>Reference angle = π − 5π/6 = π/6.</p><p>Sine is positive in quadrant II.</p><p>sin(5π/6) = 1/2.</p><p>The angle 5π/6 is 150°, in quadrant II. Its reference angle is π/6 (30°). The vertical coordinate is positive and equals ½; the horizontal coordinate is negative.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.262754</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg15763-figure_1">
+<g id="svg15763-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg15763-axes_1">
+<g id="svg15763-patch_2">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+L 315.9225 10.8 
+L 116.0775 10.8 
+L 116.0775 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg15763-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="svg15763-mf03696d196" style="stroke: #98617d"></path>
+</defs>
+<g clip-path="url(#svg15763-p5029303979)">
+<use style="fill: #98617d; stroke: #98617d" x="151.899686" xlink:href="#svg15763-mf03696d196" y="62.611667"></use>
+</g>
+</g>
+<g id="svg15763-matplotlib.axis_1">
+<g id="svg15763-xtick_1">
+<g id="svg15763-line2d_1">
+<path clip-path="url(#svg15763-p5029303979)" d="M 141.983333 188.44 
+L 141.983333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg15763-mf28f36a80a" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="141.983333" xlink:href="#svg15763-mf28f36a80a" y="188.44"></use>
+</g>
+</g>
+<g id="svg15763-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 141.983333 203.038437)" x="141.983333" y="203.038437">−1.0</text>
+</g>
+</g>
+<g id="svg15763-xtick_2">
+<g id="svg15763-line2d_3">
+<path clip-path="url(#svg15763-p5029303979)" d="M 178.991667 188.44 
+L 178.991667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="178.991667" xlink:href="#svg15763-mf28f36a80a" y="188.44"></use>
+</g>
+</g>
+<g id="svg15763-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 178.991667 203.038437)" x="178.991667" y="203.038437">−0.5</text>
+</g>
+</g>
+<g id="svg15763-xtick_3">
+<g id="svg15763-line2d_5">
+<path clip-path="url(#svg15763-p5029303979)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="216" xlink:href="#svg15763-mf28f36a80a" y="188.44"></use>
+</g>
+</g>
+<g id="svg15763-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 203.038437)" x="216" y="203.038437">0.0</text>
+</g>
+</g>
+<g id="svg15763-xtick_4">
+<g id="svg15763-line2d_7">
+<path clip-path="url(#svg15763-p5029303979)" d="M 253.008333 188.44 
+L 253.008333 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="253.008333" xlink:href="#svg15763-mf28f36a80a" y="188.44"></use>
+</g>
+</g>
+<g id="svg15763-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 253.008333 203.038437)" x="253.008333" y="203.038437">0.5</text>
+</g>
+</g>
+<g id="svg15763-xtick_5">
+<g id="svg15763-line2d_9">
+<path clip-path="url(#svg15763-p5029303979)" d="M 290.016667 188.44 
+L 290.016667 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_10">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="290.016667" xlink:href="#svg15763-mf28f36a80a" y="188.44"></use>
+</g>
+</g>
+<g id="svg15763-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 290.016667 203.038437)" x="290.016667" y="203.038437">1.0</text>
+</g>
+</g>
+<g id="svg15763-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 216 216.716562)" x="216" y="216.716562">cos θ</text>
+</g>
+</g>
+<g id="svg15763-matplotlib.axis_2">
+<g id="svg15763-ytick_1">
+<g id="svg15763-line2d_11">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 173.636667 
+L 315.9225 173.636667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg15763-ma82d9467a3" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15763-ma82d9467a3" y="173.636667"></use>
+</g>
+</g>
+<g id="svg15763-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 177.435885)" x="109.0775" y="177.435885">−1.0</text>
+</g>
+</g>
+<g id="svg15763-ytick_2">
+<g id="svg15763-line2d_13">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 136.628333 
+L 315.9225 136.628333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15763-ma82d9467a3" y="136.628333"></use>
+</g>
+</g>
+<g id="svg15763-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 140.427552)" x="109.0775" y="140.427552">−0.5</text>
+</g>
+</g>
+<g id="svg15763-ytick_3">
+<g id="svg15763-line2d_15">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15763-ma82d9467a3" y="99.62"></use>
+</g>
+</g>
+<g id="svg15763-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 103.419219)" x="109.0775" y="103.419219">0.0</text>
+</g>
+</g>
+<g id="svg15763-ytick_4">
+<g id="svg15763-line2d_17">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 62.611667 
+L 315.9225 62.611667 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_18">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15763-ma82d9467a3" y="62.611667"></use>
+</g>
+</g>
+<g id="svg15763-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 66.410885)" x="109.0775" y="66.410885">0.5</text>
+</g>
+</g>
+<g id="svg15763-ytick_5">
+<g id="svg15763-line2d_19">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 25.603333 
+L 315.9225 25.603333 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_20">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="116.0775" xlink:href="#svg15763-ma82d9467a3" y="25.603333"></use>
+</g>
+</g>
+<g id="svg15763-text_11">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 109.0775 29.402552)" x="109.0775" y="29.402552">1.0</text>
+</g>
+</g>
+<g id="svg15763-text_12">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 78.715 99.62)" x="78.715" y="99.62">sin θ</text>
+</g>
+</g>
+<g id="svg15763-line2d_21">
+<path clip-path="url(#svg15763-p5029303979)" d="M 290.016667 99.62 
+L 289.869879 94.960822 
+L 289.430098 90.320125 
+L 288.699068 85.716314 
+L 287.679688 81.167649 
+L 286.376002 76.692173 
+L 284.793181 72.307637 
+L 282.937503 68.031431 
+L 280.816327 63.880516 
+L 278.438067 59.871356 
+L 275.812157 56.019853 
+L 272.949011 52.341283 
+L 269.859986 48.850236 
+L 266.557333 45.56056 
+L 263.054153 42.485303 
+L 259.36434 39.636661 
+L 255.502529 37.025933 
+L 251.484037 34.663476 
+L 247.324803 32.558658 
+L 243.041325 30.719828 
+L 238.650591 29.15428 
+L 234.170017 27.868224 
+L 229.617375 26.866759 
+L 225.010722 26.153859 
+L 220.368329 25.732351 
+L 215.70861 25.603907 
+L 211.050046 25.769036 
+L 206.411116 26.227083 
+L 201.810218 26.976232 
+L 197.265602 28.013511 
+L 192.795293 29.334806 
+L 188.417022 30.934876 
+L 184.148155 32.807375 
+L 180.005622 34.944876 
+L 176.005856 37.3389 
+L 172.164721 39.979953 
+L 168.497451 42.857558 
+L 165.018593 45.960303 
+L 161.741944 49.275881 
+L 158.680501 52.791141 
+L 155.846408 56.49214 
+L 153.250904 60.364199 
+L 150.904285 64.39196 
+L 148.815857 68.559448 
+L 146.993905 72.850132 
+L 145.445655 77.246995 
+L 144.177248 81.732597 
+L 143.193714 86.289147 
+L 142.498955 90.898571 
+L 142.095726 95.542588 
+L 141.985628 100.202776 
+L 142.169095 104.860654 
+L 142.645402 109.497745 
+L 143.412658 114.095658 
+L 144.46782 118.636155 
+L 145.806703 123.101227 
+L 147.423997 127.473165 
+L 149.313288 131.734628 
+L 151.46708 135.868713 
+L 153.876833 139.859023 
+L 156.532987 143.689732 
+L 159.425007 147.345645 
+L 162.541424 150.812261 
+L 165.869876 154.075831 
+L 169.397161 157.123411 
+L 173.109288 159.942913 
+L 176.991536 162.523153 
+L 181.028504 164.853898 
+L 185.204181 166.925902 
+L 189.502005 168.730948 
+L 193.904929 170.261877 
+L 198.395489 171.512615 
+L 202.955876 172.478203 
+L 207.567999 173.15481 
+L 212.213567 173.539753 
+L 216.874153 173.631505 
+L 221.531272 173.429701 
+L 226.166453 172.935143 
+L 230.761309 172.149792 
+L 235.297617 171.076763 
+L 239.757384 169.720311 
+L 244.122921 168.085818 
+L 248.376913 166.179766 
+L 252.502487 164.009715 
+L 256.48328 161.584272 
+L 260.303501 158.913058 
+L 263.948001 156.006667 
+L 267.402321 152.876627 
+L 270.652763 149.535353 
+L 273.686433 145.996097 
+L 276.491298 142.272899 
+L 279.056235 138.380524 
+L 281.371069 134.334411 
+L 283.426618 130.150609 
+L 285.214731 125.845712 
+L 286.728314 121.436795 
+L 287.961364 116.941346 
+L 288.908991 112.377193 
+L 289.567436 107.762442 
+L 289.934087 103.115394 
+L 290.016667 99.62 
+L 290.016667 99.62 
+" style="fill: none; stroke: #608575; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_22">
+<path clip-path="url(#svg15763-p5029303979)" d="M 116.0775 99.62 
+L 315.9225 99.62 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_23">
+<path clip-path="url(#svg15763-p5029303979)" d="M 216 188.44 
+L 216 10.8 
+" style="fill: none; stroke: #808080; stroke-width: 0.7; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_24">
+<path clip-path="url(#svg15763-p5029303979)" d="M 216 99.62 
+L 151.899686 62.611667 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-line2d_25">
+<path clip-path="url(#svg15763-p5029303979)" d="M 151.899686 99.62 
+L 151.899686 62.611667 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #98617d; stroke-width: 1.5"></path>
+</g>
+<g id="svg15763-line2d_26">
+<path clip-path="url(#svg15763-p5029303979)" d="M 216 99.62 
+L 151.899686 99.62 
+" style="fill: none; stroke: #608575; stroke-width: 2; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-patch_3">
+<path d="M 116.0775 188.44 
+L 116.0775 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-patch_4">
+<path d="M 116.0775 188.44 
+L 315.9225 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg15763-text_13">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 156.899686 57.611667)" x="156.899686" y="57.611667">5π/6</text>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg15763-p5029303979">
+<rect height="177.64" width="199.845" x="116.0775" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>The unit circle shows the point at 5π/6 and its positive vertical coordinate.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Find cos(7π/6).</p><details><summary>Show solution</summary><div class="answer"><p>Reference angle π/6; cosine is negative in quadrant III, so −√3/2.</p></div></details></div></div></section><label><input data-lesson="1" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>2. Graph transformations<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>For y=a sin(b(x−h))+k, amplitude is |a|, period is 2π/|b|, horizontal shift is h and midline is y=k. Cosine follows the same rules. Tangent has period π/|b| and no amplitude.</p><p>Start with the midline y = k. The maximum and minimum are k + |a| and k − |a|. The inside multiplier b changes how quickly the angle advances: a full cycle requires |b| times the horizontal distance to equal 2π. The expression x − h moves the starting point to x = h. For tangent, consecutive asymptotes are separated by π/|b|.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>Describe y=3 cos(2(x−π/4))+1.</p><div class="answer"><p>Amplitude = 3.</p><p>Period = 2π/2 = π.</p><p>Shift right π/4; midline y=1.</p><p>Range [−2,4].</p><p>At x = π/4 the cosine argument is zero, so the graph starts at a maximum of 4. Each quarter-cycle is π/4. The next five key heights are 4, 1, −2, 1, 4 at x = π/4, π/2, 3π/4, π and 5π/4.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.355878</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg32160-figure_1">
+<g id="svg32160-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg32160-axes_1">
+<g id="svg32160-patch_2">
+<path d="M 46.64 188.44 
+L 421.2 188.44 
+L 421.2 10.8 
+L 46.64 10.8 
+L 46.64 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg32160-matplotlib.axis_1">
+<g id="svg32160-xtick_1">
+<g id="svg32160-line2d_1">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 63.665455 188.44 
+L 63.665455 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg32160-m2cedf43efe" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="63.665455" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 63.665455 203.038437)" x="63.665455" y="203.038437">0</text>
+</g>
+</g>
+<g id="svg32160-xtick_2">
+<g id="svg32160-line2d_3">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 106.229091 188.44 
+L 106.229091 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="106.229091" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 106.229091 203.038437)" x="106.229091" y="203.038437">π/4</text>
+</g>
+</g>
+<g id="svg32160-xtick_3">
+<g id="svg32160-line2d_5">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 148.792727 188.44 
+L 148.792727 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="148.792727" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 148.792727 203.038437)" x="148.792727" y="203.038437">π/2</text>
+</g>
+</g>
+<g id="svg32160-xtick_4">
+<g id="svg32160-line2d_7">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 191.356364 188.44 
+L 191.356364 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="191.356364" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 191.356364 203.038437)" x="191.356364" y="203.038437">3π/4</text>
+</g>
+</g>
+<g id="svg32160-xtick_5">
+<g id="svg32160-line2d_9">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 233.92 188.44 
+L 233.92 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_10">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="233.92" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 233.92 203.038437)" x="233.92" y="203.038437">π</text>
+</g>
+</g>
+<g id="svg32160-xtick_6">
+<g id="svg32160-line2d_11">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 276.483636 188.44 
+L 276.483636 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_12">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="276.483636" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 276.483636 203.038437)" x="276.483636" y="203.038437">5π/4</text>
+</g>
+</g>
+<g id="svg32160-xtick_7">
+<g id="svg32160-line2d_13">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 319.047273 188.44 
+L 319.047273 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="319.047273" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 319.047273 203.038437)" x="319.047273" y="203.038437">3π/2</text>
+</g>
+</g>
+<g id="svg32160-xtick_8">
+<g id="svg32160-line2d_15">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 361.610909 188.44 
+L 361.610909 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="361.610909" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 361.610909 203.038437)" x="361.610909" y="203.038437">7π/4</text>
+</g>
+</g>
+<g id="svg32160-xtick_9">
+<g id="svg32160-line2d_17">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 404.174545 188.44 
+L 404.174545 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_18">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="404.174545" xlink:href="#svg32160-m2cedf43efe" y="188.44"></use>
+</g>
+</g>
+<g id="svg32160-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 404.174545 203.038437)" x="404.174545" y="203.038437">2π</text>
+</g>
+</g>
+<g id="svg32160-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 233.92 216.716562)" x="233.92" y="216.716562">x (radians)</text>
+</g>
+</g>
+<g id="svg32160-matplotlib.axis_2">
+<g id="svg32160-ytick_1">
+<g id="svg32160-line2d_19">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 180.365732 
+L 421.2 180.365732 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_20">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg32160-m653948eff2" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="180.365732"></use>
+</g>
+</g>
+<g id="svg32160-text_11">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 184.164951)" x="39.64" y="184.164951">−2</text>
+</g>
+</g>
+<g id="svg32160-ytick_2">
+<g id="svg32160-line2d_21">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 153.450488 
+L 421.2 153.450488 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_22">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="153.450488"></use>
+</g>
+</g>
+<g id="svg32160-text_12">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 157.249707)" x="39.64" y="157.249707">−1</text>
+</g>
+</g>
+<g id="svg32160-ytick_3">
+<g id="svg32160-line2d_23">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 126.535244 
+L 421.2 126.535244 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_24">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="126.535244"></use>
+</g>
+</g>
+<g id="svg32160-text_13">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 130.334463)" x="39.64" y="130.334463">0</text>
+</g>
+</g>
+<g id="svg32160-ytick_4">
+<g id="svg32160-line2d_25">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_26">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="99.62"></use>
+</g>
+</g>
+<g id="svg32160-text_14">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 103.419219)" x="39.64" y="103.419219">1</text>
+</g>
+</g>
+<g id="svg32160-ytick_5">
+<g id="svg32160-line2d_27">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 72.704756 
+L 421.2 72.704756 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_28">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="72.704756"></use>
+</g>
+</g>
+<g id="svg32160-text_15">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 76.503975)" x="39.64" y="76.503975">2</text>
+</g>
+</g>
+<g id="svg32160-ytick_6">
+<g id="svg32160-line2d_29">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 45.789512 
+L 421.2 45.789512 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_30">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="45.789512"></use>
+</g>
+</g>
+<g id="svg32160-text_16">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 49.588731)" x="39.64" y="49.588731">3</text>
+</g>
+</g>
+<g id="svg32160-ytick_7">
+<g id="svg32160-line2d_31">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 18.874268 
+L 421.2 18.874268 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_32">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="46.64" xlink:href="#svg32160-m653948eff2" y="18.874268"></use>
+</g>
+</g>
+<g id="svg32160-text_17">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 39.64 22.673487)" x="39.64" y="22.673487">4</text>
+</g>
+</g>
+<g id="svg32160-text_18">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 18.818125 99.62)" x="18.818125" y="99.62">y</text>
+</g>
+</g>
+<g id="svg32160-line2d_33">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 63.665455 99.62 
+L 68.781618 99.73985 
+L 73.897781 100.098331 
+L 79.013944 100.692253 
+L 84.130108 101.516324 
+L 89.246271 102.563206 
+L 94.362434 103.823577 
+L 100.04706 105.460662 
+L 105.731686 107.329416 
+L 111.984775 109.628034 
+L 118.806326 112.390912 
+L 126.196339 115.635133 
+L 134.723278 119.625897 
+L 147.229455 125.758954 
+L 164.851795 134.39475 
+L 173.378734 138.331291 
+L 180.768748 141.510553 
+L 187.590299 144.199743 
+L 193.843387 146.420254 
+L 199.528013 148.210135 
+L 205.212639 149.761748 
+L 210.328803 150.940327 
+L 215.444966 151.901561 
+L 220.561129 152.63689 
+L 225.677292 153.139765 
+L 230.793456 153.405709 
+L 235.909619 153.432351 
+L 241.025782 153.219456 
+L 246.141946 152.768919 
+L 251.258109 152.084753 
+L 256.374272 151.17305 
+L 261.490436 150.041929 
+L 267.175061 148.540104 
+L 272.859687 146.796383 
+L 278.544313 144.829937 
+L 284.797402 142.435463 
+L 291.618953 139.583327 
+L 299.577429 135.998247 
+L 309.241293 131.378842 
+L 342.212123 115.377599 
+L 349.602137 112.151496 
+L 356.423688 109.409295 
+L 362.676776 107.132682 
+L 368.361402 105.286211 
+L 374.046028 103.673326 
+L 379.162192 102.436156 
+L 384.278355 101.413606 
+L 389.394518 100.614781 
+L 394.510681 100.046797 
+L 399.626845 99.714711 
+L 404.174545 99.62 
+L 404.174545 99.62 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #608575; stroke-width: 1.5"></path>
+</g>
+<g id="svg32160-line2d_34">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 63.665455 99.62 
+L 71.623931 76.24408 
+L 75.603169 65.186503 
+L 79.013944 56.289931 
+L 81.856257 49.394197 
+L 84.69857 43.050584 
+L 86.972421 38.420307 
+L 89.246271 34.220735 
+L 91.520121 30.481424 
+L 93.793972 27.22869 
+L 95.49936 25.12236 
+L 97.204747 23.311021 
+L 98.910135 21.801844 
+L 100.615523 20.600805 
+L 102.320911 19.712662 
+L 104.026298 19.140929 
+L 105.731686 18.887872 
+L 107.437074 18.954491 
+L 109.142462 19.340524 
+L 110.847849 20.044442 
+L 112.553237 21.063458 
+L 114.258625 22.393536 
+L 115.964013 24.029409 
+L 117.669401 25.964601 
+L 119.374788 28.191448 
+L 121.648639 31.59886 
+L 123.922489 35.484986 
+L 126.196339 39.822475 
+L 128.47019 44.580801 
+L 131.312503 51.069232 
+L 134.154816 58.091372 
+L 137.565591 67.113383 
+L 141.544829 78.278659 
+L 147.229455 94.964199 
+L 156.893319 123.400951 
+L 160.872557 134.436074 
+L 164.283333 143.306821 
+L 167.125646 150.176702 
+L 169.967959 156.490824 
+L 172.241809 161.095107 
+L 174.515659 165.266746 
+L 176.78951 168.976382 
+L 179.06336 172.197908 
+L 180.768748 174.279958 
+L 182.474136 176.066375 
+L 184.179523 177.550086 
+L 185.884911 178.725214 
+L 187.590299 179.587107 
+L 189.295687 180.132353 
+L 191.001075 180.358791 
+L 192.706462 180.265526 
+L 194.41185 179.852927 
+L 196.117238 179.122627 
+L 197.822626 178.077519 
+L 199.528013 176.72174 
+L 201.233401 175.060659 
+L 202.938789 173.100854 
+L 204.644177 170.850085 
+L 206.918027 167.412014 
+L 209.191877 163.496843 
+L 211.465728 159.132126 
+L 214.308041 153.091135 
+L 217.150354 146.462346 
+L 220.561129 137.834916 
+L 223.971905 128.602803 
+L 228.519605 115.606278 
+L 237.615007 88.643366 
+L 243.299633 72.224533 
+L 247.278871 61.405084 
+L 250.689646 52.777654 
+L 253.531959 46.148865 
+L 256.374272 40.107874 
+L 258.648123 35.743157 
+L 260.921973 31.827986 
+L 263.195823 28.389915 
+L 264.901211 26.139146 
+L 266.606599 24.179341 
+L 268.311987 22.51826 
+L 270.017374 21.162481 
+L 271.722762 20.117373 
+L 273.42815 19.387073 
+L 275.133538 18.974474 
+L 276.838925 18.881209 
+L 278.544313 19.107647 
+L 280.249701 19.652893 
+L 281.955089 20.514786 
+L 283.660477 21.689914 
+L 285.365864 23.173625 
+L 287.071252 24.960042 
+L 288.77664 27.042092 
+L 290.482028 29.41153 
+L 292.755878 33.001456 
+L 295.029728 37.060222 
+L 297.303579 41.559267 
+L 300.145892 47.753698 
+L 302.988205 54.518285 
+L 306.39898 63.2833 
+L 310.378218 74.225576 
+L 315.494382 89.063073 
+L 328.569021 127.413458 
+L 332.548259 138.207447 
+L 335.959035 146.806645 
+L 338.801348 153.407724 
+L 341.643661 159.417525 
+L 343.917511 163.755014 
+L 346.191361 167.64114 
+L 348.465212 171.048552 
+L 350.170599 173.275399 
+L 351.875987 175.210591 
+L 353.581375 176.846464 
+L 355.286763 178.176542 
+L 356.992151 179.195558 
+L 358.697538 179.899476 
+L 360.402926 180.285509 
+L 362.108314 180.352128 
+L 363.813702 180.099071 
+L 365.519089 179.527338 
+L 367.224477 178.639195 
+L 368.929865 177.438156 
+L 370.635253 175.928979 
+L 372.34064 174.11764 
+L 374.046028 172.01131 
+L 375.751416 169.61833 
+L 378.025266 165.998327 
+L 380.299117 161.911173 
+L 382.572967 157.385631 
+L 385.41528 151.161019 
+L 388.257593 144.369828 
+L 391.668368 135.578017 
+L 395.647607 124.612076 
+L 400.76377 109.756929 
+L 404.174545 99.62 
+L 404.174545 99.62 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-line2d_35">
+<path clip-path="url(#svg32160-p889420e40f)" d="M 46.64 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #808080; stroke-width: 1.5"></path>
+</g>
+<g id="svg32160-patch_3">
+<path d="M 46.64 188.44 
+L 46.64 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-patch_4">
+<path d="M 46.64 188.44 
+L 421.2 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-legend_1">
+<g id="svg32160-patch_5">
+<path d="M 312.5625 52.4275 
+L 415.6 52.4275 
+Q 417.2 52.4275 417.2 50.8275 
+L 417.2 16.4 
+Q 417.2 14.8 415.6 14.8 
+L 312.5625 14.8 
+Q 310.9625 14.8 310.9625 16.4 
+L 310.9625 50.8275 
+Q 310.9625 52.4275 312.5625 52.4275 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"></path>
+</g>
+<g id="svg32160-line2d_36">
+<path d="M 314.1625 21.27875 
+L 322.1625 21.27875 
+L 330.1625 21.27875 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #608575; stroke-width: 1.5"></path>
+</g>
+<g id="svg32160-text_19">
+<text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 336.5625 24.07875)" x="336.5625" y="24.07875">cos x</text>
+</g>
+<g id="svg32160-line2d_37">
+<path d="M 314.1625 33.02125 
+L 322.1625 33.02125 
+L 330.1625 33.02125 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg32160-text_20">
+<text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 336.5625 35.82125)" x="336.5625" y="35.82125">transformed cosine</text>
+</g>
+<g id="svg32160-line2d_38">
+<path d="M 314.1625 44.76375 
+L 322.1625 44.76375 
+L 330.1625 44.76375 
+" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #808080; stroke-width: 1.5"></path>
+</g>
+<g id="svg32160-text_21">
+<text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" transform="rotate(-0 336.5625 47.56375)" x="336.5625" y="47.56375">midline y = 1</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg32160-p889420e40f">
+<rect height="177.64" width="374.56" x="46.64" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>Compare the original cosine curve with the transformed curve and its midline.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>Find period and range of y=2 sin(3x)−4.</p><details><summary>Show solution</summary><div class="answer"><p>Period = 2π/3; range [−6,−2].</p></div></details></div></div></section><label><input data-lesson="2" type="checkbox"/> Lesson complete</label></details><details class="lesson-fold"><summary>3. Sinusoidal modelling<svg aria-hidden="true" aria-label="Lesson completed" class="lesson-complete-flower" height="26" role="img" viewbox="0 0 40 40" width="26"><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(0 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(72 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(144 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(216 20 20)"></ellipse><ellipse cx="20" cy="10" fill="#dca6ba" rx="6" ry="10" transform="rotate(288 20 20)"></ellipse><circle cx="20" cy="20" fill="#d6b36c" r="5"></circle></svg></summary><section class="concept-step"><div class="lesson-body"><div class="teaching-key"><h4>Key Ideas</h4><p>Amplitude = (maximum − minimum)/2; midline = (maximum + minimum)/2. If a cycle takes T units, b=2π/T. Choose cosine starting at a maximum, or sine starting at a rising midline.</p><p>The amplitude is half the vertical distance between the extremes, not the maximum height. The midline is their average. Choose the sign and function using the starting position: positive cosine starts at a maximum; negative cosine starts at a minimum.</p></div><div class="y12-worked-example question"><h4>Worked Example</h4><p>A wheel reaches heights 2 m and 18 m and rotates every 40 s. Model height starting at the top.</p><div class="answer"><p>Amplitude = (18−2)/2=8.</p><p>Midline = 10.</p><p>b=2π/40=π/20.</p><p>h(t)=10+8 cos(πt/20).</p><p>At t = 0 the wheel is at 18 m. At t = 20 it is at 2 m, and at t = 40 it returns to 18 m. These checks confirm the amplitude, midline and period.</p><figure style="margin:1rem 0;text-align:center"><svg aria-label="Trigonometric diagram" height="230.4pt" role="img" style="width:100%;height:auto;max-width:620px" version="1.1" viewbox="0 0 432 230.4" width="432pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<metadata>
+<rdf:rdf xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<cc:work>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+<dc:date>2026-12-05T10:25:10.426439</dc:date>
+<dc:format>image/svg+xml</dc:format>
+<dc:creator>
+<cc:agent>
+<dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+</cc:agent>
+</dc:creator>
+</cc:work>
+</rdf:rdf>
+</metadata>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="svg55083-figure_1">
+<g id="svg55083-patch_1">
+<path d="M 0 230.4 
+L 432 230.4 
+L 432 0 
+L 0 0 
+L 0 230.4 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg55083-axes_1">
+<g id="svg55083-patch_2">
+<path d="M 44.66 188.44 
+L 421.2 188.44 
+L 421.2 10.8 
+L 44.66 10.8 
+L 44.66 188.44 
+z
+" style="fill: none"></path>
+</g>
+<g id="svg55083-PathCollection_1">
+<defs>
+<path d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" id="svg55083-m9754a410d4" style="stroke: #98617d"></path>
+</defs>
+<g clip-path="url(#svg55083-p8ebd014832)">
+<use style="fill: #98617d; stroke: #98617d" x="61.775455" xlink:href="#svg55083-m9754a410d4" y="18.874545"></use>
+<use style="fill: #98617d; stroke: #98617d" x="147.352727" xlink:href="#svg55083-m9754a410d4" y="99.62"></use>
+<use style="fill: #98617d; stroke: #98617d" x="232.93" xlink:href="#svg55083-m9754a410d4" y="180.365455"></use>
+<use style="fill: #98617d; stroke: #98617d" x="318.507273" xlink:href="#svg55083-m9754a410d4" y="99.62"></use>
+<use style="fill: #98617d; stroke: #98617d" x="404.084545" xlink:href="#svg55083-m9754a410d4" y="18.874545"></use>
+</g>
+</g>
+<g id="svg55083-matplotlib.axis_1">
+<g id="svg55083-xtick_1">
+<g id="svg55083-line2d_1">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 61.775455 188.44 
+L 61.775455 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_2">
+<defs>
+<path d="M 0 0 
+L 0 3.5 
+" id="svg55083-m95c85bb666" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="61.775455" xlink:href="#svg55083-m95c85bb666" y="188.44"></use>
+</g>
+</g>
+<g id="svg55083-text_1">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 61.775455 203.038437)" x="61.775455" y="203.038437">0</text>
+</g>
+</g>
+<g id="svg55083-xtick_2">
+<g id="svg55083-line2d_3">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 147.352727 188.44 
+L 147.352727 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_4">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="147.352727" xlink:href="#svg55083-m95c85bb666" y="188.44"></use>
+</g>
+</g>
+<g id="svg55083-text_2">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 147.352727 203.038437)" x="147.352727" y="203.038437">10</text>
+</g>
+</g>
+<g id="svg55083-xtick_3">
+<g id="svg55083-line2d_5">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 232.93 188.44 
+L 232.93 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_6">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="232.93" xlink:href="#svg55083-m95c85bb666" y="188.44"></use>
+</g>
+</g>
+<g id="svg55083-text_3">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 232.93 203.038437)" x="232.93" y="203.038437">20</text>
+</g>
+</g>
+<g id="svg55083-xtick_4">
+<g id="svg55083-line2d_7">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 318.507273 188.44 
+L 318.507273 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_8">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="318.507273" xlink:href="#svg55083-m95c85bb666" y="188.44"></use>
+</g>
+</g>
+<g id="svg55083-text_4">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 318.507273 203.038437)" x="318.507273" y="203.038437">30</text>
+</g>
+</g>
+<g id="svg55083-xtick_5">
+<g id="svg55083-line2d_9">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 404.084545 188.44 
+L 404.084545 10.8 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_10">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="404.084545" xlink:href="#svg55083-m95c85bb666" y="188.44"></use>
+</g>
+</g>
+<g id="svg55083-text_5">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 404.084545 203.038437)" x="404.084545" y="203.038437">40</text>
+</g>
+</g>
+<g id="svg55083-text_6">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-0 232.93 216.716562)" x="232.93" y="216.716562">Time (s)</text>
+</g>
+</g>
+<g id="svg55083-matplotlib.axis_2">
+<g id="svg55083-ytick_1">
+<g id="svg55083-line2d_11">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 44.66 180.365455 
+L 421.2 180.365455 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_12">
+<defs>
+<path d="M 0 0 
+L -3.5 0 
+" id="svg55083-m589ea71d13" style="stroke: #000000; stroke-width: 0.8"></path>
+</defs>
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="44.66" xlink:href="#svg55083-m589ea71d13" y="180.365455"></use>
+</g>
+</g>
+<g id="svg55083-text_7">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 37.66 184.164673)" x="37.66" y="184.164673">2</text>
+</g>
+</g>
+<g id="svg55083-ytick_2">
+<g id="svg55083-line2d_13">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 44.66 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_14">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="44.66" xlink:href="#svg55083-m589ea71d13" y="99.62"></use>
+</g>
+</g>
+<g id="svg55083-text_8">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 37.66 103.419219)" x="37.66" y="103.419219">10</text>
+</g>
+</g>
+<g id="svg55083-ytick_3">
+<g id="svg55083-line2d_15">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 44.66 18.874545 
+L 421.2 18.874545 
+" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_16">
+<g>
+<use style="stroke: #000000; stroke-width: 0.8" x="44.66" xlink:href="#svg55083-m589ea71d13" y="18.874545"></use>
+</g>
+</g>
+<g id="svg55083-text_9">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" transform="rotate(-0 37.66 22.673764)" x="37.66" y="22.673764">18</text>
+</g>
+</g>
+<g id="svg55083-text_10">
+<text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" transform="rotate(-90 18.855313 99.62)" x="18.855313" y="99.62">Height (m)</text>
+</g>
+</g>
+<g id="svg55083-line2d_17">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 61.775455 18.874545 
+L 64.349207 18.964633 
+L 66.92296 19.234694 
+L 69.496712 19.684126 
+L 72.070465 20.311926 
+L 74.644217 21.116694 
+L 78.075887 22.461839 
+L 81.507558 24.113021 
+L 84.939228 26.063689 
+L 88.370898 28.306107 
+L 91.802568 30.83138 
+L 95.234238 33.629493 
+L 98.665908 36.689346 
+L 102.955496 40.863652 
+L 107.245083 45.402028 
+L 111.534671 50.276352 
+L 115.824258 55.456422 
+L 120.971763 62.030777 
+L 126.977186 70.120373 
+L 133.840526 79.798163 
+L 142.419702 92.318715 
+L 162.151805 121.285061 
+L 169.015145 130.886677 
+L 175.020567 138.886594 
+L 180.168072 145.367827 
+L 184.45766 150.459461 
+L 188.747248 155.236081 
+L 193.036835 159.668089 
+L 197.326423 163.728024 
+L 200.758093 166.691092 
+L 204.189763 169.388133 
+L 207.621433 171.808449 
+L 211.053103 173.942442 
+L 214.484773 175.781646 
+L 217.916443 177.318767 
+L 221.348113 178.547708 
+L 223.921866 179.264192 
+L 226.495619 179.802958 
+L 229.069371 180.162805 
+L 231.643124 180.34293 
+L 234.216876 180.34293 
+L 236.790629 180.162805 
+L 239.364381 179.802958 
+L 241.938134 179.264192 
+L 244.511887 178.547708 
+L 247.943557 177.318767 
+L 251.375227 175.781646 
+L 254.806897 173.942442 
+L 258.238567 171.808449 
+L 261.670237 169.388133 
+L 265.101907 166.691092 
+L 268.533577 163.728024 
+L 271.965247 160.510681 
+L 276.254835 156.150962 
+L 280.544422 151.440963 
+L 284.83401 146.409867 
+L 289.981515 139.992727 
+L 295.12902 133.215439 
+L 301.134443 124.934226 
+L 308.855701 113.849954 
+L 321.724463 94.85455 
+L 332.019474 79.798163 
+L 338.882814 70.120373 
+L 344.888237 62.030777 
+L 350.035742 55.456422 
+L 355.183247 49.276033 
+L 359.472834 44.466546 
+L 363.762422 39.998804 
+L 368.05201 35.900491 
+L 371.48368 32.904975 
+L 374.91535 30.174073 
+L 378.34702 27.718618 
+L 381.77869 25.548348 
+L 385.21036 23.671872 
+L 388.64203 22.096633 
+L 392.0737 20.828878 
+L 394.647453 20.082919 
+L 397.221205 19.514439 
+L 399.794958 19.124705 
+L 402.36871 18.914588 
+L 404.084545 18.874545 
+L 404.084545 18.874545 
+" style="fill: none; stroke: #98617d; stroke-width: 1.5; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-line2d_18">
+<path clip-path="url(#svg55083-p8ebd014832)" d="M 44.66 99.62 
+L 421.2 99.62 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #608575; stroke-width: 1.5"></path>
+</g>
+<g id="svg55083-patch_3">
+<path d="M 44.66 188.44 
+L 44.66 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+<g id="svg55083-patch_4">
+<path d="M 44.66 188.44 
+L 421.2 188.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"></path>
+</g>
+</g>
+</g>
+<defs>
+<clippath id="svg55083-p8ebd014832">
+<rect height="177.64" width="376.54" x="44.66" y="10.8"></rect>
+</clippath>
+</defs>
+</svg>
+<figcaption>The graph shows one complete 40-second rotation.</figcaption></figure></div></div><div class="try-card"><h4>Now You Try</h4><p>A tide ranges from 1 m to 5 m every 12 hours, starting at its maximum. Model height.</p><details><summary>Show solution</summary><div class="answer"><p>Midline 3, amplitude 2, b=π/6.</p><p>h(t)=3+2 cos(πt/6).</p></div></details></div></div></section><label><input data-lesson="3" type="checkbox"/> Lesson complete</label></details><details><summary>Key terms</summary><p>Radian: arc length divided by radius. Amplitude: half the range width. Period: length of one cycle. Midline: average of maximum and minimum.</p></details></section><section class="hub-tab" hidden="" id="ca-tab-2"><h2>Skills Quiz</h2><div data-assess="skills"></div></section><section class="hub-tab" hidden="" id="ca-tab-3"><h2>Exam Practice</h2><div data-assess="exam"></div></section><script>document.querySelectorAll('[data-lesson]').forEach(c=>{const key='viorosa-ca11:'+location.pathname+':'+c.dataset.lesson;try{c.checked=localStorage.getItem(key)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem(key,c.checked?'1':'0')}catch(e){}update()})});function update(){document.querySelectorAll('[data-lesson]').forEach(c=>{const f=c.closest('.lesson-fold')?.querySelector('.lesson-complete-flower');if(f)f.setAttribute("aria-hidden",String(!c.checked));});}update();
+document.querySelectorAll('[data-ca-tab]').forEach(b=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('[data-ca-tab]').forEach(t=>{const active=t===b&&!was;t.setAttribute('aria-pressed',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});}));
+</script><script>window.ca11Bank=[{"q": "Convert 180° to radians.", "options": ["π/2", "1", "2π", "π"], "answer": 3, "solution": "180 × π/180 = π.", "pre": true}, {"q": "What is the hypotenuse of a right triangle with legs 3 and 4?", "options": ["√7", "25", "7", "5"], "answer": 3, "solution": "√(9+16)=5.", "pre": true}, {"q": "What is sin 30°?", "options": ["√3/2", "0", "1", "1/2"], "answer": 3, "solution": "Opposite over hypotenuse in a 30° triangle.", "pre": true}, {"q": "Convert 60° to radians.", "options": ["π/2", "π/3", "2π/3", "π/6"], "answer": 1, "solution": "60 × π/180 = π/3.", "pre": false}, {"q": "Convert 135° to radians.", "options": ["π/4", "2π/3", "5π/4", "3π/4"], "answer": 3, "solution": "135 × π/180 = 3π/4.", "pre": false}, {"q": "Convert 270° to radians.", "options": ["π/2", "3π/2", "π", "2π"], "answer": 1, "solution": "270 × π/180 = 3π/2.", "pre": false}, {"q": "Convert 225° to radians.", "options": ["3π/4", "5π/4", "5π/6", "7π/4"], "answer": 1, "solution": "225 × π/180 = 5π/4.", "pre": false}, {"q": "Evaluate cos(π/3).", "options": ["0", "1/2", "−1/2", "√3/2"], "answer": 1, "solution": "Reference angle π/3.", "pre": false}, {"q": "Evaluate sin(7π/6).", "options": ["1/2", "−√3/2", "√3/2", "−1/2"], "answer": 3, "solution": "Quadrant III, reference π/6.", "pre": false}, {"q": "Evaluate cos(3π/4).", "options": ["−1/2", "√2/2", "0", "−√2/2"], "answer": 3, "solution": "Quadrant II, reference π/4.", "pre": false}, {"q": "Evaluate tan(π/4).", "options": ["1", "0", "−1", "√3"], "answer": 0, "solution": "Equal sine and cosine.", "pre": false}, {"q": "Evaluate sin(3π/2).", "options": ["1/2", "−1", "0", "1"], "answer": 1, "solution": "Bottom of unit circle.", "pre": false}, {"q": "Amplitude of y=−4 sin x?", "options": ["−4", "1", "4", "8"], "answer": 2, "solution": "Absolute coefficient.", "pre": false}, {"q": "Period of y=sin(5x)?", "options": ["5π", "π/5", "2π", "2π/5"], "answer": 3, "solution": "2π/5.", "pre": false}, {"q": "Midline of y=3 cos x−2?", "options": ["y=3", "x=−2", "y=2", "y=−2"], "answer": 3, "solution": "Vertical shift −2.", "pre": false}, {"q": "Range of y=2 cos x+3?", "options": ["[1,5]", "[−2,2]", "[3,5]", "[−1,5]"], "answer": 0, "solution": "3 ± 2.", "pre": false}, {"q": "Horizontal shift of sin(x+π/3)?", "options": ["Right π/3", "None", "Left π", "Left π/3"], "answer": 3, "solution": "x−h with h=−π/3.", "pre": false}, {"q": "Period of tan(2x)?", "options": ["2π", "π/2", "π", "4π"], "answer": 1, "solution": "π/2.", "pre": false}, {"q": "A tide has minimum 2 and maximum 8. Amplitude?", "options": ["5", "3", "4", "6"], "answer": 1, "solution": "(8−2)/2=3.", "pre": false}, {"q": "A cycle takes 10 seconds. Find b in sin(bt).", "options": ["10π", "π/10", "π/5", "5π"], "answer": 2, "solution": "2π/10.", "pre": false}, {"q": "Which function starts at a maximum at x=0?", "options": ["cos x", "tan x", "sin x", "−cos x"], "answer": 0, "solution": "cos 0=1.", "pre": false}, {"q": "Maximum of y=5−2 sin x?", "options": ["2", "7", "5", "3"], "answer": 1, "solution": "5+2=7.", "pre": false}, {"q": "Which angle has undefined tangent?", "options": ["0", "π/2", "π", "π/4"], "answer": 1, "solution": "Cosine is zero.", "pre": false}, {"q": "A wheel height is 6+4cos(πt/10). Minimum height?", "options": ["10", "4", "6", "2"], "answer": 3, "solution": "6−4=2.", "pre": false}];</script><script>(()=>{const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function drawGraph(v){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');const put=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,val])=>n.setAttribute(k,val));if(text!==undefined)n.textContent=text;svg.append(n);return n};svg.setAttribute('viewBox','0 0 340 340');svg.setAttribute('role','img');svg.setAttribute('aria-label','Coordinate graph for this question');svg.style.cssText='display:block;width:100%;max-width:340px;margin:12px auto;background:white;border:1px solid #d9dce2;border-radius:8px';const X=x=>170+24*x,Y=y=>170-24*y;for(let i=-6;i<=6;i++){put('line',{x1:X(i),x2:X(i),y1:Y(-6),y2:Y(6),stroke:i===0?'#374151':'#e2e5ea'});put('line',{x1:X(-6),x2:X(6),y1:Y(i),y2:Y(i),stroke:i===0?'#374151':'#e2e5ea'});if(i){put('text',{x:X(i),y:184,'font-size':10,'text-anchor':'middle',fill:'#374151'},i);put('text',{x:163,y:Y(i)+3,'font-size':10,'text-anchor':'end',fill:'#374151'},i)}}put('text',{x:322,y:164,'font-size':12,fill:'#374151'},'x');put('text',{x:177,y:19,'font-size':12,fill:'#374151'},'y');const defs=put('defs',{}),clip=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');const id='ca11clip'+(++graphId);clip.setAttribute('id',id);for(const [k,val] of Object.entries({x:26,y:26,width:288,height:288}))rect.setAttribute(k,val);clip.append(rect);defs.append(clip);[v.points,v.second].filter(Boolean).forEach((pts,i)=>{put('polyline',{points:pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(' '),fill:'none',stroke:i?'#b45309':'#6750a4','stroke-width':2.5,'clip-path':`url(#${id})`});if(pts.length===2&& !v.second)pts.forEach(([x,y])=>put('circle',{cx:X(x),cy:Y(y),r:4,fill:'#6750a4'}))});return svg}let graphId=0;function render(root,qs){const form=el('form');root.append(form);qs.forEach((q,i)=>{const f=el('fieldset');f.append(el('legend',`${i+1}. ${q.q}`));if(q.visual)f.append(drawGraph(q.visual));q.options.forEach((o,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='q'+i;r.value=j;r.required=true;l.append(r,document.createTextNode(' '+o));f.append(l)});form.append(f)});const submit=el('button','Finish test');submit.type='submit';form.append(submit);form.addEventListener('submit',e=>{e.preventDefault();let score=0;qs.forEach((q,i)=>{const f=form.querySelectorAll('fieldset')[i],v=Number(form.elements['q'+i].value),ok=v===q.answer;score+=ok;f.append(el('p',(ok?'Correct. ':'Correct answer: '+q.options[q.answer]+'. ')+q.solution));f.disabled=true});submit.disabled=true;const result=el('h3',`Score: ${score} / ${qs.length}`);result.setAttribute('role','status');form.prepend(result);result.scrollIntoView({block:'nearest'})})}function setup(root,mode,bank){const controls=el('div'),out=el('div'),sel=el('select');[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of questions');const b=el('button',mode==='diagnostic'?'Start diagnostic':'Generate questions');b.type='button';if(mode!=='diagnostic')controls.append(el('label','Number of questions'),sel);controls.append(b);root.append(controls,out);b.onclick=()=>{out.replaceChildren();const content=bank.filter(q=>!q.pre);const qs=mode==='diagnostic'?[...shuffle(bank.filter(q=>q.pre)).slice(0,3),...shuffle(content).slice(0,7)]:shuffle(content).slice(0,Number(sel.value));render(out,qs)}}document.querySelectorAll('[data-assess]').forEach(r=>setup(r,r.dataset.assess,window.ca11Bank||[]));const mixed=document.querySelector('[data-mixed]');if(mixed){const choices=el('div'),out=el('div'),sel=el('select');Object.entries(window.ca11Topics).forEach(([file,name])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;c.value=file;l.append(c,document.createTextNode(' '+name));choices.append(l)});[5,10,15,20].forEach(n=>{const o=el('option',String(n));o.value=n;sel.append(o)});sel.value='10';sel.setAttribute('aria-label','Number of mixed exam questions');const b=el('button','Generate mixed exam');b.type='button';mixed.append(choices,el('label','Number of questions'),sel,b,out);b.onclick=async()=>{out.replaceChildren();const files=[...choices.querySelectorAll('input:checked')].map(c=>c.value);if(!files.length){out.textContent='Select at least one topic.';return}b.disabled=true;try{const pools=[];for(const file of files){const bank=window.ca11EmbeddedBanks?.[file];if(!bank)throw Error('Bank unavailable');pools.push(shuffle(bank.filter(q=>!q.pre)))}const qs=[],seen=new Set();while(qs.length<Number(sel.value)&&pools.some(p=>p.length)){for(const pool of pools){if(qs.length>=Number(sel.value))break;if(pool.length){const q=pool.pop();if(!seen.has(q.q)){seen.add(q.q);qs.push(q)}}}}if(qs.length<Number(sel.value))out.append(el("p",`Only ${qs.length} distinct questions are available for this selection.`));render(out,shuffle(qs))}catch(e){out.textContent='Unable to load questions. Please try again.'}finally{b.disabled=false}}}})();
+</script></main></body></html>
