@@ -13,6 +13,9 @@
     <loc>https://www.viorosamaths.com/australia.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/australian-naplan.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/bc.html</loc>
   </url>
   <url>
@@ -455,6 +458,45 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/locked_laboratory_seven_rooms%20EASY.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/mathematics-advanced.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/mathematics-extension-1.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/absolute-value-functions.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/algebraic-techniques.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/circles-and-semicircles.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/constructing-and-using-functions.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/direct-and-inverse-variation.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/introduction-to-functions-and-relations.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/linear-functions.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/piecewise-defined-functions.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/properties-of-functions-relations-and-graphs.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/quadratic-and-cubic-functions.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/maths-advanced/year-11/working-with-functions/reciprocal-functions.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/maths-pathway.html</loc>
@@ -1531,6 +1573,21 @@
     <loc>https://www.viorosamaths.com/the_school_lockdown_complete_12_rooms.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/victoria-year-10.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/victoria-year-10a.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/victoria-year-7.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/victoria-year-8.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/victoria-year-9.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/victoria.html</loc>
   </url>
   <url>
@@ -1544,6 +1601,9 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year-11/earning-money/medicare-levy-and-net-pay.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year-12-mathematics-advanced.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year-12-mathematics-extension-1.html</loc>
@@ -1654,6 +1714,21 @@
     <loc>https://www.viorosamaths.com/year11_advanced_working-with-functions_hub.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/year11_extension1_binomial-theorem_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year11_extension1_further-trigonometry_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year11_extension1_further-work-with-functions_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year11_extension1_permutations-and-combinations_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year11_extension1_polynomials_hub.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/year11_standard_applications_of_measurement_hub.html</loc>
   </url>
   <url>
@@ -1687,10 +1762,43 @@
     <loc>https://www.viorosamaths.com/year12-standard2-test-practice.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_applications-of-calculus_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_differential-calculus_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_financial-mathematics_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_further-graph-transformations-and-modelling_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_integral-calculus_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_random-variables_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_advanced_sequences-and-series_hub.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/year12_extension1_binomial-and-sampling-distributions_hub.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year12_extension1_further-applications-of-calculus_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_extension1_further-calculus-skills_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_extension1_inverse-trigonometric-functions_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_extension1_mathematical-induction_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/year12_extension1_vectors_hub.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year12_linear_relationships_escape_room_ROOM6_DIRECT_VARIATION.html</loc>
@@ -1946,5 +2054,8 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year9_trigonometry_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/free-maths-practice.html</loc>
   </url>
 </urlset>
