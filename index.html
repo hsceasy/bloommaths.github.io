@@ -401,19 +401,7 @@ html{scroll-behavior:auto}
 *{transition:none!important}
 }
 </style>
-<script>
-// Production analytics only; do not load tracking on GitHub testing or local previews.
-if (window.location.protocol === 'https:' && window.location.hostname === 'www.viorosamaths.com') {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){window.dataLayer.push(arguments);};
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-180BGJQCSL', {allow_google_signals: false, allow_ad_personalization_signals: false});
-  var analyticsScript = document.createElement('script');
-  analyticsScript.async = true;
-  analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-180BGJQCSL';
-  document.head.appendChild(analyticsScript);
-}
-</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -467,6 +455,7 @@ if (window.location.protocol === 'https:' && window.location.hostname === 'www.v
 <meta content="Free interactive maths practice, diagnostic tests and curriculum-aligned revision. Making quality mathematics education accessible to everyone." name="twitter:description"/>
 <meta content="https://www.viorosamaths.com/assets/viorosa-social-card.png" name="twitter:image"/>
 <meta content="Viorosa Maths — Confidence that grows." name="twitter:image:alt"/>
+<script defer src="viorosa-privacy.js" data-policy="privacy.html" data-analytics="true"></script>
 </head>
 <body>
 <div class="site" data-theme="sunshine" id="site">
