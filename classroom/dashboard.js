@@ -27,6 +27,6 @@ $('assign').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(classroom.class_code);say('Class code copied.');}catch{say('Select and copy the class code manually.');}};
 $('rotate').onclick=async()=>{if(!confirm('Replace the current class code?'))return;try{check(await db.rpc('rotate_class_code',{p_class_id:id}));await load();say('Class code regenerated.');}catch{say('Could not regenerate code.');}};
 $('archive').onclick=async()=>{if(!confirm(classroom.is_active?'Archive this class? Student submissions will be blocked.':'Reactivate this class?'))return;try{check(await db.from('classes').update({is_active:!classroom.is_active}).eq('id',id));await load();}catch{say('Could not update classroom.');}};
-try{await load();}catch{say('Classroom unavailable. Return to My classrooms and sign in with an approved teacher account.');$('workspace').hidden=true;}
+try{await load();}catch{say('Classroom unavailable. Return to My classrooms and sign in with your teacher account.');$('workspace').hidden=true;}
 
 function dueLabel(value){if(!value)return 'No due date';const d=new Date(value);return 'Due '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
