@@ -1,5 +1,5 @@
 import {initAnalysis} from './assessment-analysis.js?v=41';
-import {initAssessmentBuilder} from './assessment-builder.js?v=42';
+import {initAssessmentBuilder} from './assessment-builder.js?v=43';
 import {catalog,lessonMap} from './curriculum-catalog.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://srzfbojjtrbmflhsgczt.supabase.co','sb_publishable_rBrE4fngo6aZVw_s3ln2nw_ndnOejQ3');
