@@ -418,10 +418,19 @@
     <loc>https://www.viorosamaths.com/canada.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/contact.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/equations_escape.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/equations_escape_extension.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/faq.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/free-maths-practice.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/hsc-advanced-mixed-practice.html</loc>
@@ -1042,39 +1051,6 @@
     <loc>https://www.viorosamaths.com/naplan-year9.html</loc>
   </url>
   <url>
-    <loc>https://www.viorosamaths.com/network-flow/conservation-of-flow.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/network-flow/directed-networks-and-capacity.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/network-flow/maximum-flow-and-minimum-cut.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/bearings.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/cosine-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/right-angled-trigonometry.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/sine-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/triangle-area.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/normal-distribution-and-empirical-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/normal-probability-and-expected-frequency.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/standard-scores.html</loc>
-  </url>
-  <url>
     <loc>https://www.viorosamaths.com/nsw.html</loc>
   </url>
   <url>
@@ -1351,6 +1327,48 @@
     <loc>https://www.viorosamaths.com/ontario_grade12_mhf4u_trig_identities_hub.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_algebra_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_coding_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_coordinates_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_data_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_equations_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_fdp_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_finance_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_integers_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_measurement_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_patterns_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_probability_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_ratios_hub.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/ontario_grade6_strategies_hub.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/ontario_grade7.html</loc>
   </url>
   <url>
@@ -1489,6 +1507,9 @@
     <loc>https://www.viorosamaths.com/ontario_grade9_ratios_hub.html</loc>
   </url>
   <url>
+    <loc>https://www.viorosamaths.com/privacy.html</loc>
+  </url>
+  <url>
     <loc>https://www.viorosamaths.com/probability/complementary-events.html</loc>
   </url>
   <url>
@@ -1559,6 +1580,9 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/teacher_integers_standard.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/terms.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/the_casino_lockdown.html</loc>
@@ -2054,8 +2078,5 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year9_trigonometry_hub.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/free-maths-practice.html</loc>
   </url>
 </urlset>
