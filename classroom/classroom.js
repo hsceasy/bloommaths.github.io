@@ -1,12 +1,13 @@
 import {catalog} from './curriculum-catalog.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://srzfbojjtrbmflhsgczt.supabase.co','sb_publishable_rBrE4fngo6aZVw_s3ln2nw_ndnOejQ3');
+const redirectURL=new URL('signin.html',location.href).origin+new URL('signin.html',location.href).pathname;
 const $=id=>document.getElementById(id), status=$('status');
 const message=t=>{status.textContent=t;status.hidden=false;};
 let token='', widget;
 window.viorosaCaptcha=()=>{widget=window.turnstile.render('#captcha',{sitekey:'0x4AAAAAAGk8J2zkvdUpdrbd',callback:t=>{token=t;$('email-form').querySelector('button').disabled=false;},'expired-callback':()=>{token='';$('email-form').querySelector('button').disabled=true;},'error-callback':()=>{token='';$('email-form').querySelector('button').disabled=true;message('Verification unavailable. Reload to try again.');}});};
 const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=viorosaCaptcha&render=explicit';script.async=true;document.head.append(script);
-$('email-form').onsubmit=async e=>{e.preventDefault();if(!token)return;const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await db.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:location.origin+location.pathname,captchaToken:token}});message(error?'Could not send link. Check your email or try again later.':'Check your email for the sign-in link.');}catch{message('Connection unavailable. Try again later.');}finally{token='';window.turnstile?.reset(widget);}};
+$('email-form').onsubmit=async e=>{e.preventDefault();if(!token)return;const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await db.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:redirectURL,captchaToken:token}});message(error?(error.status===429?'Too many sign-in emails requested. Please wait before trying again.':error.code==='captcha_failed'?'Verification failed. Reload and try again.':'Could not send sign-in link. '+(error.code||'Please try again later.')):'Check your email for the newest sign-in link. Open it in this browser.');}catch{message('Connection unavailable. Try again later.');}finally{token='';window.turnstile?.reset(widget);}};
 async function load(){const {data:{user},error}=await db.auth.getUser();if(error||!user)return;if(user.is_anonymous){message('A student session is active. Use a separate browser profile for teacher testing.');return;}$('teacher-auth').hidden=true;$('teacher-area').hidden=false;const r=await db.from('teachers').select('id,display_name,is_approved').eq('id',user.id).maybeSingle();if(r.error){$('approval').textContent='Could not load account.';return;}if(!r.data){$('profile-form').hidden=false;$('approval').textContent='Create your teacher profile.';}else{$('profile-form').hidden=true;$('approval').textContent=r.data.is_approved?'Approved teacher':'Awaiting manual approval';$('classes-area').hidden=!r.data.is_approved;if(r.data.is_approved)await classes();}}
 $('profile-form').onsubmit=async e=>{e.preventDefault();const {data:{user}}=await db.auth.getUser();if(!user||user.is_anonymous)return;const {error}=await db.from('teachers').insert({id:user.id,display_name:$('display').value.trim()});if(error){$('approval').textContent='Could not create profile.';return;}await load();};
 async function classes(){const r=await db.from('classes').select('id,class_name,class_code,country,curriculum,grade,is_active');const out=$('classes');out.replaceChildren();if(r.error){out.textContent='Could not load classrooms.';return;}for(const row of r.data){const box=document.createElement('section');box.className='panel purple';const h=document.createElement('h3');h.textContent=row.class_name;const p=document.createElement('p');p.textContent=`${row.curriculum} · ${row.grade} · ${row.is_active?'Class code: '+row.class_code:'Archived'}`;const link=document.createElement('a');link.className='btn';link.href='dashboard.html?class='+encodeURIComponent(row.id);link.textContent='Open classroom';box.append(h,p,link);out.append(box);}if(!r.data.length)out.textContent='No classrooms yet.';}
@@ -15,4 +16,15 @@ function curriculumOptions(){const regions=$('country').value==='Canada'?['Ontar
 $('country').onchange=curriculumOptions;$('curriculum').onchange=gradeOptions;curriculumOptions();
 $('class-form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await db.rpc('create_class',{p_class_name:$('class-name').value,p_country:$('country').value,p_curriculum:$('curriculum').value,p_grade:$('grade').value});$('approval').textContent=error?'Could not create classroom.':'Classroom created.';if(!error){e.target.reset();curriculumOptions();await classes();}}finally{b.disabled=false;}};
 $('signout').onclick=async()=>{await db.auth.signOut();location.reload();};
-await load();
+const callbackParams=new URLSearchParams(location.hash.slice(1));
+const queryParams=new URLSearchParams(location.search);
+const callbackError=callbackParams.get('error_code')||queryParams.get('error_code')||callbackParams.get('error')||queryParams.get('error');
+$('email-form').hidden=true;
+message('Checking your sign-in…');
+try {
+ const {data,error}=await db.auth.getSession();
+ if(error||callbackError) message('This sign-in link could not be completed. Request a fresh link when the email limit resets.');
+ else if(data.session){status.hidden=true;await load();}
+ else message('Enter your email to sign in.');
+} catch {message('Unable to check your session. Reload this page to try again.');}
+finally {$('email-form').hidden=false;}
