@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const scope='.growth-center,#v7';
-const eligible='.vm-ca-block,.ca-test-question,.ca-choice,.ca-test-feedback';
+const eligible='.vm-ca-block,.ca-test-question,.ca-choice,.ca-test-feedback,#activity1,#activity2,#activity3';
 const skip='script,style,svg,math,code,pre,textarea,input,select,option,button,.frac,.ca-display-frac,sup,sub,[contenteditable],.viorosa-nav';
 const pattern=/(?<![\w./-])(-?\d+)\s*\/\s*(\d+)(?![\w./-])|\^\(?(-?\d+)\)?/g;
 function format(root){if(!root||root.nodeType!==1||root.closest(skip))return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.parentElement.closest(skip)||!n.parentElement.closest(eligible))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const n of nodes){const s=n.data;pattern.lastIndex=0;let m,last=0;const f=document.createDocumentFragment();while((m=pattern.exec(s))){if(m[3]!==undefined&&!/[\w)\]²³]/.test(s[m.index-1]||''))continue;f.append(s.slice(last,m.index));if(m[3]!==undefined){const e=document.createElement('sup');e.textContent=m[3].replace('-','−');e.setAttribute('aria-label','to the power '+m[3]);f.append(e)}else{const e=document.createElement('span');e.className='ca-display-frac';e.setAttribute('aria-label',m[1]+' over '+m[2]);for(const v of [m[1],m[2]]){const p=document.createElement('span');p.textContent=v;e.append(p)}f.append(e)}last=pattern.lastIndex}if(last){f.append(s.slice(last));n.replaceWith(f)}}}
