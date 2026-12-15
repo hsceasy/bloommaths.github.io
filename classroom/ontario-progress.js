@@ -2,7 +2,10 @@
 const file=location.pathname.split('/').pop();
 const hub=document.querySelector('main');
 const checks=[...document.querySelectorAll('input[data-lesson],input[data-complete]')].filter(c=>c.closest('details[id],article[id]')); 
-const lessonId=c=>file+'#'+c.closest('details[id],article[id]').id;
+// NSW Year 7 moved to dedicated pages; retain existing classroom assignment IDs.
+const year7Topic=/^year7_(algebraic_techniques|angle_relationships|data_analysis|data_classification_and_visualisation|equations|fdp|integers|linear_relationships|measurement|probability|properties_of_geometrical_figures|ratios_rates)_(?:hub|notes|lesson-\d+|direction-and-magnitude|number-lines-and-ordering|adding-integers|subtracting-integers|directed-number-sentences|multiplying-integers|dividing-integers|grouping-symbols-and-powers|mixed-operations|problem-solving-and-digital-checks)\.html$/.exec(file);
+const topicFile=year7Topic?'year7_'+year7Topic[1]+'_hub.html':file;
+const lessonId=c=>topicFile+'#'+c.closest('details[id],article[id]').id;
 const requested=new URLSearchParams(location.search).get('classroom');
 function openLesson(){const target=document.getElementById(location.hash.slice(1));if(!target||!target.matches('details,article'))return;const panel=target.closest('section');const button=panel?.id?document.querySelector('button[aria-controls="'+CSS.escape(panel.id)+'"]'):document.querySelector('[data-tab="0"]');if(button&&panel?.hidden)button.click();if(target.matches('details'))target.open=true;else if(target.hidden){const card=document.querySelector('button[aria-controls="'+CSS.escape(target.id)+'"]');if(card)card.click();else target.hidden=false;}target.scrollIntoView({block:'start'});}
 if(document.readyState==='complete')openLesson();else window.addEventListener('load',openLesson,{once:true});window.addEventListener('hashchange',openLesson);
@@ -26,6 +29,6 @@ async function connect(){
  const rows=unwrap(await db.from('progress').select('lesson_id,completed').eq('student_id',member.id).in('lesson_id',checks.map(lessonId)));
  const done=new Set(rows.filter(r=>r.completed).map(r=>r.lesson_id));
  say('Classroom progress connected · '+member.username+'. Tick a lesson to save it online.');
- for(const c of checks){const id=lessonId(c);c.checked=done.has(id);if(c.checked)c.disabled=true; c.addEventListener('change',async()=>{if(!c.checked||done.has(id))return;c.disabled=true;say('Saving lesson…');try{unwrap(await db.rpc('save_progress',{p_student_id:member.id,p_lesson_id:id,p_topic_id:file,p_completed:true,p_score:null}));done.add(id);say('Lesson saved. A flower has been earned!');}catch{c.checked=false;c.disabled=false;say('Online save failed. Tick the lesson again to retry.');}});}
+ for(const c of checks){const id=lessonId(c);c.checked=done.has(id);if(c.checked)c.disabled=true; c.addEventListener('change',async()=>{if(!c.checked||done.has(id))return;c.disabled=true;say('Saving lesson…');try{unwrap(await db.rpc('save_progress',{p_student_id:member.id,p_lesson_id:id,p_topic_id:topicFile,p_completed:true,p_score:null}));done.add(id);say('Lesson saved. A flower has been earned!');}catch{c.checked=false;c.disabled=false;say('Online save failed. Tick the lesson again to retry.');}});}
  }catch{say('Classroom connection unavailable. Local learning still works.');}
 }
