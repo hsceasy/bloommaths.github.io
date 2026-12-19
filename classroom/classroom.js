@@ -1,6 +1,7 @@
-import {catalog} from './curriculum-catalog.js';
+import {stagingConfig} from '../staging-supabase.js';
+import {catalog} from './curriculum-catalog.js?v=bcb1';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://srzfbojjtrbmflhsgczt.supabase.co','sb_publishable_rBrE4fngo6aZVw_s3ln2nw_ndnOejQ3');
+const db=createClient(stagingConfig().url,stagingConfig().key);
 const redirectURL=new URL('signin.html',location.href).origin+new URL('signin.html',location.href).pathname;
 const $=id=>document.getElementById(id), status=$('status');
 const message=t=>{status.textContent=t;status.hidden=false;};
