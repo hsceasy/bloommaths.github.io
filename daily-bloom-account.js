@@ -1,6 +1,6 @@
 // Classroom storage is scoped to the verified membership. Guest history is
 // never read into an account, including when Daily Bloom is opened from Home.
-import {DAILY,PREVIEW,parseState,mergeClassroomState,sameState,previewFromDays} from './daily-bloom-sync.js?v=bcb1';
+import {DAILY,PREVIEW,parseState,mergeClassroomState,sameState,previewFromDays} from './daily-bloom-sync.js?v=bloom20261219';
 
 const note=document.querySelector('.db-note');
 const params=new URLSearchParams(location.search);let grade=params.get('year')==='8'?8:7,region=['vic','on','bc'].includes(params.get('region'))?params.get('region'):'nsw',keys=[DAILY,PREVIEW];
@@ -36,10 +36,10 @@ const classGrade=c=>c?.is_active&&classRegion(c)?Number(String(c.grade).trim().r
 const eligible=c=>[7,8].includes(classGrade(c));
 async function init(){
  // Do not create a Supabase session for ordinary guest visitors.
- let cached=false;try{cached=!!localStorage.getItem('sb-jggvbmlifpyksgxjhpcb-auth-token');}catch{}
+ let cached=false;try{cached=!!localStorage.getItem('sb-srzfbojjtrbmflhsgczt-auth-token');}catch{}
  if(!params.has('classroom')&&!cached)return;
- const {stagingConfig}=await import('./staging-supabase.js');const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
- db=createClient(stagingConfig().url,stagingConfig().key);
+ const {classroomConfig}=await import('./classroom-supabase.js');const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ db=createClient(classroomConfig().url,classroomConfig().key);
  const {data,error}=await db.auth.getUser();
  if(error||!data.user?.is_anonymous){if(params.has('classroom'))throw Error('Open Daily Bloom from your signed-in student dashboard.');return;}
  userId=data.user.id;
@@ -71,7 +71,7 @@ async function init(){
  // Real learning evidence: only the student's own completed assessment
  // items and newly captured course answers. Completed lessons are exposure,
  // not assumed mathematical mastery.
- const {cloudEvidence,studiedTopics}=region==='bc'?(grade===8?await import('./bc8-bloom-evidence-map.js?v=bcb1'):await import('./bc7-bloom-evidence-map.js?v=bcb1')):region==='on'?(grade===8?await import('./on8-bloom-evidence-map.js?v=onb1'):await import('./on7-bloom-evidence-map.js?v=onb1')):region==='vic'?(grade===8?await import('./vic8-bloom-evidence-map.js?v=vicb1'):await import('./vic7-bloom-evidence-map.js?v=vicb1')):grade===8?await import('./year8-bloom-evidence-map.js?v=y8b1'):await import('./year7-bloom-evidence-map.js?v=audit1');
+ const {cloudEvidence,studiedTopics}=region==='bc'?(grade===8?await import('./bc8-bloom-evidence-map.js?v=bloom20261219'):await import('./bc7-bloom-evidence-map.js?v=bloom20261219')):region==='on'?(grade===8?await import('./on8-bloom-evidence-map.js?v=bloom20261219'):await import('./on7-bloom-evidence-map.js?v=bloom20261219')):region==='vic'?(grade===8?await import('./vic8-bloom-evidence-map.js?v=bloom20261219'):await import('./vic7-bloom-evidence-map.js?v=bloom20261219')):grade===8?await import('./year8-bloom-evidence-map.js?v=bloom20261219'):await import('./year7-bloom-evidence-map.js?v=bloom20261219');
  const [e,p]=await Promise.allSettled([db.rpc('student_bloom_learning_evidence',{p_student_id:membership}),db.from('progress').select('topic_id,completed').eq('student_id',membership).eq('completed',true).limit(500)]);
  if(e.status==='fulfilled'&&!e.value.error)window.vmBloomClassroomEvidence=cloudEvidence(e.value.data);else evidenceWarning='Course-answer personalisation is temporarily unavailable.';
  if(p.status==='fulfilled'&&!p.value.error)window.vmBloomStudiedTopics=studiedTopics(p.value.data);else evidenceWarning='Course personalisation is temporarily unavailable.';
@@ -82,5 +82,5 @@ async function init(){
  status();
 }
 try{setCourse(region,grade);await init();document.getElementById('db-year-label').textContent=(region==='bc'?'BRITISH COLUMBIA · GRADE ':region==='on'?'ONTARIO · GRADE ':region==='vic'?'VICTORIA · YEAR ':'NSW · YEAR ')+grade+' MATHEMATICS';const courseLink=document.getElementById('db-courses-link');if(courseLink){courseLink.href=region==='bc'?'bc_grade'+grade+'.html':region==='on'?'ontario_grade'+grade+'.html':region==='vic'?'victoria-year-'+grade+'.html':'nsw.html';courseLink.textContent=region==='bc'?'← British Columbia math courses':region==='on'?'← Ontario math courses':region==='vic'?'← Victorian maths courses':'← NSW maths courses';}for(const link of document.querySelectorAll('#db-year-picker a')){if(link.dataset.year===String(grade)&&(link.dataset.region||'nsw')===region)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
- if(region==='bc'){if(grade===8)await import('./bc8-daily-bank.js?v=bcb1');else await import('./bc7-daily-bank.js?v=bcb1');}else if(region==='on'){if(grade===8)await import('./on8-daily-bank.js?v=onb1');else await import('./on7-daily-bank.js?v=onb1');}else if(region==='vic'){if(grade===8)await import('./vic8-daily-bank.js?v=vicb1');else await import('./vic7-daily-bank.js?v=vicb1');}else if(grade===8)await import('./year8-daily-bank.js?v=y8b1');else await import('./year7-daily-bank.js');
- await import('./daily-bloom-garden.js?v=bcb1');await import('./year7-daily-ui.js?v=bcb1');}catch(e){note.textContent=e.message||'Unable to load classroom Daily Bloom.';const a=document.createElement('a');a.href='classroom/student.html';a.textContent='Return to student dashboard';document.getElementById('v-adaptive-bloom').append(a);}
+ if(region==='bc'){if(grade===8)await import('./bc8-daily-bank.js?v=bloom20261219');else await import('./bc7-daily-bank.js?v=bloom20261219');}else if(region==='on'){if(grade===8)await import('./on8-daily-bank.js?v=bloom20261219');else await import('./on7-daily-bank.js?v=bloom20261219');}else if(region==='vic'){if(grade===8)await import('./vic8-daily-bank.js?v=bloom20261219');else await import('./vic7-daily-bank.js?v=bloom20261219');}else if(grade===8)await import('./year8-daily-bank.js?v=bloom20261219');else await import('./year7-daily-bank.js');
+ await import('./daily-bloom-garden.js?v=bloom20261219');await import('./year7-daily-ui.js?v=bloom20261219');}catch(e){note.textContent=e.message||'Unable to load classroom Daily Bloom.';const a=document.createElement('a');a.href='classroom/student.html';a.textContent='Return to student dashboard';document.getElementById('v-adaptive-bloom').append(a);}

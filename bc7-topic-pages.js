@@ -3,7 +3,7 @@
 const data=window.vmCa7Topic, {province,provinceName,topic,title,skills,slugs,bank,diagnostic}=data, page=document.body.dataset.page, prefix=province+'_grade7_'+topic+'_';
 const file=p=>prefix+p+'.html', $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
 if(province!=='bc')return;
-const {connectBC}=await import('./bc7-bloom-classroom.js?v=bcb1');
+const {connectBC}=await import('./bc7-bloom-classroom.js?v=bloom20261219');
 const connection=await connectBC(data,params),store=connection.storage,session=connection.session;
 if(connection.member&&!params.has('classroom'))params.set('classroom',connection.member.id);
 const read=(k,f={})=>{try{return JSON.parse(store.getItem(k)||'null')??f}catch{return f}};

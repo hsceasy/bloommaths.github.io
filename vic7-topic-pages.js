@@ -1,9 +1,12 @@
-(() => {
+(async () => {
 'use strict';
 const data=window.vmVic7Topic, {topic,title,skills,slugs,bank,diagnostic}=data, page=document.body.dataset.page, prefix='vic7_'+topic+'_';
 const file=p=>prefix+p+'.html', $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
-const read=(k,f={})=>{try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn('Local progress could not be saved',e)}};
+const {connectVictoria}=await import('./vic7-bloom-classroom.js?v=bloom20261219');
+const connection=await connectVictoria(data,params),store=connection.storage,session=connection.session;
+if(connection.member&&!params.has('classroom'))params.set('classroom',connection.member.id);
+const read=(k,f={})=>{try{return JSON.parse(store.getItem(k)||'null')??f}catch{return f}};
+const write=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){console.warn('Local progress could not be saved',e)}};
 const K='vm.audit.vic7.diagnostics', M='viorosa.vic7.preview.v1', G='viorosa:vic7:'+topic+':v1', H=location.pathname.replace(/[^/]+$/,file('hub'))+':test-history', R='vm.vic7.'+topic+'.result', D='vm.vic7.'+topic+'.diagnostic.draft', A='vm.vic7.'+topic+'.attempts';
 const vulgar={ '½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅚':'5/6','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8' };
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -54,11 +57,11 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.te
 function htmlP(value){const p=el('p');p.innerHTML=math(value);return p}
 // Keep the existing Victorian garden and mistake book interoperable.
 const hub=data.hub, legacyBase='7:'+hub, legacyDiag='viorosa-vic-diagnostic:'+legacyBase, legacyExam='viorosa-vic-test-complete:'+legacyBase, legacyShared='viorosa-vic-shared:'+legacyBase+':';
-const raw=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const rawWrite=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const raw=k=>{try{return store.getItem(k)}catch{return null}};
+const rawWrite=(k,v)=>{try{store.setItem(k,v)}catch{}};
 function garden(){
  const rose=data.lessonIds.flatMap((id,i)=>raw('viorosa-vic-preview:'+id)==='1'?['lesson:'+(i+1)]:[]);
- let violet=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(legacyShared)&&raw(k)==='1')violet.push(k)}}catch{}
+ let violet=[];try{for(let i=0;i<store.length;i++){const k=store.key(i);if(k&&k.startsWith(legacyShared)&&raw(k)==='1')violet.push(k)}}catch{}
  const result=read(legacyDiag,null);if(result&&Number.isFinite(result.score)&&Number.isFinite(result.total))while(violet.length<4)violet.push('diagnostic:'+violet.length);
  if(raw(legacyExam)==='1')violet.push('exam:0','exam:1','exam:2','exam:3');
  return {rose,violet};
@@ -76,13 +79,13 @@ function drawGarden(){const s=garden();for(const [kind,id,count] of [['violet','
  }
  document.querySelectorAll('[data-lesson-link]').forEach(a=>a.dataset.complete=String(s.rose.includes('lesson:'+a.dataset.lessonLink)));
 }
-function markLesson(){document.querySelectorAll('input[data-lesson]').forEach(c=>{const key='viorosa-vic-preview:'+data.lessonIds[+c.dataset.lesson-1];c.checked=raw(key)==='1';c.addEventListener('change',()=>{rawWrite(key,c.checked?'1':'0');drawGarden()})})}
+function markLesson(){document.querySelectorAll('input[data-lesson]').forEach(c=>{const n=+c.dataset.lesson,key='viorosa-vic-preview:'+data.lessonIds[n-1];c.checked=raw(key)==='1';if(connection.member)c.disabled=c.checked;c.addEventListener('change',async()=>{if(connection.member){if(!c.checked)return;c.disabled=true;if(!await connection.complete(n)){c.checked=false;c.disabled=false;return}}rawWrite(key,c.checked?'1':'0');drawGarden()})})}
 function carry(url){const c=params.get('classroom');return c?url+(url.includes('?')?'&':'?')+'classroom='+encodeURIComponent(c):url}
 function routeLegacy(){if(page!=='hub')return false;const m=location.hash.match(/^#vm-(?:explore-)?lesson-(\d+)$/);if(m&&slugs[+m[1]-1]){location.replace(carry(file(slugs[+m[1]-1]))+location.hash.replace('#vm-explore-lesson-','#vm-lesson-'));return true}const map={'#learn':'notes','#notes':'notes','#practice':'practice','#test':'exam','#prep':'exam','#diagnostic':'diagnostic'};if(map[location.hash]){location.replace(carry(file(map[location.hash])));return true}return false}
 if(routeLegacy())return;
 window.addEventListener('hashchange',routeLegacy);
 if(params.has('classroom'))for(const a of document.querySelectorAll('a[href]'))if(a.getAttribute('href').startsWith(prefix))a.href=carry(a.getAttribute('href'));
-drawGarden();markLesson();
+if(connection.member&&Array.isArray(connection.completed)){for(const [i,id] of data.lessonIds.entries())rawWrite('viorosa-vic-preview:'+id,connection.completed.includes(i+1)?'1':'0');}drawGarden();markLesson();
 function questionCard(q,i,ordered,selected,choose,unknown=false){const card=el('article',null,'question-card vm-question');card.dataset.q=q.id;card.append(el('small',q.skill));const h=el('h3');h.innerHTML=(i+1)+'. '+math(q.prompt);card.append(h);if(q.diagram){const d=el('div',null,'diagram');d.innerHTML=q.diagram;card.append(d)}
  for(const [j,v] of (unknown?[...ordered,'I don’t know yet']:ordered).entries()){
  const b=button('',()=>{card.querySelectorAll('.option').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');choose(v,b)},'option'+(selected===v?' selected':''));b.innerHTML=String.fromCharCode(65+j)+'. '+math(v);b.setAttribute('aria-pressed',String(selected===v));b.dataset.answer=v;card.append(b)}
@@ -96,33 +99,33 @@ function legacyDiagnosticAttempt(){
  if(rows.some(r=>!r))return null;
  return {id:'legacy-vic7-'+hub,type:'diagnostic',started:'',submitted:'',score:rows.filter(r=>r.correct).length,total:rows.length,results:rows};
 }
-function finish(a){
+async function finish(a){
  const all=read(A,[]);
  if(a.type==='diagnostic'){
   const previous=legacyDiagnosticAttempt();if(previous&&!all.some(x=>x.type==='diagnostic'))all.push(previous);
   write(legacyDiag,{ids:a.results.map(r=>r.id),answers:a.results.map(r=>r.options.indexOf(r.response)),score:a.score,total:a.total,missed:a.results.filter(r=>!r.correct).map(r=>({id:r.id,question:r.prompt,answer:r.answer,solution:r.solution,kind:r.legacyKind||'Diagnostic',diagram:r.diagram||'',given:r.response||'Not answered'}))});
  }else rawWrite(legacyExam,'1');
- all.push(a);write(A,all);try{sessionStorage.setItem(R,JSON.stringify(a))}catch{};write(R,a);location.href=carry(file('results')+'?type='+a.type+'&attempt='+encodeURIComponent(a.id));
+ all.push(a);write(A,all);try{session.setItem(R,JSON.stringify(a))}catch{};write(R,a);await Promise.race([connection.publish(a.results),new Promise(resolve=>setTimeout(resolve,4000))]);location.href=carry(file('results')+'?type='+a.type+'&attempt='+encodeURIComponent(a.id));
 }
 function savedDiagnostic(){const x=read(K)[topic];return x?.rows?.length?{type:'diagnostic',started:x.started,submitted:x.date,id:x.id,results:x.rows.map(cleanRow)}:legacyDiagnosticAttempt()}
 
 if(page==='diagnostic'){
  let draftKey=D, retry=params.get('retry')==='1',draft=null;
- if(retry)sessionStorage.removeItem(draftKey);
- try{draft=JSON.parse(sessionStorage.getItem(draftKey)||'null')}catch{}
+ if(retry)session.removeItem(draftKey);
+ try{draft=JSON.parse(session.getItem(draftKey)||'null')}catch{}
  if(!retry&&!draft&&savedDiagnostic()){location.replace(carry(file('results')+'?type=diagnostic'));return}
  let at=draft?.at||0, responses=draft?.responses||{}, started=draft?.started||new Date().toISOString(),order=draft?.order||diagnostic.map(q=>shuffle(q.options));const size=3;
- function save(){try{sessionStorage.setItem(draftKey,JSON.stringify({at,responses,started,order}))}catch{}}
+ function save(){try{session.setItem(draftKey,JSON.stringify({at,responses,started,order}))}catch{}}
  function render(){const end=Math.min(at+size,diagnostic.length);$('count').textContent='Questions '+(at+1)+'–'+end+' of '+diagnostic.length;$('answered').textContent=Object.keys(responses).length+' of '+diagnostic.length+' answered';$('progress').style.width=(end/diagnostic.length*100)+'%';$('tag').textContent='Section '+(Math.floor(at/size)+1)+' of '+Math.ceil(diagnostic.length/size);$('prompt').textContent='';$('kind').textContent='';$('options').replaceChildren(...diagnostic.slice(at,end).map((q,j)=>questionCard(q,at+j,order[at+j],responses[q.id],v=>{responses[q.id]=v;$('answered').textContent=Object.keys(responses).length+' of '+diagnostic.length+' answered';save()},true)));$('prev').disabled=at===0;$('next').textContent=end===diagnostic.length?'Finish diagnostic →':'Next section →';save()}
  $('prev').onclick=()=>{at=Math.max(0,at-size);render();window.scrollTo(0,0)};
- $('next').onclick=()=>{if(at+size<diagnostic.length){at+=size;render();window.scrollTo(0,0);return}if(Object.keys(responses).length<diagnostic.length&&!confirm('Finish with unanswered questions?'))return;const rows=diagnostic.map(q=>row(q,responses[q.id]));const a=attempt('diagnostic',rows,started),saved=read(K);saved[topic]={id:a.id,date:a.submitted,started,rows};write(K,saved);rows.forEach(r=>mistake(r,r.response,r.correct,'Diagnostic'));for(let i=0;i<4;i++)grow('violet','diagnostic:complete:'+i);sessionStorage.removeItem(D);finish(a)};render();return;
+ $('next').onclick=()=>{if(at+size<diagnostic.length){at+=size;render();window.scrollTo(0,0);return}if(Object.keys(responses).length<diagnostic.length&&!confirm('Finish with unanswered questions?'))return;$('next').disabled=true;const rows=diagnostic.map(q=>row(q,responses[q.id]));const a=attempt('diagnostic',rows,started),saved=read(K);saved[topic]={id:a.id,date:a.submitted,started,rows};write(K,saved);rows.forEach(r=>mistake(r,r.response,r.correct,'Diagnostic'));for(let i=0;i<4;i++)grow('violet','diagnostic:complete:'+i);session.removeItem(D);finish(a)};render();return;
 }
 if(page==='practice'){
  const field=$('skill'),diff=$('difficulty');for(const s of ['All',...skills])field.add(new Option(s,s));if(skills.includes(params.get('skill')))field.value=params.get('skill');let current=[];
  function render(){const pool=bank.filter(q=>(field.value==='All'||(q.skills||[q.skill]).includes(field.value))&&(diff.value==='All'||q.level===diff.value));current=shuffle(distinctQuestions(pool)).slice(0,10);$('practice-count').textContent=current.length+' questions in this set';$('questions').replaceChildren();for(const [i,q] of current.entries()){
  let response='',feedback=el('p');feedback.setAttribute('aria-live','polite');const options=q.options?.includes(q.answer)?shuffle(q.options):[];const card=questionCard(q,i,options,null,v=>{response=v;feedback.textContent='';feedback.className=''});
  let input;const numeric=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?\d+(?:\.\d+)?)?%?$/.test(normalize(q.answer))||currencyPattern.test(moneyText(q.answer));const selfCheck=!options.length&&(!numeric||/give a rational|explain|justify|repeated addition|describe/i.test(plain(q.prompt)));if(!options.length){input=el('input');input.type='text';input.placeholder=normalize(q.answer).endsWith('%')?'Your answer (include %)':'Your answer';input.setAttribute('aria-label','Your answer');card.append(input)}
- const check=button('Check answer',()=>{const r=options.length?response:input.value.trim();if(!r){feedback.className='incorrect';feedback.textContent='Enter or choose an answer first.';return}if(selfCheck){solution.open=true;feedback.className='';feedback.textContent='Compare your response and working with the solution below.';grow('rose','bank:'+q.id);return}const marked=row(q,r,!options.length);feedback.textContent=marked.correct?'Correct!':'Incorrect — review the worked solution or try again.';feedback.className=marked.correct?'correct':'incorrect';mistake(q,r,marked.correct,'Skill Practice');if(marked.correct)grow('violet','practice:'+q.id);solution.open=true},'primary');card.append(check,feedback);const solution=el('details');solution.append(el('summary','Show answer and working'),htmlP(q.answer),htmlP(q.solution));card.append(solution);$('questions').append(card)}
+ const check=button('Check answer',()=>{const r=options.length?response:input.value.trim();if(!r){feedback.className='incorrect';feedback.textContent='Enter or choose an answer first.';return}if(selfCheck){solution.open=true;feedback.className='';feedback.textContent='Compare your response and working with the solution below.';grow('rose','bank:'+q.id);return}const marked=row(q,r,!options.length);connection.publish([marked]);feedback.textContent=marked.correct?'Correct!':'Incorrect — review the worked solution or try again.';feedback.className=marked.correct?'correct':'incorrect';mistake(q,r,marked.correct,'Skill Practice');if(marked.correct)grow('violet','practice:'+q.id);solution.open=true},'primary');card.append(check,feedback);const solution=el('details');solution.append(el('summary','Show answer and working'),htmlP(q.answer),htmlP(q.solution));card.append(solution);$('questions').append(card)}
  if(!current.length)$('questions').append(el('p','No questions match these filters. Choose another skill or difficulty.'));
  }
  field.onchange=diff.onchange=$('new-set').onclick=render;render();return
@@ -136,16 +139,16 @@ if(page==='exam'){
  function history(){const root=$('history');root.replaceChildren();const attempts=read(A,[]).filter(a=>a.type==='exam');for(const a of [...attempts].reverse()){const p=el('p');p.append(document.createTextNode(a.score+'/'+a.total+' · '+a.submitted.slice(0,10)+' '),link('Review attempt',carry(file('results')+'?type=exam&attempt='+encodeURIComponent(a.id))));root.append(p)}const legacy=read(H,[]);for(const x of legacy.filter(x=>!x.id).slice(-5).reverse())root.append(el('p',x.score+'/'+x.total+' · '+x.date.slice(0,10)+' (earlier attempt)'));if(!root.children.length)root.append(el('p','No previous practice exams yet.'))}history();
  let current=[],order=[],responses={},at=0,started,deadline=null,tick=null,submitted=false;
  const E='vm.vic7.'+topic+'.exam.draft';
- function saveExam(){try{sessionStorage.setItem(E,JSON.stringify({current:current.map(q=>q.id),order,responses,at,started,deadline}))}catch{}}
+ function saveExam(){try{session.setItem(E,JSON.stringify({current:current.map(q=>q.id),order,responses,at,started,deadline}))}catch{}}
 
  const size=5;
  function updateTimer(){const t=$('exam-timer');if(!t||!deadline)return;const s=Math.max(0,Math.ceil((deadline-Date.now())/1000));t.textContent='Time remaining: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)submit(true)}
- function submit(auto=false){if(submitted)return;if(!auto&&Object.keys(responses).length<current.length&&!confirm('Submit with unanswered questions?'))return;submitted=true;clearInterval(tick);sessionStorage.removeItem(E);const rows=current.map(q=>row(q,responses[q.id]));rows.forEach(r=>{mistake(r,r.response,r.correct,'Practice Exam');if(r.correct)grow('violet','test:'+r.id)});const a=attempt('exam',rows,started),hist=read(H,[]);hist.push({id:a.id,score:a.score,total:a.total,date:a.submitted});write(H,hist);finish(a)}
- function render(){const end=Math.min(at+size,current.length);area.replaceChildren(el('h2','Practice exam'),el('p','Questions '+(at+1)+'–'+end+' of '+current.length));if(deadline){const t=el('p');t.id='exam-timer';t.setAttribute('role','timer');area.append(t)}const answered=el('p',Object.keys(responses).length+' of '+current.length+' answered');area.append(answered);current.slice(at,end).forEach((q,j)=>area.append(questionCard(q,at+j,order[at+j],responses[q.id],v=>{responses[q.id]=v;answered.textContent=Object.keys(responses).length+' of '+current.length+' answered';saveExam()})));const nav=el('div',null,'exam-nav'),prev=button('← Previous',()=>{at=Math.max(0,at-size);render();area.scrollIntoView()});prev.disabled=!at;nav.append(prev,button(end===current.length?'Submit assessment':'Next section →',()=>{if(end===current.length)submit();else{at+=size;render();area.scrollIntoView()}},'primary'));area.append(nav,button('Cancel exam',()=>{if(confirm('Discard this unfinished practice exam?')){clearInterval(tick);sessionStorage.removeItem(E);area.replaceChildren();setup.hidden=false;submitted=true}}));saveExam();updateTimer()}
+ function submit(auto=false){if(submitted)return;if(!auto&&Object.keys(responses).length<current.length&&!confirm('Submit with unanswered questions?'))return;submitted=true;clearInterval(tick);session.removeItem(E);const rows=current.map(q=>row(q,responses[q.id]));rows.forEach(r=>{mistake(r,r.response,r.correct,'Practice Exam');if(r.correct)grow('violet','test:'+r.id)});const a=attempt('exam',rows,started),hist=read(H,[]);hist.push({id:a.id,score:a.score,total:a.total,date:a.submitted});write(H,hist);finish(a)}
+ function render(){const end=Math.min(at+size,current.length);area.replaceChildren(el('h2','Practice exam'),el('p','Questions '+(at+1)+'–'+end+' of '+current.length));if(deadline){const t=el('p');t.id='exam-timer';t.setAttribute('role','timer');area.append(t)}const answered=el('p',Object.keys(responses).length+' of '+current.length+' answered');area.append(answered);current.slice(at,end).forEach((q,j)=>area.append(questionCard(q,at+j,order[at+j],responses[q.id],v=>{responses[q.id]=v;answered.textContent=Object.keys(responses).length+' of '+current.length+' answered';saveExam()})));const nav=el('div',null,'exam-nav'),prev=button('← Previous',()=>{at=Math.max(0,at-size);render();area.scrollIntoView()});prev.disabled=!at;nav.append(prev,button(end===current.length?'Submit assessment':'Next section →',()=>{if(end===current.length)submit();else{at+=size;render();area.scrollIntoView()}},'primary'));area.append(nav,button('Cancel exam',()=>{if(confirm('Discard this unfinished practice exam?')){clearInterval(tick);session.removeItem(E);area.replaceChildren();setup.hidden=false;submitted=true}}));saveExam();updateTimer()}
  $('custom-test').onclick=()=>{const s=selected();if(!s.length){info.textContent='Choose at least one skill.';return}const a=distinctQuestions(pool.filter(q=>(q.skills||[q.skill]).some(k=>s.includes(k))&&(diff.value==='All'||q.level===diff.value)));if(!a.length){info.textContent='No multiple-choice questions match these selections.';return}const n=+$('test-length').value;let minutes=+$('minutes').value;if($('timed').checked&&(!Number.isInteger(minutes)||minutes<1||minutes>180)){info.textContent='Enter a time limit from 1 to 180 minutes.';return}
  // Prioritise coverage while preserving existing question IDs and avoiding duplicate questions.
  let seed=[];for(const k of shuffle(s)){const q=shuffle(a.filter(x=>x.skill===k&&!seed.includes(x)))[0];if(q)seed.push(q)}current=balanceExam([...seed,...shuffle(a.filter(q=>!seed.includes(q)))].slice(0,n),a,data.minExamDiagramFraction);order=current.map(q=>shuffle(q.options));at=0;responses={};submitted=false;started=new Date().toISOString();deadline=$('timed').checked?Date.now()+minutes*60000:null;setup.hidden=true;render();if(deadline)tick=setInterval(updateTimer,1000);area.scrollIntoView()};
- try{const draft=JSON.parse(sessionStorage.getItem(E)||'null');if(draft?.current?.length){const restored=draft.current.map(id=>pool.find(q=>q.id===id));if(restored.every(Boolean)){current=restored;order=draft.order;responses=draft.responses;at=draft.at;started=draft.started;deadline=draft.deadline;setup.hidden=true;render();if(deadline&&!submitted)tick=setInterval(updateTimer,1000)}}}catch{}
+ try{const draft=JSON.parse(session.getItem(E)||'null');if(draft?.current?.length){const restored=draft.current.map(id=>pool.find(q=>q.id===id));if(restored.every(Boolean)){current=restored;order=draft.order;responses=draft.responses;at=draft.at;started=draft.started;deadline=draft.deadline;setup.hidden=true;render();if(deadline&&!submitted)tick=setInterval(updateTimer,1000)}}}catch{}
  return;
 }
 if(page==='results'){

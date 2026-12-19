@@ -1,7 +1,7 @@
 // Connect only verified active British Columbia Grade 8 memberships. New evidence is scoped
 // to the stable student ID; never import previous guest browser history.
-import {captureItems} from './bc8-bloom-evidence-map.js?v=bcb1';
-const authKey='sb-jggvbmlifpyksgxjhpcb-auth-token';
+import {captureItems} from './bc8-bloom-evidence-map.js?v=bloom20261219';
+const authKey='sb-srzfbojjtrbmflhsgczt-auth-token';
 const localPrefix='vm.bloom.bc8.guest-evidence';
 function memoryStore(){let m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),get length(){return m.size},key:i=>[...m.keys()][i]??null};}
 function scoped(store,prefix){const keys=()=>Array.from({length:store.length},(_,i)=>store.key(i)).filter(k=>k?.startsWith(prefix)).map(k=>k.slice(prefix.length));return {getItem:k=>store.getItem(prefix+k),setItem:(k,v)=>store.setItem(prefix+k,v),removeItem:k=>store.removeItem(prefix+k),get length(){return keys().length},key:i=>keys()[i]??null};}
@@ -18,9 +18,9 @@ export async function connectBC(data,params){
  say('Connecting classroom learning…');
  const unavailable=()=>{const a=document.createElement('a');a.href='classroom/student.html';a.textContent=' · Return to your classroom';banner.append(a);return {blocked:true,member:null,storage:memoryStore(),session:memoryStore(),completed:[],publish:()=>Promise.resolve(),complete:()=>Promise.resolve(false),record:()=>Promise.resolve()}};
  try{
-  const {stagingConfig}=await import('./staging-supabase.js');
+  const {classroomConfig}=await import('./classroom-supabase.js');
   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-  const db=createClient(stagingConfig().url,stagingConfig().key),unwrap=r=>{if(r.error)throw r.error;return r.data};
+  const db=createClient(classroomConfig().url,classroomConfig().key),unwrap=r=>{if(r.error)throw r.error;return r.data};
   const user=unwrap(await db.auth.getUser()).user;
   if(!user?.is_anonymous){
    if(params.has('classroom')){say('Sign in to your student account to save learning online.');return unavailable();}

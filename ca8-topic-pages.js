@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+if(window.vmCa8Topic?.province==='ontario'){import('./on8-topic-pages.js?v=bloom20261219').catch(e=>{console.error(e);const notice=document.createElement('p');notice.textContent='Unable to load this lesson. Please reload the page.';document.querySelector('main')?.prepend(notice)});return;}
 const data=window.vmCa8Topic, {province,provinceName,topic,title,skills,slugs,bank,diagnostic}=data, page=document.body.dataset.page, prefix=province+'_grade8_'+topic+'_';
 const file=p=>prefix+p+'.html', $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
 const read=(k,f={})=>{try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch{return f}};
