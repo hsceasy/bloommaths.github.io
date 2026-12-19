@@ -1,6 +1,7 @@
+import {classroomConfig} from '../classroom-supabase.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import {mathElement,visualElement} from './assessment-format.js?v=24';
-const db=createClient('https://srzfbojjtrbmflhsgczt.supabase.co','sb_publishable_rBrE4fngo6aZVw_s3ln2nw_ndnOejQ3');
+const db=createClient(classroomConfig().url,classroomConfig().key);
 const $=id=>document.getElementById(id), params=new URLSearchParams(location.search), classId=params.get('class'), assessmentId=params.get('assessment');
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 const check=r=>{if(r.error)throw r.error;return r.data;};

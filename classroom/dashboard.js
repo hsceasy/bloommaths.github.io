@@ -1,10 +1,10 @@
-import {stagingConfig} from '../staging-supabase.js';
-import {initBloomTeacher} from './daily-bloom-teacher.js?v=bcb1';
+import {classroomConfig} from '../classroom-supabase.js';
+import {initBloomTeacher} from './daily-bloom-teacher.js?v=bloom20261219';
 import {initAnalysis} from './assessment-analysis.js?v=41';
 import {initAssessmentBuilder} from './assessment-builder.js?v=43';
-import {catalog,lessonMap} from './curriculum-catalog.js?v=bcb1';
+import {catalog,lessonMap} from './curriculum-catalog.js?v=bloom20261219';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient(stagingConfig().url,stagingConfig().key);
+const db=createClient(classroomConfig().url,classroomConfig().key);
 const $=id=>document.getElementById(id), id=new URLSearchParams(location.search).get('class');
 const say=t=>$('status').textContent=t;
 const el=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n;};

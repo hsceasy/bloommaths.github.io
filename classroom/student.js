@@ -1,10 +1,10 @@
-import {stagingConfig} from '../staging-supabase.js';
-import {showStudentBloom} from './student-bloom.js?v=bcb1';
+import {classroomConfig} from '../classroom-supabase.js';
+import {showStudentBloom} from './student-bloom.js?v=bloom20261219';
 import {loadTests} from './student-assessment.js?v=44';
-import {catalog} from './curriculum-catalog.js?v=bcb1';
+import {catalog} from './curriculum-catalog.js?v=bloom20261219';
 const lessonMap=new Map(catalog.flatMap(t=>t.lessons.map(l=>[l.id,l])));
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient(stagingConfig().url,stagingConfig().key);
+const db=createClient(classroomConfig().url,classroomConfig().key);
 const $=id=>document.getElementById(id), say=t=>$('status').textContent=t;
 const check=r=>{if(r.error)throw r.error;return r.data;};
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};

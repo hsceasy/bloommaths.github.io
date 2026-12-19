@@ -1,2 +1,52 @@
  .student-page .hero{background:#f4e7ed;border:1px solid #e8d9df;border-radius:12px;padding:36px 250px 36px 32px;min-height:190px}.student-page h1{font-family:Georgia,serif;font-weight:400;color:#624657}.student-page .botanical{width:200px;height:200px}.student-page .panel{border-radius:10px}.student-page .workspace{margin-top:20px}.student-page .blooms{display:flex;flex-wrap:wrap;gap:8px;min-height:80px;align-items:end}.blooms img{width:55px;height:76px}.student-page .entry{padding:12px 0;border-bottom:1px solid #d9cdd2;overflow-wrap:anywhere}.student-page .entry p{margin:4px 0}.student-page #captcha{overflow:auto;max-width:100%;margin:12px 0}.student-page #status{overflow-wrap:anywhere}.student-page details{margin-top:24px}.student-page summary{cursor:pointer}@media(max-width:600px){.student-page .hero{padding:24px 95px 24px 20px}.student-page .botanical{width:95px;height:120px;right:0}.student-page .workspace{grid-template-columns:1fr}.student-page .side{border-right:0}}
 .class-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#eee6f3;border:1px solid #d7c8e1;border-radius:12px;padding:18px 22px;margin:16px 0;color:#50435c}.class-context h2{margin:4px 0;font-family:Georgia,serif;font-weight:400}.class-context p{margin:4px 0}.class-context select{width:100%;max-width:100%;color:#443c43;background:#faf6ef}.class-context #join-confirmation{grid-column:1/-1;color:#365840}.class-context [hidden]{display:none!important}@media(max-width:650px){.class-context{grid-template-columns:1fr;padding:14px}}
+
+.auth-option summary{font-weight:700;font-size:1.1rem;color:#624657}.auth-option form{margin-top:8px}.student-page #status:not(:empty){padding:12px 16px;border-radius:12px;background:#fff1d8;color:#654c30}.student-page #status{scroll-margin-top:14px}
+
+/* Shared classroom access: three clear routes, one form at a time. */
+.student-auth .hero{min-height:135px;padding-top:24px;padding-bottom:24px}
+.auth-shell{max-width:780px;margin:24px auto 0}
+.auth-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.auth-choices .auth-choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:92px;padding:15px;border:1px solid #d7c8d4;background:#f0e7f3;color:#52425d;text-align:left;font:inherit;border-radius:12px;line-height:1.3}
+.auth-choices .auth-choice:first-child{background:#e6ede0;border-color:#b5c5aa;color:#435640}
+.auth-choices .auth-choice:last-child{background:#f4e4e9;border-color:#d9b9c7;color:#75495a}
+.auth-choices .auth-choice span{font-size:.84rem;color:inherit;font-weight:500}
+.auth-choices .auth-choice strong{font-size:1.04rem}
+.auth-choices .auth-choice[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}
+.auth-choices .auth-choice:not(:disabled):hover{filter:brightness(.97);background:#f0e7f3}.auth-choices .auth-choice:first-child:not(:disabled):hover{background:#e6ede0}.auth-choices .auth-choice:last-child:not(:disabled):hover{background:#f4e4e9}
+.auth-card{padding:26px 34px;border:1px solid #dfd5ce;border-radius:16px;background:#f8f4ec}
+.auth-panel{max-width:590px;margin:auto}
+.auth-panel h2{font-family:Georgia,serif;font-weight:400;font-size:1.6rem;color:#624657;margin:0 0 6px}
+.auth-panel input{max-width:none}
+.auth-panel form>button[type=submit],.auth-panel form>button:not([type]){display:block;width:100%;margin-top:18px;padding:13px}
+.auth-card #status{max-width:590px;margin:0 auto 12px}
+.auth-card #status:empty{display:none}
+.auth-card #captcha:not([hidden]){max-width:590px;margin:0 auto 16px}
+.auth-help{margin:18px 0 0;font-size:.92rem}
+.auth-panel .auth-text-button{padding:0;background:transparent;color:#77445b;font:inherit;text-decoration:underline;border:0;font-weight:650;vertical-align:baseline}
+.auth-panel .auth-text-button:hover{background:transparent;color:#5d3144}
+.auth-session{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid #ddd0ca;margin-top:22px;padding-top:16px}
+.student-page header nav{align-items:center}
+.student-page .student-logout{background:#f2e4e9;border:1px solid #bc8fa1;color:#754257;padding:9px 17px;white-space:nowrap;font-weight:700}
+.student-page .student-logout:hover{background:#e8cfd9;color:#623749}
+.student-bloom{margin:12px 0 20px;border:1px solid #b9c9af;border-radius:14px;background:#f7f3e9;padding:18px}
+.student-bloom-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.student-bloom-top h3{font-family:Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.25;color:#54694c;margin:0 0 4px}
+.student-bloom-top p,.student-bloom #student-bloom-status{margin:0}
+.student-bloom #student-bloom-status:not(:empty){margin:10px 0}
+.student-bloom .bloom-start{background:#5e7655;color:#fff;text-decoration:none;white-space:normal}
+.student-bloom .bloom-start:hover{background:#4b6342}
+.student-bloom-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 10px}
+.student-bloom-controls h4{font-family:Georgia,serif;font-size:1.08rem;font-weight:500;margin:0;text-align:center;color:#52634b}
+.student-bloom-controls button{background:#e4ecdd;border:1px solid #b8c6ad;color:#50644a;padding:4px 13px;font-size:1.15rem}
+.student-bloom-controls button:hover{background:#dbe5d3}
+.student-bloom-controls button:disabled{cursor:default;opacity:.43}
+.student-bloom-weekdays,.student-bloom-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.student-bloom-weekdays{margin-bottom:5px;font-size:.75rem;color:#708068;font-weight:600}
+.student-flower-day{min-width:0;border:1px solid #e1dacd;border-radius:7px;background:#f5efe5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px 4px;font-size:.75rem;color:#776b65;min-height:44px}
+.student-flower-day.earned{background:#e6eedf;border-color:#a9be9d;color:#48633e;font-weight:700}
+.student-flower-day.today{outline:2px solid #9b789c;outline-offset:-1px}
+.student-flower-day.future{opacity:.53}
+.student-flower-art{width:100%;max-width:57px;aspect-ratio:60/72;display:grid;place-items:center}
+.student-flower-art svg{display:block;width:100%;height:100%;max-height:69px}
+@media(max-width:650px){.auth-choices{grid-template-columns:1fr;gap:7px}.auth-choices .auth-choice{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:12px 15px}.auth-card{padding:20px 16px}.student-bloom{padding:12px}.student-bloom-weekdays,.student-bloom-grid{gap:3px}.student-bloom-weekdays{font-size:.68rem}.student-bloom-top h3{font-size:1.3rem}.student-page header nav{gap:10px}.student-page header nav a{font-size:.8rem}.student-page .student-logout{padding:8px 12px;font-size:.82rem}}
