@@ -28,10 +28,22 @@
  if(mode==='lesson'){
   lessons.forEach((lesson,i)=>{lesson.hidden=i!==selected;lesson.open=i===selected});
   const t=classroomTarget();if(t)for(let p=t.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+  for(const group of document.querySelectorAll('#p0 > .lesson-fold:not([hidden]) > .lesson-body > details')){
+   group.addEventListener('toggle',()=>{if(group.open)window.MathJax?.typesetPromise?.([group]).catch(()=>{})});
+  }
  }else{
   lessons.forEach(lesson=>{lesson.hidden=true;lesson.open=false});
  }
- window.addEventListener('hashchange',followLegacy);
+ window.addEventListener('hashchange',()=>{
+  if(followLegacy())return;
+  if(mode==='lesson'){
+   const t=classroomTarget();
+   if(t){
+    for(let p=t.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+    t.scrollIntoView?.({block:'center'});
+   }
+  }
+ });
  if(mode==='practice'&&params.has('skill')){
   const rawSkill=params.get('skill'),skill=({'Functions and relations':'Introduction to functions and relations','Properties of functions':'Properties of functions, relations and graphs'})[rawSkill]||rawSkill;
   const fold=[...document.querySelectorAll('.vm-skill-fold')].find(x=>x.querySelector('summary').textContent===skill);if(fold)fold.open=true;
