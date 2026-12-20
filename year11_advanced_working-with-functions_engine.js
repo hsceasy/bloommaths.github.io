@@ -28,9 +28,99 @@ const panel=V('tab-3'), old=V('p6');if(old)old.hidden=true;panel.querySelectorAl
 function scopeBanks(){const scope=V('vm2-scope').value;if(scope==='algebra')return {mc:algebraMC,er:algebraER};if(scope==='functions')return {mc:functionMC,er:functionER};if(scope==='linear')return {mc:linearMC,er:linearER};if(scope==='quadratic')return {mc:quadMC,er:quadER};if(scope==='reciprocal')return {mc:recipMC,er:recipER};if(scope==='constructing')return {mc:constructMC,er:constructER};if(scope==='variation')return {mc:variationMC,er:variationER};if(scope==='circles')return {mc:circleMC,er:circleER};if(scope==='properties')return {mc:propertiesMC,er:propertiesER};if(scope==='piecewise')return {mc:piecewiseMC,er:piecewiseER};if(scope==='absolute')return {mc:absoluteMC,er:absoluteER};return {mc:mcBank.filter(q=>!['Algebraic techniques','Functions and relations','Linear functions','Quadratic and cubic functions','Reciprocal functions','Constructing and using functions','Direct and inverse variation','Circles and semicircles','Properties of functions','Piecewise-defined functions','Absolute value functions'].includes(q.skill)).concat(algebraMC,functionMC,linearMC,quadMC,recipMC,constructMC,variationMC,circleMC,propertiesMC,piecewiseMC,absoluteMC),er:algebraER.concat(functionER,linearER,quadER,recipER,constructER,variationER,circleER,propertiesER,piecewiseER,absoluteER)}}
 function refreshExamCounts(){const b=scopeBanks();for(const [id,ns,max] of [['vm2-mc',[5,10,12,15,20,30,40,50],b.mc.length],['vm2-er',[2,3,5,8,10],b.er.length]]){const e=V(id),last=e.value;e.replaceChildren();for(const n of ns.filter(n=>n<=max))e.add(new Option(n,n));if(!e.options.length&&max)e.add(new Option(max,max));if([...e.options].some(o=>o.value===last))e.value=last}}V('vm2-scope').onchange=refreshExamCounts;const scopeSkill=new URLSearchParams(location.search).get('skill');if(scopeSkill==='Algebraic techniques')V('vm2-scope').value='algebra';else if(['Functions and relations','Introduction to functions and relations'].includes(scopeSkill))V('vm2-scope').value='functions';else if(scopeSkill==='Linear functions')V('vm2-scope').value='linear';else if(scopeSkill==='Quadratic and cubic functions')V('vm2-scope').value='quadratic';else if(scopeSkill==='Reciprocal functions')V('vm2-scope').value='reciprocal';else if(scopeSkill==='Constructing and using functions')V('vm2-scope').value='constructing';else if(scopeSkill==='Direct and inverse variation')V('vm2-scope').value='variation';else if(scopeSkill==='Circles and semicircles')V('vm2-scope').value='circles';else if(['Properties of functions','Properties of functions, relations and graphs'].includes(scopeSkill))V('vm2-scope').value='properties';else if(scopeSkill==='Piecewise-defined functions')V('vm2-scope').value='piecewise';else if(scopeSkill==='Absolute value functions')V('vm2-scope').value='absolute';refreshExamCounts();
 V('vm2-type').onchange=()=>{V('vm2-mcl').hidden=V('vm2-type').value==='er';V('vm2-erl').hidden=V('vm2-type').value==='mc'};
-function appendReviewFigure(c,x){const q=[...functionMC,...functionER,...linearMC,...linearER,...quadMC,...quadER,...recipMC,...recipER,...constructMC,...constructER,...variationMC,...variationER,...circleMC,...circleER,...propertiesMC,...propertiesER,...piecewiseMC,...piecewiseER,...absoluteMC,...absoluteER].find(q=>q.id===x.questionId||q.q===x.prompt);if(q?.figureHtml){const fig=E('div');fig.className='vm-fr-graph';fig.innerHTML=q.figureHtml;c.insertBefore(fig,c.children[1]||null)}}function review(parent,r){const d=E('details');d.append(E('summary',r.date+' · '+r.score+'/'+r.total+(r.pending?' · Self-marking pending':'')));for(const x of r.rows){const c=E('article');c.className='vm2-card';c.append(E('strong',x.prompt),E('p','Your answer: '+x.selected),E('p','Correct answer: '+x.answer),E('p',x.solution));appendReviewFigure(c,x);if(x.criteria)c.append(E('p','Marking: '+x.criteria.join(' | ')),E('p','Marks: '+(x.mark??'Not marked')+'/'+x.max));d.append(c)}parent.append(d)}
-const mistakes=E('section');mistakes.id='vm-grouped-mistakes';V('mistake-list').before(mistakes);V('mistake-list').hidden=true;V('clear-mistakes').hidden=false;function renderHistory(){const h=V('vm2-history');h.replaceChildren();const hs=load('exam');if(!hs.length)h.append(E('p','No completed attempts yet.'));else{h.append(E('p','Best score: '+Math.max(...hs.filter(r=>!r.pending).map(r=>Math.round(100*r.score/r.total)),0)+'%'));hs.forEach(r=>review(h,r))}const opened=new Set([...mistakes.querySelectorAll('details[open]')].map(x=>x.dataset.kind));mistakes.replaceChildren();for(const kind of ['Diagnostic','Skills Practice','Exam Practice']){const rows=window.vmAdvancedMistakes.get(kind),d=E('details');d.dataset.kind=kind;d.open=opened.has(kind);d.append(E('summary',kind+' mistakes ('+rows.length+')'));for(const x of rows){const c=E('article');c.className='vm2-card';c.append(E('strong',x.prompt),E('p','Your answer: '+x.selected),E('p','Correct answer: '+x.answer),E('p',x.solution));appendReviewFigure(c,x);d.append(c)}if(!rows.length)d.append(E('p','No saved mistakes in this category.'));mistakes.append(d)}V('clear-mistakes').disabled=!['Diagnostic','Skills Practice','Exam Practice'].some(k=>window.vmAdvancedMistakes.get(k).length);typeset(mistakes)}
+function appendReviewFigure(c,x){const q=[...functionMC,...functionER,...linearMC,...linearER,...quadMC,...quadER,...recipMC,...recipER,...constructMC,...constructER,...variationMC,...variationER,...circleMC,...circleER,...propertiesMC,...propertiesER,...piecewiseMC,...piecewiseER,...absoluteMC,...absoluteER].find(q=>q.id===x.questionId||q.q===x.prompt);if(q?.figureHtml){const fig=E('div');fig.className='vm-fr-graph';fig.innerHTML=q.figureHtml;c.insertBefore(fig,c.children[1]||null)}}
+// Saved extended-response marking: one persistent attempt, editable from either view.
+let displayedExamId=null;
+const liveExamMarkControls=new Map();
+function examMarkingPending(r){return r.rows.filter(x=>Array.isArray(x.criteria)&&x.mark==null).length}
+function examStatus(r){
+ const pending=examMarkingPending(r);
+ return pending ? r.score+' marks awarded so far · '+pending+' response'+(pending===1?'':'s')+' awaiting self-marking · '+r.total+' marks available' : 'Score: '+r.score+'/'+r.total+' ('+Math.round(100*r.score/r.total)+'%)';
+}
+function saveExamAttempt(r,isNew=false){
+ const hs=load('exam'), i=hs.findIndex(x=>String(x.id)===String(r.id));
+ if(!isNew&&i<0)return false;
+ r.score=r.rows.reduce((a,x)=>a+(Number.isInteger(x.mark)?x.mark:0),0);
+ r.pending=examMarkingPending(r)>0;
+ if(i>=0)hs[i]=r;else hs.unshift(r);
+ const wrong=[...r.rows.filter(x=>x.mark!=null&&x.mark<x.max).map(x=>({...x,attempt:r.id})),...load('Exam Practice').filter(x=>String(x.attempt)!==String(r.id))];
+ const historyKey=prefix+'exam', mistakeKey=prefix+'Exam Practice';
+ let oldHistory,oldMistakes,historyWritten=false;
+ try{
+  oldHistory=localStorage.getItem(historyKey);oldMistakes=localStorage.getItem(mistakeKey);
+  localStorage.setItem(historyKey,JSON.stringify(hs));historyWritten=true;
+  localStorage.setItem(mistakeKey,JSON.stringify(wrong));
+ }catch(e){
+  if(historyWritten)try{if(oldHistory==null)localStorage.removeItem(historyKey);else localStorage.setItem(historyKey,oldHistory);if(oldMistakes==null)localStorage.removeItem(mistakeKey);else localStorage.setItem(mistakeKey,oldMistakes)}catch{}
+  return false;
+ }
+ if(String(displayedExamId)===String(r.id)){
+  V('vm2-status').textContent=examStatus(r);
+  for(const [index,s] of liveExamMarkControls){s.value=r.rows[index].mark==null?'':String(r.rows[index].mark)}
+ }
+ return true;
+}
+function markSavedExam(id,index,value){
+ const r=load('exam').find(x=>String(x.id)===String(id)), x=r?.rows?.[index];
+ if(!x||!Array.isArray(x.criteria)||!Number.isInteger(x.max)||x.max<1)return false;
+ const mark=value===''?null:Number(value);
+ if(mark!==null&&(!Number.isInteger(mark)||mark<0||mark>x.max))return false;
+ x.mark=mark;
+ return saveExamAttempt(r);
+}
+function makeExamMarkSelect(x,id,index,fromHistory){
+ const l=E('label',fromHistory?'Award yourself marks (saved automatically) ':'Award yourself marks (equivalent valid methods accepted) '),s=E('select');
+ l.className='vm2-self-mark';s.setAttribute('aria-label','Self-mark question '+(index+1)+' out of '+x.max);
+ s.add(new Option('Not marked yet',''));for(let j=0;j<=x.max;j++)s.add(new Option(j+' / '+x.max,String(j)));
+ s.value=x.mark==null?'':String(x.mark);
+ const msg=E('span','');msg.className='vm2-mark-message';msg.setAttribute('role','status');
+ l.append(s,msg);
+ if(!fromHistory)liveExamMarkControls.set(index,s);
+ s.onchange=()=>{
+  const previous=load('exam').find(r=>String(r.id)===String(id))?.rows?.[index]?.mark;
+  if(!markSavedExam(id,index,s.value)){
+   s.value=previous==null?'':String(previous);
+   msg.textContent='Unable to save marks. Please try again.';
+   return;
+  }
+  if(!fromHistory)msg.textContent='Marks saved.';
+  renderHistory(fromHistory?{id,index}:null);
+ };
+ return l;
+}
+function review(parent,r,opened,restore){
+ const d=E('details');d.dataset.attemptId=String(r.id);d.open=opened.has(String(r.id))||String(restore?.id)===String(r.id);
+ d.className='vm2-saved-attempt';
+ d.append(E('summary',r.date+' · '+examStatus(r)));
+ if(examMarkingPending(r))d.append(E('p','You can finish self-marking below at any time. Your original answers are saved.'));
+ for(const [index,x] of r.rows.entries()){
+  const c=E('article');c.className='vm2-card';
+  c.append(E('strong',(index+1)+'. '+x.prompt),E('p','Your answer: '+x.selected),E('p','Correct answer: '+x.answer),E('p',x.solution));
+  appendReviewFigure(c,x);
+  if(Array.isArray(x.criteria)){
+   c.append(E('h4','Marking guidelines'));
+   x.criteria.forEach(t=>c.append(E('p','1 mark: '+t)));
+   const l=makeExamMarkSelect(x,r.id,index,true);c.append(l);
+   if(String(restore?.id)===String(r.id)&&restore.index===index){
+    const control=l.querySelector('select');setTimeout(()=>control?.focus?.({preventScroll:true}),0);
+    const msg=l.querySelector('.vm2-mark-message');if(msg)msg.textContent='Marks saved.';
+   }
+  }else c.append(E('p','Marks: '+x.mark+'/'+x.max));
+  d.append(c);
+ }
+ parent.append(d);
+}
+const mistakes=E('section');mistakes.id='vm-grouped-mistakes';V('mistake-list').before(mistakes);V('mistake-list').hidden=true;V('clear-mistakes').hidden=false;function renderHistory(restore=null){
+ const h=V('vm2-history'), attemptsOpen=new Set([...h.querySelectorAll('details[open]')].map(d=>d.dataset.attemptId));
+ h.replaceChildren();const hs=load('exam');
+ if(!hs.length)h.append(E('p','No completed attempts yet.'));
+ else{
+  const finished=hs.filter(r=>!examMarkingPending(r)&&r.total>0);
+  h.append(E('p',finished.length?'Best score: '+Math.max(...finished.map(r=>Math.round(100*r.score/r.total)))+'%':'Best score: available after self-marking is complete'));
+  hs.forEach(r=>review(h,r,attemptsOpen,restore));typeset(h);
+ }
+ const opened=new Set([...mistakes.querySelectorAll('details[open]')].map(x=>x.dataset.kind));mistakes.replaceChildren();for(const kind of ['Diagnostic','Skills Practice','Exam Practice']){const rows=window.vmAdvancedMistakes.get(kind),d=E('details');d.dataset.kind=kind;d.open=opened.has(kind);d.append(E('summary',kind+' mistakes ('+rows.length+')'));for(const x of rows){const c=E('article');c.className='vm2-card';c.append(E('strong',x.prompt),E('p','Your answer: '+x.selected),E('p','Correct answer: '+x.answer),E('p',x.solution));appendReviewFigure(c,x);d.append(c)}if(!rows.length)d.append(E('p','No saved mistakes in this category.'));mistakes.append(d)}V('clear-mistakes').disabled=!['Diagnostic','Skills Practice','Exam Practice'].some(k=>window.vmAdvancedMistakes.get(k).length);typeset(mistakes)}
 window.vmAdvancedRefreshMistakes=renderHistory;window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith(prefix)||e.key.includes("mistakes"))renderHistory()});V('clear-mistakes').onclick=()=>{if(window.vmAdvancedMistakes.clear())renderHistory();else V('vm2-status').textContent='Browser storage unavailable.'};
-let active=false,tick=null;V('vm2-start').onclick=()=>{if(active&&!confirm('Replace your current test?'))return;clearInterval(tick);const target=V('vm2-test');target.replaceChildren();const mode=V('vm2-type').value, rows=[], used=sample(scopeBanks().mc,mode==='er'?0:+V('vm2-mc').value);for(const q of used){const c=exCard(q,rows.length+1,true); c.classList.add('vm2-card');const sol=c.querySelector('details');sol.hidden=true;target.append(c);rows.push({c,q,sol,max:1})}for(const q of sample(scopeBanks().er,mode==='mc'?0:+V('vm2-er').value)){const c=E('article');c.className='vm2-card';c.append(E('h3','Question '+(rows.length+1)+' · '+q.criteria.length+' marks'),E('p',q.q));if(q.figureHtml){const fig=E('div');fig.className='vm-fr-graph';fig.innerHTML=q.figureHtml;c.append(fig)}const input=E('textarea');input.rows=4;input.placeholder='Your working (or work on paper)';c.append(input);target.append(c);rows.push({c,q,input,max:q.criteria.length})}if(!rows.length)return;active=true;const submit=E('button','Submit test');submit.className='btn primary';target.append(submit);const total=rows.reduce((a,r)=>a+r.max,0);V('vm2-status').textContent=rows.length+' questions · '+total+' marks';const record={id:Date.now(),date:new Date().toLocaleString(),total,score:0,rows:[]};function persist(){record.score=record.rows.reduce((a,r)=>a+(r.mark||0),0);record.pending=record.rows.some(r=>r.mark==null);store('exam',[record,...load('exam').filter(r=>r.id!==record.id)]);store('Exam Practice',[...record.rows.filter(r=>r.mark!=null&&r.mark<r.max).map(r=>({...r,attempt:record.id})),...load('Exam Practice').filter(r=>r.attempt!==record.id)]);V('vm2-status').textContent='Score: '+record.score+'/'+total+(record.pending?' · Complete self-marking':'');renderHistory()}function finish(){if(!active)return;active=false;clearInterval(tick);submit.disabled=true;rows.forEach(({c,q,sol,input,max})=>{if(input){input.disabled=true;const x={questionId:q.id,prompt:q.q,selected:input.value||'Worked on paper / unanswered',answer:q.answer,solution:q.solution,criteria:q.criteria,max,mark:null};record.rows.push(x);c.append(E('h4','Worked solution'),E('p',q.solution),E('h4','Marking guidelines'));q.criteria.forEach(t=>c.append(E('p','1 mark: '+t)));const l=E('label','Award yourself marks (equivalent valid methods accepted) '),s=E('select');s.add(new Option('Select marks',''));for(let i=0;i<=max;i++)s.add(new Option(i,i));l.append(s);c.append(l);s.onchange=()=>{x.mark=s.value===''?null:+s.value;persist()}}else{const inputs=[...c.querySelectorAll('input')],chosen=inputs.find(r=>r.checked),correct=inputs.find(r=>r.value===c.dataset.correct),ok=!!chosen&&chosen===correct;inputs.forEach(r=>r.disabled=true);correct?.closest('label')?.classList.add('vm2-right');if(chosen&&!ok)chosen.closest('label')?.classList.add('vm2-wrong');sol.hidden=false;sol.open=true;const feedback=E('p',ok?'Correct':'Incorrect');feedback.style.color=ok?'#50774b':'#a63d40';c.append(feedback);record.rows.push({questionId:q.id,prompt:q.q,selected:chosen?.parentElement.textContent.trim()||'Unanswered',answer:correct?.parentElement.textContent.trim()||q.options[q.correct],solution:q.a.join(' '),max:1,mark:+ok})}});persist();typeset(target)}submit.onclick=finish;const mins=+V('vm2-time').value;if(mins){const end=Date.now()+mins*60000;tick=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));V('vm2-status').textContent='Time remaining: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finish()},250)}typeset(target)};
+let active=false,tick=null;V('vm2-start').onclick=()=>{if(active&&!confirm('Replace your current test?'))return;clearInterval(tick);displayedExamId=null;liveExamMarkControls.clear();const target=V('vm2-test');target.replaceChildren();const mode=V('vm2-type').value, rows=[], used=sample(scopeBanks().mc,mode==='er'?0:+V('vm2-mc').value);for(const q of used){const c=exCard(q,rows.length+1,true); c.classList.add('vm2-card');const sol=c.querySelector('details');sol.hidden=true;target.append(c);rows.push({c,q,sol,max:1})}for(const q of sample(scopeBanks().er,mode==='mc'?0:+V('vm2-er').value)){const c=E('article');c.className='vm2-card';c.append(E('h3','Question '+(rows.length+1)+' · '+q.criteria.length+' marks'),E('p',q.q));if(q.figureHtml){const fig=E('div');fig.className='vm-fr-graph';fig.innerHTML=q.figureHtml;c.append(fig)}const input=E('textarea');input.rows=4;input.placeholder='Your working (or work on paper)';c.append(input);target.append(c);rows.push({c,q,input,max:q.criteria.length})}if(!rows.length)return;active=true;const submit=E('button','Submit test');submit.className='btn primary';target.append(submit);const total=rows.reduce((a,r)=>a+r.max,0);V('vm2-status').textContent=rows.length+' questions · '+total+' marks';const record={id:Date.now(),date:new Date().toLocaleString(),total,score:0,rows:[]};function persist(){if(!saveExamAttempt(record,true))V('vm2-status').textContent='Unable to save this attempt. Browser storage may be unavailable.';renderHistory()}function finish(){if(!active)return;active=false;clearInterval(tick);submit.disabled=true;rows.forEach(({c,q,sol,input,max})=>{if(input){input.disabled=true;const x={questionId:q.id,prompt:q.q,selected:input.value||'Worked on paper / unanswered',answer:q.answer,solution:q.solution,criteria:q.criteria,max,mark:null};record.rows.push(x);c.append(E('h4','Worked solution'),E('p',q.solution),E('h4','Marking guidelines'));q.criteria.forEach(t=>c.append(E('p','1 mark: '+t)));c.append(makeExamMarkSelect(x,record.id,record.rows.length-1,false));}else{const inputs=[...c.querySelectorAll('input')],chosen=inputs.find(r=>r.checked),correct=inputs.find(r=>r.value===c.dataset.correct),ok=!!chosen&&chosen===correct;inputs.forEach(r=>r.disabled=true);correct?.closest('label')?.classList.add('vm2-right');if(chosen&&!ok)chosen.closest('label')?.classList.add('vm2-wrong');sol.hidden=false;sol.open=true;const feedback=E('p',ok?'Correct':'Incorrect');feedback.style.color=ok?'#50774b':'#a63d40';c.append(feedback);record.rows.push({questionId:q.id,prompt:q.q,selected:chosen?.parentElement.textContent.trim()||'Unanswered',answer:correct?.parentElement.textContent.trim()||q.options[q.correct],solution:q.a.join(' '),max:1,mark:+ok})}});displayedExamId=record.id;persist();typeset(target)}submit.onclick=finish;const mins=+V('vm2-time').value;if(mins){const end=Date.now()+mins*60000;tick=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));V('vm2-status').textContent='Time remaining: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finish()},250)}typeset(target)};
 V('sq-start').onclick=()=>{const target=V('sq-output');target.replaceChildren();const qs=sample(pool(),+V('sq-count').value);qs.forEach((q,i)=>{const c=exCard(q,i+1,true);c.classList.add('vm2-card');const sol=c.querySelector('details');sol.hidden=true;const b=E('button','Check Answer');b.className='btn';c.append(b);b.onclick=()=>{const inputs=[...c.querySelectorAll('input')],chosen=inputs.find(r=>r.checked);if(!chosen)return;const correct=inputs.find(r=>r.value===c.dataset.correct),ok=chosen===correct;inputs.forEach(r=>r.disabled=true);correct?.closest('label')?.classList.add('vm2-right');if(chosen&&!ok)chosen.closest('label')?.classList.add('vm2-wrong');sol.hidden=false;sol.open=true;b.disabled=true;const feedback=E('p',ok?'Correct':'Incorrect');feedback.style.color=ok?'#50774b':'#a63d40';c.append(feedback);if(!ok)add('Skills Practice',{prompt:q.q,selected:chosen.parentElement.textContent.trim(),answer:q.options[q.correct],solution:q.a.join(' ')});renderHistory();typeset(c)};target.append(c)});typeset(target)};renderHistory();
 })();
