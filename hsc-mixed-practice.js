@@ -1,5 +1,5 @@
 import {legacyGraph} from './hsc-legacy-graphs.js';
-import {topics,load,select,grade,remainingSeconds} from './hsc-bank-engine.js';
+import {topics,load,select,grade,remainingSeconds} from './hsc-bank-engine.js?v=advanced-bank-fix-20261220';
 const $=id=>document.getElementById(id), title=s=>s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 let questions=[],timer=null,deadline=0,finished=false;const selected=new Set(topics.map(t=>t.topic));
 function topicUI(){ $('topics').replaceChildren();for(const year of [11,12]){if($('course').value!=='both'&&$('course').value!==String(year))continue;const f=document.createElement('fieldset'),l=document.createElement('legend'),g=document.createElement('div');l.textContent='Year '+year;g.className='topics';f.append(l,g);for(const t of topics.filter(t=>t.year===year)){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=selected.has(t.topic);input.onchange=()=>input.checked?selected.add(t.topic):selected.delete(t.topic);label.append(input,' '+title(t.topic));g.append(label)}$('topics').append(f)}}

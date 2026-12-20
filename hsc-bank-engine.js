@@ -8,14 +8,38 @@ function arrayAfter(source, pattern) {
 function valid(q){return q.prompt&&q.solution&&q.options.length===4&&new Set(q.options.map(x=>x.trim())).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4;}
 function parse(source,t){
  if(t.mode==='json')return arrayAfter(source,/\bconst bank\s*=\s*\[/).map(q=>({id:t.topic+':'+q.id,topic:t.topic,year:t.year,prompt:q.q,options:q.options||[],correct:q.correct,solution:q.a,figureHtml:q.figureHtml,graph:q.graph,format:'legacy'})).filter(valid);
- const doc=new DOMParser().parseFromString(source,'text/html'), template=doc.getElementById(t.template);if(!template)throw Error('Missing template '+t.template);
- const articles=[...template.content.querySelectorAll('article')], options=t.mode==='array'?arrayAfter(source,/\boptions\s*=\s*\[(?=\[)/):null;
+ const doc=new DOMParser().parseFromString(source,'text/html');
+ const alternateTemplates={'financial-mathematics':'seq-bank','random-variables':'seq-bank'};
+ const template=doc.getElementById(t.template)||(alternateTemplates[t.topic]&&doc.getElementById(alternateTemplates[t.topic]));
+ if(!template)throw Error('Missing question template');
+ const articles=[...template.content.querySelectorAll('article')];
+ // Newer sequences pages embed radio options in the template (and also
+ // contain extended-response articles). Only use a separate options array
+ // for the older templates that do not have embedded MCQ choices.
+ const hasEmbeddedOptions=articles.some(a=>a.querySelector('label input[type=radio]'));
+ const options=t.mode==='array'&&!hasEmbeddedOptions?arrayAfter(source,/\boptions\s*=\s*\[(?=\[)/):null;
  if(options&&options.length!==articles.length)throw Error('Question/option count mismatch');
- return articles.map((a,i)=>{const d=a.querySelector('details'), labels=[...a.querySelectorAll('label')].filter(l=>l.querySelector('input[type=radio]'));const opts=options?options[i]:labels.map(l=>{const c=l.cloneNode(true);c.querySelectorAll('input').forEach(n=>n.remove());return c.innerHTML;});const copy=a.cloneNode(true);copy.querySelectorAll('details').forEach(n=>n.remove());copy.querySelectorAll('label').forEach(n=>{if(n.querySelector('input[type=radio]'))n.remove()});copy.querySelectorAll('[class$="-options"]').forEach(n=>n.remove());const first=copy.firstElementChild;if(first&&/^Question\s+\d+/i.test(first.textContent.trim()))first.remove();const sol=d?.cloneNode(true);sol?.querySelector('summary')?.remove();return {id:t.topic+':'+(a.dataset.questionId||a.id||i),topic:t.topic,year:t.year,prompt:copy.innerHTML,options:opts,correct:options?0:labels.findIndex(l=>l.querySelector('input').value==='0'),solution:sol?.innerHTML,format:'html'};}).filter(valid);
+ return articles.map((a,i)=>{const d=a.querySelector('details'), labels=[...a.querySelectorAll('label')].filter(l=>l.querySelector('input[type=radio]'));const opts=options?options[i]:labels.map(l=>{const c=l.cloneNode(true);c.querySelectorAll('input').forEach(n=>n.remove());return c.innerHTML;});const copy=a.cloneNode(true);copy.querySelectorAll('details').forEach(n=>n.remove());copy.querySelectorAll('label').forEach(n=>{if(n.querySelector('input[type=radio]'))n.remove()});copy.querySelectorAll('[class$="-options"]').forEach(n=>n.remove());const first=copy.firstElementChild;if(first&&/^Question(?:\s+\d+)?(?:\s*·|$)/i.test(first.textContent.trim()))first.remove();const sol=d?.cloneNode(true);sol?.querySelector('summary')?.remove();return {id:t.topic+':'+(a.dataset.questionId||a.id||i),topic:t.topic,year:t.year,prompt:copy.innerHTML,options:opts,correct:options?0:labels.findIndex(l=>l.querySelector('input').value==='0'),solution:sol?.innerHTML,format:'html'};}).filter(valid);
 }
 function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function select(banks,count,rng=Math.random){if(!Number.isInteger(count)||count<1)throw Error('Invalid count');const pools=shuffle(banks,rng).map(b=>shuffle(b,rng)),seen=new Set(),out=[];while(out.length<count&&pools.some(p=>p.length)){for(const p of pools){while(p.length&&out.length<count){const q=p.pop(),key=q.prompt.replace(/\s+/g,' ').trim()+'|'+(q.figureHtml||'')+'|'+JSON.stringify(q.graph||null);if(seen.has(key))continue;seen.add(key);out.push({...q,order:shuffle([0,1,2,3],rng)});break;}}}if(out.length!==count)throw Error('Not enough distinct questions');return shuffle(out,rng);}
-async function load(selected){return Promise.all(selected.map(async t=>{const r=await fetch(t.file);if(!r.ok)throw Error('Cannot load '+t.file);return parse(await r.text(),t);}));}
+async function fetchSource(file){const r=await fetch(file,{cache:'no-cache'});if(!r.ok)throw Error('Cannot load '+file);return r.text();}
+async function load(selected){
+ return Promise.all(selected.map(async t=>{
+  try{
+   let source=await fetchSource(t.file);
+   if(t.mode==='json'&&!/\bconst bank\s*=\s*\[/.test(source)){
+    const engineFile=t.file.replace(/_hub\.html$/,'_engine.js');
+    source=await fetchSource(engineFile);
+   }
+   const bank=parse(source,t);
+   if(!bank.length)throw Error('No readable multiple-choice questions');
+   return bank;
+  }catch(err){
+   throw Error('Year '+t.year+' '+t.topic.replace(/-/g,' ')+': '+err.message);
+  }
+ }));
+}
 function grade(questions,answers){let score=0,unanswered=0;questions.forEach((q,i)=>{const a=answers[i];if(a==null)unanswered++;else if(a===q.correct)score++;});return {score,unanswered};}
 function remainingSeconds(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000));}
 export {topics,parse,select,load,arrayAfter,grade,remainingSeconds};
