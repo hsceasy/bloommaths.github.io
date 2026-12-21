@@ -11,7 +11,7 @@ export async function initAssessmentBuilder(db,classroom){
  let bank,bankWarning='';
  form.hidden=true;note.textContent='Loading assessment questions…';
  try{
-   bank=junior?(await import('./assessment-bank-junior.js?v=20261221-1')).juniorBank:(await import('./assessment-bank.js')).bank;
+   bank=junior?(await import('./assessment-bank-junior.js?v=20261221-9')).juniorBank:(await import('./assessment-bank.js')).bank;
  }catch(error){
    if(junior){
      try{bank=(await import('./assessment-bank.js')).bank;bankWarning='The expanded junior bank could not load. Showing the original bank; refresh the page to try again.';}
@@ -59,15 +59,41 @@ export async function initAssessmentBuilder(db,classroom){
    render();
  };
  function shuffle(p){for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;}
+ // Treat number swaps and repeated single-point labels as the same question family.
+ // Select one from each family before selecting further variants.
+ function family(q){
+   return q.prompt.toLowerCase()
+     .replace(/[-−]?\d+(?:\.\d+)?/g,'#')
+     .replace(/\b(?:point|of|between|and|labelled point) [a-z]\b/g,m=>m.slice(0,-1)+'@')
+     .replace(/\s+/g,' ').trim()+(q.visual?'|diagram':'|text');
+ }
+ function varietyOrder(rows){
+   const families=new Map();
+   for(const q of shuffle(rows.slice())){const k=family(q);if(!families.has(k))families.set(k,[]);families.get(k).push(q);}
+   const buckets=shuffle([...families.values()]);const out=[];
+   while(buckets.some(b=>b.length))for(const b of buckets)if(b.length)out.push(b.shift());
+   const unique=[],reused=[],seen=new Set();
+   for(const q of out){const key=q.visual?.path;if(key&&seen.has(key)){reused.push(q);continue;}if(key)seen.add(key);unique.push(q);}
+   return [...unique,...reused];
+ }
+ function diverseSelection(rows,n){
+   n=Math.min(n,rows.length);
+   const diagrams=rows.filter(q=>q.visual),text=rows.filter(q=>!q.visual);
+   // Maintain representation of visual questions when they make up the majority of the chosen skill.
+   if(diagrams.length>=rows.length/2&&diagrams.length){
+     const visualCount=Math.min(diagrams.length,Math.max(n-text.length,Math.round(n*diagrams.length/rows.length)));
+     return shuffle([...varietyOrder(diagrams).slice(0,visualCount),...varietyOrder(text).slice(0,n-visualCount)]);
+   }
+   return varietyOrder(rows).slice(0,n);
+ }
  $('assessment-generate').onclick=()=>{
    const p=shuffle(pool().slice()),n=Number($('assessment-number').value);
    let ordered=p;
    if(junior&&skillSelect&&!skillSelect.value){
-     // Sample across skills rather than letting a large sub-bank dominate a short quiz.
      const groups=new Map();for(const q of p){if(!groups.has(q.skill))groups.set(q.skill,[]);groups.get(q.skill).push(q);}
-     const queues=shuffle([...groups.values()]);ordered=[];
+     const queues=shuffle([...groups.values()].map(varietyOrder));ordered=[];
      while(ordered.length<n&&queues.some(a=>a.length)){for(const a of queues)if(a.length&&ordered.length<n)ordered.push(a.shift());}
-   }
+   }else if(junior){ordered=diverseSelection(p,n);}
    selected=new Set(ordered.slice(0,n).map(q=>q.key));render();
    if(selected.size<n)note.textContent=`Only ${selected.size} questions match these filters. Try All skills or All difficulties for a larger selection.`;
    else note.textContent=bankWarning;
