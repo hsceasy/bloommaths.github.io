@@ -1,0 +1,26 @@
+.teacher-page .workspace #assessment-checklist,.teacher-page .workspace .side a[href="#assessment-checklist"]{background:#e3ebdc;border-color:#a7b99a}
+.teacher-page .workspace #assessment-checklist{--section-edge:#a7b99a;border-top:4px solid #a7b99a;min-width:0}
+.teacher-page .workspace>div{min-width:0}
+.assessment-checklist-scroll{max-width:100%;overflow:auto;position:relative;border:1px solid #bdcbb7;border-radius:12px;background:#faf7f0}
+.assessment-checklist-scroll:focus-visible{outline:3px solid #695579;outline-offset:3px}
+.assessment-checklist-table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem;line-height:1.35}
+.assessment-checklist-table th,.assessment-checklist-table td{padding:12px 14px;text-align:center;vertical-align:middle;min-width:140px;border-bottom:1px solid #d9d7d0;border-right:1px solid #e5e0d8}
+.assessment-checklist-table thead th{background:#ede7f1;min-width:170px;max-width:230px;color:#4d3e58;overflow-wrap:anywhere}
+.assessment-checklist-table thead th small{display:block;margin-top:5px;font-weight:normal}
+.assessment-checklist-table th:first-child{position:sticky;left:0;z-index:1;text-align:left;background:#f5efe5;color:#443c43;min-width:140px;max-width:200px;overflow-wrap:anywhere}
+.assessment-checklist-table thead th:first-child{z-index:2}
+.assessment-checklist-table td:last-child,.assessment-checklist-table th:last-child{min-width:72px}
+.assessment-checklist-table tbody tr:last-child td,.assessment-checklist-table tbody tr:last-child th{border-bottom:0}
+.assessment-checklist-table .checklist-cell{font-weight:600}
+.checklist-symbol{display:block;font-size:1.45rem;line-height:1.15;font-weight:800}
+.checklist-label,.checklist-cell small{display:block}
+.checklist-cell small{font-size:.78rem;font-weight:normal;margin-top:3px}
+.checklist-done{color:#285537;background:#e2efde}
+.checklist-late{color:#9a2f43;background:#f9e0e4}
+.checklist-overdue{color:#84541d;background:#f7edd6}
+.checklist-progress{color:#5d4777;background:#eee8f5}
+.checklist-pending{color:#655f61;background:#faf7f0}
+.checklist-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 18px}
+.checklist-legend span{border-radius:8px;padding:5px 9px;font-size:.86rem;font-weight:600}
+.checklist-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:550px){.assessment-checklist-table th,.assessment-checklist-table td{padding:8px;min-width:115px}.assessment-checklist-table thead th{min-width:135px}.assessment-checklist-table th:first-child{min-width:105px;max-width:125px}}

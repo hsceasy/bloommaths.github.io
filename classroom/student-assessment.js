@@ -1,6 +1,57 @@
-import {mathElement,visualElement} from './assessment-format.js?v=24';
+import {completedAttempts,renderAttemptHistory} from './assessment-history.js?v=20261222-readable1';
+import {assessmentStatus,dueLabel,timestamp} from './assessment-status.js?v=20261222-readable1';
 let revision=0;
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
-export async function loadTests(db,student){const seq=++revision,out=document.getElementById('test-list');const pastOut=document.getElementById('past-tests'), overview=document.getElementById('overview-tests');if(!out||!pastOut)return;out.textContent='Loading assessments…';pastOut.replaceChildren();if(overview)overview.textContent='Loading assessments…';try{const {data,error}=await db.rpc('get_student_assessments',{p_student_id:student});if(seq!==revision)return;if(error)throw error;const history=await db.rpc('student_attempt_history',{p_student_id:student});if(seq!==revision)return;out.replaceChildren();pastOut.replaceChildren();let pending=0,finished=0;for(const a of data){const d=el('div');d.className='entry';d.append(el('h3',a.title),el('p',`Assessment · ${a.question_count} questions · ${a.time_limit_minutes? a.time_limit_minutes+' minutes':'Untimed'} · ${dueLabel(a.due_date)}`));const active=Number(a.attempt_count)>Number(a.completed_attempts);d.append(el('p',active?'In progress':a.completed_attempts?'Completed · Best score '+a.best_score+'%':'Ready to start'));if(active||Number(a.attempt_count)<10||a.completed_attempts){const link=el('a',active?'Resume assessment':a.completed_attempts?'View assessment':'Start assessment');link.className='btn';link.href='assessment.html?'+new URLSearchParams({student,assessment:a.assessment_id});d.append(link);}const past=(history.data||[]).filter(t=>t.assessment_id===a.assessment_id);if(history.error)d.append(el('p','Attempt history unavailable. Refresh to try again.'));if(past.length){d.append(el('p',`Latest score: ${past[0].score}% · Personal best: ${a.best_score}%`));const h=el('details');h.append(el('summary',`Previous attempts (${past.length})`));for(const t of past){const row=el('details');row.append(el('summary',`Attempt ${t.attempt_number} · ${t.score}% · ${new Date(t.completed_at).toLocaleDateString()}`));const review=el('div');row.append(review);row.addEventListener('toggle',async()=>{if(!row.open||row.dataset.loaded)return;review.textContent='Loading answers…';const r=await db.rpc('student_attempt_review',{p_attempt_id:t.attempt_id});if(r.error||!r.data?.length){review.textContent='Review unavailable. Close and reopen to retry.';return;}review.replaceChildren();for(const q of r.data){const card=el('div');card.className='entry';card.append(mathElement('h3',`Question ${q.question_number}: ${q.question_data.prompt}`));if(q.question_data.visual)card.append(visualElement(q.question_data.visual));const answer=id=>q.question_data.options.find(o=>o.id===id)?.text||'Not answered';card.append(el('strong',q.selected_answer==null?'Skipped':q.is_correct?'Correct':'Incorrect'),mathElement('p','Your answer: '+answer(q.selected_answer)),mathElement('p','Correct answer: '+answer(q.correct_answer)),mathElement('p',q.worked_solution||'No worked solution available.'));review.append(card);}row.dataset.loaded='1';});h.append(row);}d.append(h);}if(active||!Number(a.completed_attempts)){out.append(d);pending++;}else{pastOut.append(d);finished++;}}if(!pending)out.textContent='No assessments to complete.';if(!finished)pastOut.textContent='No completed assessment tasks yet.';if(overview)overview.textContent=`${pending} assessments to complete`;}catch{if(seq===revision){out.textContent='Could not load assessments. Refresh to try again.';if(overview)overview.textContent='Assessments unavailable';}}}
-
-function dueLabel(value){if(!value)return 'No due date';const d=new Date(value);return 'Due '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function link(student,a,label,hash=''){
+ const l=el('a',label);l.className='btn';l.href='assessment.html?'+new URLSearchParams({student,assessment:a.assessment_id})+hash;return l;
+}
+function card(a){
+ const d=el('div');d.className='entry';d.append(el('h3',a.title),el('p',`Assessment · ${a.question_count} questions · ${a.time_limit_minutes?a.time_limit_minutes+' minutes':'Untimed'} · ${dueLabel(a.due_date)}`));return d;
+}
+function badge(d,text,kind){
+ const status=el('p',text);status.className='task-status task-'+kind;d.append(status);
+}
+export async function loadTests(db,student){
+ const seq=++revision,out=document.getElementById('test-list'),pastOut=document.getElementById('past-tests'),overview=document.getElementById('overview-tests');
+ if(!out||!pastOut)return;
+ out.textContent='Loading assessments…';pastOut.textContent='Loading completed assessments…';if(overview)overview.textContent='Loading assessments…';
+ try{
+  const {data,error}=await db.rpc('get_student_assessments',{p_student_id:student});if(seq!==revision)return;if(error||!Array.isArray(data))throw error||Error('Invalid assessment list');
+  let history;
+  try{history=await db.rpc('student_attempt_history',{p_student_id:student});}catch(error){history={error};}
+  if(seq!==revision)return;
+  out.replaceChildren();pastOut.replaceChildren();let pending=0,finished=0;const now=Date.now();
+  for(const a of data){
+   const completed=Number(a.completed_attempts)||0,active=Number(a.attempt_count)>completed;
+   const past=completedAttempts(history.data,a.assessment_id),overdue=timestamp(a.due_date)!==null&&now>timestamp(a.due_date);
+   if(!completed||active){
+    const d=card(a);
+    if(active)badge(d,overdue?'In progress · overdue':'In progress','progress');
+    else badge(d,overdue?'Overdue — you can still submit':'Ready to start',overdue?'overdue':'pending');
+    if(overdue&&active)d.append(el('p','You can still finish and submit this assessment.'));
+    if(active||Number(a.attempt_count)<10)d.append(link(student,a,active?'Resume assessment':'Start assessment'));
+    out.append(d);pending++;
+   }
+   // A completed task remains in Past Tasks even when its student starts a retry.
+   if(completed||past.length){
+    const d=card(a),status=assessmentStatus(a.due_date,past,now);
+    if(past.length){
+     badge(d,status.kind==='late'?'Completed late':status.label==='On time'?'Completed on time':'Completed',status.kind);
+     const latest=past[0];d.append(el('p',`Latest score: ${latest.score}% · Personal best: ${a.best_score??Math.max(...past.map(t=>Number(t.score)))}%`));
+     d.append(renderAttemptHistory(db,past));
+    }else{
+     badge(d,'Completed','done');
+     d.append(el('p','Your saved attempt history could not be retrieved. Open assessment or refresh to try again.'));
+    }
+    d.append(link(student,a,'View assessment and past attempts','#attempt-history'));
+    if(active)d.append(el('p','A new attempt is in progress in My Tasks.'));
+    pastOut.append(d);finished++;
+   }
+  }
+  if(!pending)out.textContent='No assessments to complete.';
+  if(!finished)pastOut.textContent='No completed assessment tasks yet.';
+  if(overview)overview.textContent=`${pending} assessment${pending===1?'':'s'} to complete`;
+ }catch(e){
+  if(seq===revision){out.textContent='Could not load assessments. Refresh to try again.';pastOut.textContent='Could not load completed assessments. Refresh to try again.';if(overview)overview.textContent='Assessments unavailable';}
+ }
+}

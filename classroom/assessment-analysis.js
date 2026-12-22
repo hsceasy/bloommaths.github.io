@@ -1,5 +1,5 @@
-import {mathElement,visualElement} from './assessment-format.js?v=24';
-import {renderRevision} from './assessment-revision.js?v=41';
+import {mathElement,visualElement} from './assessment-format.js?v=20261222-readable1';
+import {renderRevision} from './assessment-revision.js?v=20261222-adv11-1';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 async function pages(query){const rows=[];for(let i=0;;i+=500){const {data,error}=await query().order('id').range(i,i+499);if(error)throw error;rows.push(...data);if(data.length<500)return rows;}}
 export function initAnalysis(db, classroom){const root=document.getElementById('analysis');if(root.dataset.ready)return;root.dataset.ready='1';const picker=document.getElementById('analysis-select'), mode=document.getElementById('analysis-mode'), out=document.getElementById('analysis-output');let seq=0, assessments=[];
