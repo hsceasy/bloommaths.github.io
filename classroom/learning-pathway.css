@@ -1,0 +1,27 @@
+.student-page #learning-pathway{background:#f9f5ee;border-top:4px solid #a3b69b;min-width:0}
+.student-page .side a[href="#learning-pathway"],.student-page .overview-tiles a[href="#learning-pathway"]{background:#e5ecdd;color:#3b523b}
+.student-page .path-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.student-page .path-stat{display:flex;flex-direction:column;gap:5px;padding:13px;background:#fffaf5;border:1px solid #d8cfc7;border-radius:9px;min-width:0}
+.student-page .path-stat strong{font-size:1.55rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.student-page .path-stat-overdue{background:#f6e5e5}.student-page .path-stat-complete{background:#e1ebdb}
+.student-page .path-section{margin-top:21px;min-width:0}
+.student-page .path-section h3{margin:0 0 8px}
+.student-page .path-task{background:#fffdf8;border:1px solid #dcd3c6;border-radius:11px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.student-page .path-revision .path-task{background:#fbf0f3;border-color:#e3ced8}
+.student-page .path-stretch .path-task{background:#f0e8f4;border-color:#d8c9e0}
+.student-page .path-task-top{display:flex;justify-content:space-between;align-items:start;gap:7px;flex-wrap:wrap}
+.student-page .path-kind{font-size:.84rem;color:#615361;font-weight:600}
+.student-page .path-task h4{margin:8px 0 4px;font-size:1.08rem;line-height:1.3}
+.student-page .path-task p{margin:5px 0 9px}
+.student-page .path-muted{font-size:.86rem;color:#625b56}
+.student-page .path-badge{display:inline-block;border-radius:6px;background:#ece7e1;border:1px solid rgba(60,50,50,.13);padding:4px 7px;font-size:.8rem;font-weight:600}
+.student-page :is(.path-support,.path-overdue){background:#f4d7dd;color:#783243}
+.student-page .path-developing{background:#fff0cf;color:#63460f}
+.student-page .path-progress{background:#e8e0f0;color:#594168}
+.student-page .path-notice{padding:12px;border-radius:8px;background:#fff5df;border:1px solid #dfceb2}
+.student-page .path-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.student-page .path-link{display:inline-block;color:#74475c;line-height:1.35;font-weight:600;text-underline-offset:3px}
+.student-page .path-primary{white-space:normal}
+.student-page .path-header{display:flex;align-items:start;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.student-page #pathway-refresh{margin:0}
+@media(max-width:520px){.student-page .path-stat{padding:9px}.student-page .path-stat strong{font-size:1.3rem}.student-page .path-stat small{font-size:.75rem}.student-page .path-actions{align-items:stretch}.student-page .path-actions .btn{width:100%;text-align:center}}

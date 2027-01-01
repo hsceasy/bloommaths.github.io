@@ -30,3 +30,15 @@ async function connect(){
  for(const c of checks){const id=lessonId(c);c.checked=done.has(id);c.dataset.classroomConnected='1';c.disabled=c.checked;c.dispatchEvent(new Event('vm-classroom-progress')); c.addEventListener('change',async()=>{if(!c.checked||done.has(id))return;c.disabled=true;say('Saving lesson…');try{unwrap(await db.rpc('save_progress',{p_student_id:member.id,p_lesson_id:id,p_topic_id:file,p_completed:true,p_score:null}));done.add(id);say('Lesson saved. A flower has been earned!');}catch{c.checked=false;c.disabled=false;c.dispatchEvent(new Event('vm-classroom-progress'));say('Online save failed. Tick the lesson again to retry.');}});}
  }catch{say('Classroom connection unavailable. Local learning still works.');}
 }
+
+
+// Integrate the already-prepared three-level exit tickets after the Teacher Hub release.
+import('./exit-ticket-catalog.js?v=20261228-exit1').then(({exitTickets})=>{
+ for(const c of checks){
+  const entry=exitTickets.find(l=>l.id===lessonId(c));if(!entry)continue;
+  const label=c.closest('label');if(!label)return;
+  const a=document.createElement('a'),url=new URL('../advanced-exit-tickets.html',import.meta.url);
+  url.searchParams.set('lesson',entry.id);if(requested)url.searchParams.set('classroom',requested);
+  a.href=url.href;a.textContent='Independent exit tickets · 3 levels';a.className='vm-notes-button';a.style.margin='8px 0 14px';label.after(a);
+ }
+}).catch(()=>{});

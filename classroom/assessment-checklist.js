@@ -1,4 +1,4 @@
-import {assessmentStatus,dueLabel} from './assessment-status.js?v=20261222-readable1';
+import {assessmentStatus,dueLabel} from './assessment-status.js?v=20261228-advanced-final1';
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
 async function allPages(query){
  const rows=[];for(let offset=0;;offset+=500){const {data,error}=await query().order('id').range(offset,offset+499);if(error)throw error;if(!Array.isArray(data))throw Error('Missing rows');rows.push(...data);if(data.length<500)return rows;}

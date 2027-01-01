@@ -1,4 +1,4 @@
-import {groupNumeral,groupNumbers} from './assessment-number-format.js?v=20261222-readable1';
+import {groupNumeral,groupNumbers} from './assessment-number-format.js?v=20261228-advanced-final1';
 // Small, bounded TeX-to-MathML renderer for the notation used in the authored
 // Viorosa question bank. No HTML injection, remote scripts or eval.
 const NS='http://www.w3.org/1998/Math/MathML';

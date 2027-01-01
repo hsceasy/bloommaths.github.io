@@ -1,0 +1,25 @@
+.collab-main{max-width:1180px;margin:auto;padding:1.2rem;box-sizing:border-box}
+.collab-main .collab-hero{background:#f5e9eb;border:1px solid #e5d6d8;border-radius:20px;padding:1.5rem 2rem;margin-bottom:1rem}
+.collab-main h1{font-size:clamp(1.9rem,3vw,2.65rem);margin:.15rem 0 .5rem}.collab-main h2{font-size:1.45rem;margin:.2rem 0 .8rem}.collab-main h3{font-size:1.1rem;margin:.3rem 0}
+.collab-main p{line-height:1.55;margin:.5rem 0}.collab-main .panel{margin:.9rem 0;padding:1.2rem;background:#fffcf8;border:1px solid #e6dcdf;border-radius:16px;overflow-wrap:anywhere}
+.collab-main .collab-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.6rem 0}
+.collab-main .collab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.8rem}
+.collab-main .collab-grid>.panel{margin:0;background:#f9f5f7}
+.collab-main .collab-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.collab-main button,.collab-main .btn{width:auto;max-width:100%;white-space:normal;min-height:42px}
+.collab-main .collab-tabs button{background:#eee5f3;color:#5c4a69;border:1px solid #d9cbe6}
+.collab-main .collab-tabs button[aria-pressed=true]{background:#81465b;color:white;border-color:#81465b}
+.collab-main button.secondary{background:#f2ebf4;color:#5f4d69;border:1px solid #d8cce2}
+.collab-main button.danger{background:#f6e7e6;color:#8f3e45;border:1px solid #e7c9c9}
+.collab-main input:not([type=checkbox]),.collab-main select,.collab-main textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:.35rem 0 .7rem}
+.collab-main label{display:block;font-weight:600;margin:.4rem 0}.collab-main label.collab-check{display:flex;align-items:flex-start;gap:.55rem;background:#f7f2f9;border-radius:10px;padding:.65rem;font-weight:500}.collab-check input{width:auto!important;min-width:18px;min-height:18px;margin:.15rem 0}
+.collab-main .collab-note{background:#e8eee3;border:1px solid #d5e0d0;padding:.8rem;border-radius:10px;color:#43564a}
+.collab-main .collab-muted{color:#716872;font-size:.92rem}.collab-main .collab-error{color:#9b3650}
+.collab-main details{margin:.7rem 0;padding:.7rem;background:#fbf7fa;border:1px solid #ebe1e8;border-radius:10px}.collab-main summary{cursor:pointer;font-weight:600}
+.collab-main .collab-table-shell{overflow:auto;max-width:100%;margin:.7rem 0}.collab-main table{width:100%;border-collapse:collapse;min-width:480px}.collab-main th,.collab-main td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid #e8dfe3;vertical-align:top}.collab-main th{background:#eee6ef}.collab-main td[data-band=low]{background:#f8e0e3;color:#783b52}.collab-main td[data-band=mid]{background:#f9edce;color:#6a5527}.collab-main td[data-band=high]{background:#e3ecde;color:#405b40}
+.collab-main .handover-body{white-space:pre-wrap;margin:.6rem 0}.collab-main .collab-card-title{display:flex;gap:.5rem;justify-content:space-between;align-items:start;flex-wrap:wrap}
+.collab-main [hidden]{display:none!important}.collab-main button:focus-visible,.collab-main select:focus-visible,.collab-main a:focus-visible{outline:3px solid #9a7daa;outline-offset:3px}
+
+.collab-main button.collab-primary{background:#81465b;color:#fff;border:1px solid #81465b}
+.collab-main .collab-direct-invite{border-top:1px solid #e6dce1;padding-top:.65rem;margin-top:.6rem}
+.collab-main .collab-direct-invite button{margin-right:.5rem}

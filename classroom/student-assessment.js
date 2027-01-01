@@ -1,12 +1,13 @@
-import {completedAttempts,renderAttemptHistory} from './assessment-history.js?v=20261222-readable1';
-import {assessmentStatus,dueLabel,timestamp} from './assessment-status.js?v=20261222-readable1';
+import {parseTicketTitle,sortStudentTickets} from './exit-ticket-core.js?v=20261228-exit1';
+import {completedAttempts,renderAttemptHistory} from './assessment-history.js?v=20261228-advanced-final1';
+import {assessmentStatus,dueLabel,timestamp} from './assessment-status.js?v=20261228-advanced-final1';
 let revision=0;
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 function link(student,a,label,hash=''){
  const l=el('a',label);l.className='btn';l.href='assessment.html?'+new URLSearchParams({student,assessment:a.assessment_id})+hash;return l;
 }
 function card(a){
- const d=el('div');d.className='entry';d.append(el('h3',a.title),el('p',`Assessment · ${a.question_count} questions · ${a.time_limit_minutes?a.time_limit_minutes+' minutes':'Untimed'} · ${dueLabel(a.due_date)}`));return d;
+ const d=el('div');d.className='entry';d.append(el('h3',a.title),el('p',`${parseTicketTitle(a.title)?'Exit ticket':'Assessment'} · ${a.question_count} questions · ${a.time_limit_minutes?a.time_limit_minutes+' minutes':'Untimed'} · ${dueLabel(a.due_date)}`));return d;
 }
 function badge(d,text,kind){
  const status=el('p',text);status.className='task-status task-'+kind;d.append(status);
@@ -21,7 +22,7 @@ export async function loadTests(db,student){
   try{history=await db.rpc('student_attempt_history',{p_student_id:student});}catch(error){history={error};}
   if(seq!==revision)return;
   out.replaceChildren();pastOut.replaceChildren();let pending=0,finished=0;const now=Date.now();
-  for(const a of data){
+  for(const a of sortStudentTickets(data)){
    const completed=Number(a.completed_attempts)||0,active=Number(a.attempt_count)>completed;
    const past=completedAttempts(history.data,a.assessment_id),overdue=timestamp(a.due_date)!==null&&now>timestamp(a.due_date);
    if(!completed||active){
@@ -29,7 +30,7 @@ export async function loadTests(db,student){
     if(active)badge(d,overdue?'In progress · overdue':'In progress','progress');
     else badge(d,overdue?'Overdue — you can still submit':'Ready to start',overdue?'overdue':'pending');
     if(overdue&&active)d.append(el('p','You can still finish and submit this assessment.'));
-    if(active||Number(a.attempt_count)<10)d.append(link(student,a,active?'Resume assessment':'Start assessment'));
+    if(active||Number(a.attempt_count)<10)d.append(link(student,a,parseTicketTitle(a.title)?(active?'Resume exit ticket':'Start exit ticket'):(active?'Resume assessment':'Start assessment')));
     out.append(d);pending++;
    }
    // A completed task remains in Past Tasks even when its student starts a retry.
@@ -51,6 +52,7 @@ export async function loadTests(db,student){
   if(!pending)out.textContent='No assessments to complete.';
   if(!finished)pastOut.textContent='No completed assessment tasks yet.';
   if(overview)overview.textContent=`${pending} assessment${pending===1?'':'s'} to complete`;
+  return {assessments:data,history:!history?.error&&Array.isArray(history?.data)?history.data:null};
  }catch(e){
   if(seq===revision){out.textContent='Could not load assessments. Refresh to try again.';pastOut.textContent='Could not load completed assessments. Refresh to try again.';if(overview)overview.textContent='Assessments unavailable';}
  }

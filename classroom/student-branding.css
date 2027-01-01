@@ -1,0 +1,111 @@
+/* Viorosa student workspace: existing rose, lilac, cream and botanical palette.
+   Scope all changes to student views. Teacher forms and assessment data are unchanged. */
+.student-page .vm-task-heading,.assessment-page .vm-result-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.student-page .vm-task-heading h2,.assessment-page .vm-result-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.55rem,3vw,1.9rem);letter-spacing:-.025em;color:#624657;margin:0}
+.vm-seedling{width:45px;height:48px;flex:none;display:block}
+.student-page .class-context{padding:20px 24px;border-radius:16px}
+.student-page .workspace #work,.student-page .workspace #past-work{padding:clamp(16px,3vw,26px);border:1px solid #ded0e4;border-radius:18px}
+.student-page .workspace #past-work{border-color:#c6d4bf}
+.student-page #work>.vm-task-heading+p,.student-page #past-work>.vm-task-heading+p{margin:6px 0 14px;font-size:.93rem}
+.student-page #work .task-group,.student-page #past-work .task-group{padding:clamp(14px,2.3vw,20px);margin:16px 0 0;background:#faf7f0;border:1px solid #d9cedf;border-radius:14px}
+.student-page #past-work .task-group{border-color:#bdcdb5;background:#f3f5ec}
+.student-page #work .task-group>summary,.student-page #past-work .task-group>summary{font-weight:650;color:#624657;font-size:1.04rem;line-height:1.4}
+.student-page #work .task-group[open]>summary,.student-page #past-work .task-group[open]>summary{margin-bottom:14px}
+.student-page #assignments,.student-page #test-list,.student-page #past-tests,.student-page #past-assignments{display:grid;gap:12px;min-width:0}
+.student-page #test-list{margin-top:12px}
+.student-page #assignments>p:only-child,.student-page #past-assignments>p:only-child{font-size:.9rem;color:#70626c;margin:0}
+.student-page #test-list>.entry,.student-page #past-tests>.entry,.student-page #assignments>.entry,.student-page #past-assignments>.entry{background:#f7eff4;border:1px solid #e1d1db;border-radius:13px;padding:16px 18px;min-width:0}
+.student-page #past-tests>.entry,.student-page #past-assignments>.entry{background:#f8f5ee;border-color:#c9d6c1}
+.student-page #test-list>.entry h3,.student-page #past-tests>.entry h3{font-size:1.1rem;line-height:1.35;color:#624657;margin:0 0 8px}
+.student-page #test-list>.entry p,.student-page #past-tests>.entry p{font-size:.92rem;margin:6px 0}
+.student-page #test-list>.entry .btn,.student-page #past-tests>.entry .btn{margin-top:10px;white-space:normal;max-width:100%}
+.student-page #test-list .task-status,.student-page #past-tests .task-status{display:table;border-radius:999px;padding:4px 10px;background:#e4ebdd;color:#4b6545;font-size:.82rem}
+.student-page #test-list .task-overdue,.student-page #past-tests .task-late{color:#874357;background:#f1dfe5}
+.student-page #test-list .task-progress{color:#59466b;background:#e6ddee}
+.student-page .side a{transition:background .15s ease,outline-color .15s ease}
+.student-page .side a[aria-current]{outline:2px solid #986a85;outline-offset:0;color:#624657}
+.student-page .side a:hover{text-decoration:underline;text-underline-offset:3px}
+.assessment-page{background:#faf7f0;color:#443c43}
+.assessment-page .test-main{max-width:930px}
+.assessment-page #status:empty,.assessment-page #attempt-history:empty,.assessment-page #assessment-due-status:empty{display:none}
+.assessment-page #return-dashboard{font-weight:600;text-decoration:none;border:1px solid #cdb8c3;background:#f3e5ec;padding:9px 15px;border-radius:9px;color:#874357}
+.assessment-page #return-dashboard:hover{background:#ead7e2}
+.assessment-page .test-hero{border:1px solid #e0d1d9;background:#f4e5ec;border-radius:18px;padding:clamp(20px,4vw,32px)}
+.assessment-page .vm-assessment-heading{position:relative;isolation:isolate;padding-right:clamp(75px,19vw,156px);min-height:112px}
+.assessment-page .vm-assessment-heading h1{font-family:Georgia,serif;color:#624657;font-size:clamp(1.65rem,3.8vw,2.6rem);line-height:1.13;letter-spacing:-.035em;overflow-wrap:anywhere;margin:8px 0 12px}
+.assessment-page .assessment-botanical{position:absolute;right:0;bottom:0;width:clamp(70px,17vw,145px);height:auto;pointer-events:none}
+.assessment-page #intro,.assessment-page #assessment-due-status{margin:8px 0 12px;font-size:.97rem}
+.assessment-page #assessment-due-status{font-weight:600;color:#755363}
+.assessment-page #start{margin-top:8px}
+.assessment-page .test-main:has(#runner:not([hidden])) .vm-assessment-heading{min-height:0;padding-right:82px}
+.assessment-page .test-main:has(#runner:not([hidden])) .assessment-botanical{width:74px;bottom:auto;top:0}
+.assessment-page .test-main:has(#runner:not([hidden])) .vm-assessment-heading h1{font-size:clamp(1.4rem,3vw,1.8rem)}
+.assessment-page .test-main:has(#runner:not([hidden])) .test-hero{padding:18px 24px;margin-bottom:20px}
+.assessment-page #runner .question{background:#eee6f1;border:1px solid #ded0e4;border-radius:18px;padding:clamp(16px,3.5vw,28px)}
+.assessment-page #runner .question h2{font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.55;color:#493c50}
+.assessment-page #visual img{max-width:100%;height:auto}
+.assessment-page #options .option{background:#faf7f0;border:1px solid #d1c1cc;padding:14px 16px;border-radius:11px;line-height:1.5;font-size:1rem}
+.assessment-page #options .option.selected,.assessment-page #options .option.selected:hover{background:#e2ebdc;border:2px solid #829777;padding:13px 15px}
+.assessment-page #options .option:not(.selected):hover{background:#f6edf4}
+.assessment-page .question-nav{gap:8px}
+.assessment-page .question-nav button{border:1px solid #d7c8dd;border-radius:9px;min-width:38px}
+.assessment-page .question-nav button.saved{border-color:#b2c2a7}
+.assessment-page #runner .test-bar #prev{color:#624657;background:#e8deef;border:1px solid #ccb9d7}
+.assessment-page #runner .test-bar #prev:not(:disabled):hover{background:#dfd1e8}
+.assessment-page #runner .submit-panel{background:#f6ecd7;border:1px solid #e4d6b8;border-radius:16px}
+.assessment-page #result{background:#e6eddf;border:1px solid #c6d5bd;border-radius:18px}
+.assessment-page #result h2{color:#4b6545}
+.assessment-page .vm-result-summary{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:18px 0}
+.assessment-page .vm-score-ring{display:grid;place-items:center;width:130px;height:130px;border-radius:50%;background:conic-gradient(#89a17e var(--vm-score,0%),#d7dfd1 0);flex:none}
+.assessment-page #result #score{display:grid;place-items:center;width:108px;height:108px;margin:0;background:#faf7f0;border-radius:50%;color:#4b6545;font-family:Georgia,serif;font-size:2rem;font-weight:600;line-height:1}
+.assessment-page #result #details{margin:0;color:#4b5847;flex:1;min-width:120px}
+@media(max-width:600px){
+ .student-page .class-context{padding:14px 16px}
+ .student-page .workspace #work,.student-page .workspace #past-work{padding:16px}
+ .student-page #work .task-group,.student-page #past-work .task-group{padding:14px}
+ .assessment-page .vm-assessment-heading{padding-right:0;min-height:0}
+ .assessment-page .assessment-botanical{position:relative;float:right;width:68px;margin:0 0 7px 7px}
+ .assessment-page .vm-assessment-heading::after{content:"";display:block;clear:both}
+ .assessment-page .test-main:has(#runner:not([hidden])) .vm-assessment-heading{padding-right:0}
+ .assessment-page .test-main:has(#runner:not([hidden])) .assessment-botanical{display:none}
+ .assessment-page .vm-score-ring{width:115px;height:115px}
+ .assessment-page #result #score{width:94px;height:94px}
+ .assessment-page .vm-result-summary{gap:14px}
+}
+
+/* Assigned diagnostic results use the same floral/sage/rose language as public diagnostics. */
+.assessment-page #result:has(.vm-diagnostic-results:not([hidden])){background:#faf7f0;border-color:#d9d1c9}
+.assessment-page #result:has(.vm-diagnostic-results:not([hidden])) .vm-result-summary{padding:18px;background:#e5eddf;border-radius:14px}
+.assessment-page .vm-diagnostic-results{margin:20px 0;min-width:0}
+.assessment-page .vm-diagnostic-results h3{font-family:Georgia,serif;font-weight:400;font-size:1.55rem;color:#624657;margin:0 0 12px}
+.assessment-page .vm-diagnostic-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.assessment-page .vm-stat{display:grid;gap:3px;align-content:center;text-align:center;padding:12px 6px;border-radius:10px;background:#e5eddf;color:#4b6545}
+.assessment-page .vm-stat strong{font-size:1.5rem;line-height:1.2}
+.assessment-page .vm-stat span{font-size:.82rem;line-height:1.35;overflow-wrap:anywhere}
+.assessment-page .vm-stat.incorrect{background:#f3e0e5;color:#874357}
+.assessment-page .vm-stat.not-learned{background:#f4ead2;color:#725a31}
+.assessment-page .vm-stat.skipped{background:#e8dfef;color:#624657}
+.assessment-page .vm-diagnostic-group{padding:18px;margin:16px 0;border-radius:15px;border:1px solid #e4d3dc;background:#f4e5ea}
+.assessment-page .vm-diagnostic-group.vm-strengths{background:#e5eddf;border-color:#c7d6bf}
+.assessment-page .vm-diagnostic-group.vm-strengths h3{color:#4b6545}
+.assessment-page .vm-diagnostic-card{border:1px solid #dfd2d9;background:#faf7f0;padding:14px 16px;margin:10px 0;border-radius:12px}
+.assessment-page .vm-diagnostic-card-top{display:flex;gap:14px;justify-content:space-between;align-items:start}
+.assessment-page .vm-diagnostic-card h4{font-size:1.03rem;margin:0;color:#624657;overflow-wrap:anywhere}
+.assessment-page .vm-diagnostic-card p{font-size:.9rem;margin:5px 0}
+.assessment-page .vm-priorities progress{accent-color:#ac7185}
+.assessment-page .vm-strengths progress{accent-color:#829977}
+.assessment-page .vm-diagnostic-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.assessment-page .vm-diagnostic-actions a,.assessment-page .vm-review-button{padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:650;font-size:.88rem;white-space:normal}
+.assessment-page .vm-revise-link,.assessment-page .vm-review-button{background:#ebe0f1;border:1px solid #cbb6d5;color:#59476c}
+.assessment-page .vm-practice-link{background:#f5ead1;border:1px solid #dccba5;color:#695128}
+.assessment-page .vm-diagnostic-actions a:hover{text-decoration:underline}
+.assessment-page .vm-review-button{margin:0 8px 8px 0}
+.assessment-page .vm-review-button:not(:disabled):hover{background:#e2d4ea;color:#59476c}
+.assessment-page .vm-previous-attempts{border-color:#d9cedb;background:#eee5f1;border-radius:16px}
+.assessment-page .vm-previous-attempts>summary{cursor:pointer;font-weight:650;color:#624657}
+.assessment-page .vm-previous-attempts[open]>summary{margin-bottom:14px}
+.assessment-page .vm-diagnostic-unmapped{margin:12px 0;padding:14px;border:1px solid #e2d6c4;background:#f6ecd9;border-radius:12px}
+.assessment-page .vm-diagnostic-unmapped summary{cursor:pointer;font-weight:600}
+.assessment-page .vm-diagnostic-footnote{font-size:.87rem;margin:10px 0}
+.assessment-page .vm-diagnostic-notice{background:#f5ead1;padding:12px;border-radius:10px}
+@media(max-width:600px){.assessment-page .vm-diagnostic-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.assessment-page .vm-diagnostic-group{padding:12px}.assessment-page .vm-diagnostic-card{padding:12px}}

@@ -1,0 +1,33 @@
+#revision-tracker{background:#faf5ef;border-top:4px solid #a7b99a;min-width:0}
+.teacher-page .workspace .side a[href="#revision-tracker"]{background:#e4eddc;border-color:#a7b99a}
+#revision-tracker .rt-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:end;margin:14px 0}
+#revision-tracker .rt-controls label{display:block;font-weight:600;margin:0 0 5px}
+#revision-tracker .rt-controls :is(select,input){width:100%;min-width:0;margin:0}
+#revision-tracker .rt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#revision-tracker .rt-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+#revision-tracker .rt-metric{background:#fffaf5;border:1px solid #d8cfc7;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#revision-tracker .rt-metric:nth-child(2){background:#e5eddf}
+#revision-tracker .rt-metric:nth-child(3){background:#eee6f2}
+#revision-tracker .rt-metric:nth-child(4){background:#f7e6e8}
+#revision-tracker .rt-metric strong{font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+#revision-tracker .rt-metric small{line-height:1.35;color:#62564e}
+#revision-tracker .rt-scroll{max-width:100%;max-height:70vh;overflow:auto;isolation:isolate;border:1px solid #d8cfc7;border-radius:9px;background:#fffaf5}
+#revision-tracker .rt-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem}
+#revision-tracker .rt-table caption{text-align:left;padding:10px;color:#645856}
+#revision-tracker .rt-table th,#revision-tracker .rt-table td{border-right:1px solid #e5dcd4;border-bottom:1px solid #e5dcd4;padding:10px;vertical-align:top;text-align:left;min-width:107px}
+#revision-tracker .rt-table thead th{position:sticky;top:0;z-index:2;background:#f0e8e2}
+#revision-tracker .rt-table th:first-child{position:sticky;left:0;z-index:1;background:#f5eee6;min-width:105px;max-width:160px;overflow-wrap:anywhere}
+#revision-tracker .rt-table thead th:first-child{z-index:3;background:#f0e8e2}
+#revision-tracker .rt-table td:nth-child(2){min-width:220px;max-width:320px;overflow-wrap:anywhere}
+#revision-tracker .rt-table td:last-child{min-width:155px}
+#revision-tracker .rt-table small{display:block;color:#655952;font-size:.76rem;line-height:1.35;margin-top:4px}
+#revision-tracker .rt-badge{display:inline-block;padding:5px 7px;border:1px solid rgba(59,48,47,.14);border-radius:6px;background:#f0e9e2;color:#61544c;white-space:normal;font-weight:600}
+#revision-tracker :is(.rt-complete,.rt-improved){background:#dcebd9;color:#285538}
+#revision-tracker :is(.rt-overdue,.rt-lower){background:#f4d8dc;color:#792f43}
+#revision-tracker :is(.rt-unchanged,.rt-awaiting-ticket){background:#f0e5f5;color:#5d406b}
+#revision-tracker :is(.rt-unavailable,.rt-no-baseline,.rt-next-round){background:#fff0d0;color:#684b14}
+#revision-tracker .rt-muted{color:#786d66}
+#revision-tracker .rt-pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.83rem}
+#revision-tracker .rt-warning{border:1px solid #b8a17f;border-radius:8px;background:#fff0d5;padding:12px}
+#revision-tracker .rt-empty{padding:14px;border:1px solid #d8cfc7;border-radius:8px;background:#fffaf5}
+@media(max-width:650px){#revision-tracker .rt-controls{grid-template-columns:1fr}#revision-tracker .rt-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

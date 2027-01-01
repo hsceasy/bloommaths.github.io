@@ -1,0 +1,77 @@
+.student-page #student-heatmap,.student-page .side a[href="#student-heatmap"]{background:#e3ebdc}
+.student-page #student-heatmap{border:1px solid #b9c9b2;min-width:0}
+#student-heatmap .student-heat-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#student-heatmap .student-heat-controls label{display:block;font-weight:600;margin-bottom:4px}
+#student-heatmap .student-heat-controls select{width:100%;margin:0}
+#student-heatmap .student-heat-check{display:flex;align-items:center;gap:8px;margin:10px 0;font-weight:400}
+#student-heatmap .student-heat-check input{width:auto;margin:0;accent-color:#54704e}
+.student-page .student-heat-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.student-page .student-heat-scores>div{border:1px solid #ccd3c3;border-radius:9px;background:#faf7f0;padding:10px;display:flex;flex-direction:column;gap:4px}
+.student-page .student-heat-scores strong{font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
+#student-heatmap .student-heat-scores small{font-size:.83rem;color:#544e53}
+#student-heatmap .student-heat-legend{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#student-heatmap .student-heat-legend span{font-size:.8rem;border:1px solid #665c6030;border-radius:6px;padding:4px 7px}
+#student-heatmap .student-heat-scroll{overflow:auto;max-width:100%;max-height:64vh;border:1px solid #b6c6b0;border-radius:9px;background:#fcf9f4;margin:12px 0;isolation:isolate}
+#student-heatmap .student-heat-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem}
+#student-heatmap .student-heat-table caption{padding:10px;text-align:left;font-size:.85rem;color:#544d53}
+#student-heatmap .student-heat-table th,#student-heatmap .student-heat-table td{padding:8px;border-bottom:1px solid #d8ded2;border-right:1px solid #d8ded2;vertical-align:middle}
+#student-heatmap .student-heat-table thead th{position:sticky;top:0;z-index:2;background:#edf0e7;text-align:center;min-width:95px}
+#student-heatmap .student-heat-table tr th:first-child{position:sticky;left:0;z-index:1;text-align:left;background:#f6f3e9;min-width:140px;max-width:220px;overflow-wrap:anywhere}
+#student-heatmap .student-heat-table thead tr th:first-child{z-index:3;background:#edf0e7}
+#student-heatmap .student-heat-table th small{display:block;font-size:.75rem;color:#6b5e63;font-weight:400}
+#student-heatmap button.student-heat-cell{display:block;width:100%;min-height:40px;padding:6px 8px;margin:0;border:1px solid #665c6030;border-radius:6px;line-height:1.2;white-space:normal;font:inherit;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#student-heatmap button:focus-visible,#student-heatmap a:focus-visible,#student-heatmap .student-heat-scroll:focus-visible{outline:3px solid #78465f;outline-offset:2px}
+#student-heatmap .sh-secure{background:#dcebd9;color:#2c5839}
+#student-heatmap .sh-developing{background:#fff0cf;color:#654810}
+#student-heatmap .sh-support{background:#f3d0d6;color:#792f43}
+#student-heatmap .sh-pending{background:#f1e8e0;color:#61544a}
+#student-heatmap .sh-progress{background:#e9e1f2;color:#55406e}
+#student-heatmap .sh-unassigned{background:#f6f3ef;color:#635d58}
+#student-heatmap .sh-unavailable{background:#f2e5cc;color:#68521a}
+#student-heatmap .student-heat-detail{background:#fffcf7;border:1px solid #b6c6b0;border-radius:10px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+#student-heatmap .student-heat-close{float:right;background:#e9e1f2;color:#59426b;padding:5px 10px;font-size:.82rem;margin:0 0 8px 8px}
+#student-heatmap .student-heat-state{border-radius:7px;padding:9px;font-weight:600}
+#student-heatmap .student-heat-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#student-heatmap .student-heat-link{display:inline-block;background:#eee7f3;color:#604968;padding:7px 12px;border:1px solid #c9b8d4;border-radius:7px;font-weight:600;text-decoration:none}
+@media(max-width:600px){#student-heatmap .student-heat-controls{grid-template-columns:1fr}#student-heatmap .student-heat-table tr th:first-child{min-width:115px;max-width:140px}#student-heatmap .student-heat-table thead th{min-width:85px}#student-heatmap .student-heat-scores>div{padding:7px}}
+
+/* Student-first summary: results come first, optional filters start closed. */
+#student-heatmap .student-heat-intro{margin:0 0 14px;font-size:.94rem;color:#535c4f}
+#student-heatmap .student-heat-toolbar{display:grid;grid-template-columns:minmax(0,1fr);max-width:600px;margin-bottom:8px}
+#student-heatmap .student-heat-toolbar label{display:block;font-size:.85rem;font-weight:600;margin:0 0 4px}
+#student-heatmap .student-heat-toolbar select{margin:0;width:100%;min-width:0}
+#student-heatmap .student-heat-options{margin:6px 0 12px;padding:8px 10px;border:1px solid #bdcbb7;border-radius:9px;background:#edf2e7;color:#465740}
+#student-heatmap .student-heat-options>summary{font-size:.86rem;cursor:pointer;font-weight:600}
+#student-heatmap .student-heat-options .student-heat-controls{margin:10px 0}
+#student-heatmap .student-heat-options button{font-size:.85rem;padding:8px 12px;margin:0}
+#student-heatmap .student-heat-help{font-size:.82rem;line-height:1.4;margin:8px 0 2px;color:#5d6657}
+#student-heatmap #student-heat-status:empty{display:none}
+#student-heatmap .student-heat-progress{background:#f6f5eb;border:1px solid #c0cdb9;border-radius:10px;padding:11px 13px;margin:10px 0;display:grid;gap:7px}
+#student-heatmap .student-heat-progress-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+#student-heatmap .student-heat-progress-heading strong{font-size:1rem;color:#3d5740}
+#student-heatmap .student-heat-progress-heading span,#student-heatmap .student-heat-progress small{font-size:.83rem;color:#51634e}
+#student-heatmap .student-heat-progress progress{width:100%;height:8px;border:0;border-radius:8px;accent-color:#63845d;background:#dfe6d6;overflow:hidden}
+#student-heatmap .student-heat-progress progress::-webkit-progress-bar{background:#dfe6d6;border-radius:8px}
+#student-heatmap .student-heat-progress progress::-webkit-progress-value{background:#63845d;border-radius:8px}
+#student-heatmap .student-heat-progress progress::-moz-progress-bar{background:#63845d;border-radius:8px}
+#student-heatmap .student-heat-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#student-heatmap .student-heat-scroll{margin:10px 0 8px}
+#student-heatmap .student-heat-table{table-layout:fixed}
+#student-heatmap .student-heat-table thead th{min-width:0;width:20%;font-size:.83rem;overflow-wrap:anywhere}
+#student-heatmap .student-heat-table thead th:first-child{width:40%;min-width:0}
+#student-heatmap .student-heat-table tr th:first-child{min-width:0;max-width:none}
+#student-heatmap .student-heat-legend{margin:8px 0 0;gap:5px}
+#student-heatmap .student-heat-legend span{font-size:.76rem;padding:3px 6px}
+#student-heatmap .student-heat-history{margin:10px 0 0}
+#student-heatmap .student-heat-history>summary{cursor:pointer;font-weight:600;font-size:.9rem}
+@media(max-width:640px){
+ #student-heatmap .student-heat-scroll{max-height:none;overflow:visible;background:transparent;border:0}
+ #student-heatmap .student-heat-table,#student-heatmap .student-heat-table tbody{display:block;width:100%}
+ #student-heatmap .student-heat-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ #student-heatmap .student-heat-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border:1px solid #b6c6b0;border-radius:9px;background:#f9f7f0;padding:10px;margin:8px 0}
+ #student-heatmap .student-heat-table tbody tr th:first-child{position:static;grid-column:1/-1;width:auto;max-width:none;min-width:0;background:transparent;border:0;padding:0 0 5px}
+ #student-heatmap .student-heat-table td{display:block;min-width:0;border:0;padding:0;text-align:center}
+ #student-heatmap .student-heat-table td::before{content:attr(data-label);display:block;font-size:.69rem;color:#5b6256;margin-bottom:4px;overflow-wrap:anywhere}
+ #student-heatmap button.student-heat-cell{padding:6px 3px;font-size:.82rem;min-height:42px}
+ #student-heatmap .student-heat-progress-heading{align-items:flex-start}
+}

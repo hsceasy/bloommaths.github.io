@@ -1,0 +1,14 @@
+/* Shared, compact classroom navigation. */
+.teacher-page #workspace .side a[href="#tracker"]{background:#e3ebdc;border-color:#a7b99a}
+.teacher-page #workspace [hidden]{display:none!important}
+.teacher-view-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px;background:#f3eee5;border-radius:10px}
+.teacher-view-tabs a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid #c4cfbd;border-radius:8px;background:#e5ecdf;color:#40543b;text-decoration:none;font-weight:600}
+.teacher-view-tabs a[aria-current="page"]{background:#526a50;border-color:#526a50;color:#fff}
+.teacher-view-tabs a:focus-visible{outline:3px solid #74445a;outline-offset:2px}
+.teacher-page .assessment-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0 16px}
+.teacher-page .assessment-actions .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;width:auto;max-width:100%;box-sizing:border-box}
+.teacher-page .assessment-actions button{width:auto}
+.teacher-page #saved-assessments #assessment-list{padding:0 16px 16px}
+.teacher-page #saved-assessments summary{cursor:pointer}
+.teacher-page #workspace>div{min-width:0}
+@media(max-width:600px){.teacher-view-tabs{gap:6px}.teacher-view-tabs a{flex:1 1 auto;justify-content:center;padding:6px 9px;font-size:.9rem}}

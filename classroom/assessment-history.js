@@ -1,4 +1,4 @@
-import {mathElement,visualElement} from './assessment-format.js?v=20261222-readable1';
+import {mathElement,visualElement} from './assessment-format.js?v=20261228-advanced-final1';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 export function completedAttempts(rows,assessmentId){
  return (Array.isArray(rows)?rows:[]).filter(t=>t.assessment_id===assessmentId&&t.completed_at).sort((a,b)=>Number(b.attempt_number)-Number(a.attempt_number)||Date.parse(b.completed_at)-Date.parse(a.completed_at));

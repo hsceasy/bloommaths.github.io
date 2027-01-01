@@ -1,0 +1,49 @@
+#exit-heatmap{background:#f9f5ee;border-top:4px solid #92a98a;--section-edge:#92a98a;min-width:0}
+.teacher-page .workspace .side a[href="#exit-heatmap"]{background:#e3ebdc;border-color:#a7b99a}
+#exit-heatmap .heat-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:end;margin:14px 0}
+#exit-heatmap .heat-controls label{display:block;margin:0 0 5px;font-weight:600}
+#exit-heatmap .heat-controls select{width:100%;margin:0;min-width:0}
+#exit-heatmap .heat-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#exit-heatmap .heat-actions label{display:flex;gap:8px;align-items:center;margin:0;font-weight:400}
+#exit-heatmap .heat-actions input{width:auto;margin:0;accent-color:#526c52}
+#exit-heatmap .heat-legend{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#exit-heatmap .heat-legend span{border:1px solid rgba(50,50,50,.15);border-radius:6px;padding:5px 8px;font-size:.82rem}
+#exit-heatmap .heat-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+#exit-heatmap .heat-metric{border:1px solid #d9d0c7;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:5px;background:#fffaf5}
+#exit-heatmap .heat-metric strong{font-size:1.65rem;font-variant-numeric:tabular-nums;line-height:1.1}
+#exit-heatmap .heat-scroll{max-height:68vh;max-width:100%;overflow:auto;isolation:isolate;border:1px solid #d8cfc6;border-radius:9px;background:#fffaf5;margin:12px 0}
+#exit-heatmap .heat-table{border-collapse:separate;border-spacing:0;width:100%;font-size:.88rem}
+#exit-heatmap .heat-table caption{text-align:left;padding:10px;font-size:.85rem;color:#655b58}
+#exit-heatmap .heat-table th,#exit-heatmap .heat-table td{padding:8px;vertical-align:top;border-bottom:1px solid #e3dcd5;border-right:1px solid #e3dcd5}
+#exit-heatmap .heat-table thead th{position:sticky;top:0;z-index:2;background:#f0ebe5;min-width:160px;max-width:220px;text-align:left}
+#exit-heatmap .heat-table tr th:first-child{position:sticky;left:0;min-width:110px;max-width:160px;background:#f6f0e9;overflow-wrap:anywhere;z-index:1;text-align:left}
+#exit-heatmap .heat-table thead tr th:first-child{z-index:3;background:#f0ebe5}
+#exit-heatmap .heat-table th small{display:block;font-size:.76rem;line-height:1.3;color:#544f4e;font-weight:400}
+#exit-heatmap button.heat-heading{width:100%;margin:5px 0;padding:0;border:0;background:transparent;color:#79445b;font:inherit;font-weight:700;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#exit-heatmap .heat-col-stat{margin:3px 0;white-space:normal}
+#exit-heatmap button.heat-cell{display:block;width:100%;min-height:33px;border:1px solid rgba(60,60,60,.15);border-radius:5px;padding:5px 7px;margin:0 0 4px;text-align:center;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;white-space:normal}
+#exit-heatmap button.heat-cell:last-child{margin-bottom:0}
+#exit-heatmap button.heat-cell:focus-visible,#exit-heatmap button.heat-heading:focus-visible,#exit-heatmap .heat-scroll:focus-visible{outline:3px solid #663950;outline-offset:2px}
+#exit-heatmap .heat-secure{background:#dcebd9;color:#2c5839}
+#exit-heatmap .heat-developing{background:#fff0cf;color:#654810}
+#exit-heatmap .heat-support{background:#f3d0d6;color:#792f43}
+#exit-heatmap .heat-pending{background:#f2e9e2;color:#61544a}
+#exit-heatmap .heat-progress{background:#e9e1f2;color:#55406e}
+#exit-heatmap .heat-unassigned{background:#f6f3ef;color:#635d58}
+#exit-heatmap .heat-unavailable{background:#f2e5cc;color:#68521a}
+#exit-heatmap .heat-detail{margin:15px 0;padding:16px;background:#fffaf5;border:1px solid #c8b9ce;border-radius:10px;overflow-wrap:anywhere}
+#exit-heatmap .heat-result,#exit-heatmap .heat-followup{padding:10px;border-radius:7px;margin:8px 0}
+#exit-heatmap .heat-followup p{margin:5px 0 0}
+#exit-heatmap .heat-detail section{margin:12px 0;padding-top:8px;border-top:1px solid #e3dcd5}
+#exit-heatmap .heat-detail a{display:inline-block;margin-top:8px}
+#exit-heatmap .heat-warning{background:#fff0cf;padding:12px;border:1px solid #c0a86d;border-radius:8px;margin:10px 0}
+#exit-heatmap [hidden]{display:none!important}
+@media(max-width:650px){#exit-heatmap .heat-controls{grid-template-columns:1fr}#exit-heatmap .heat-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#exit-heatmap .heat-table thead th{min-width:135px}}
+#exit-heatmap button.heat-close{float:right;background:#e9e1f2;color:#59426b;border:1px solid #cabbd1;font-size:.8rem;padding:5px 9px;margin:0 0 8px 8px}
+
+/* Keep every student on one row, including all three stages. */
+#exit-heatmap .heat-stage-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(78px,1fr);gap:4px;align-items:stretch}
+#exit-heatmap .heat-stage-row button.heat-cell{margin:0;padding:5px 4px;min-width:0;white-space:nowrap;align-self:stretch}
+#exit-heatmap .heat-table.heat-all-stages thead th:not(:first-child){min-width:260px;max-width:none}
+#exit-heatmap .heat-table tbody td,#exit-heatmap .heat-table tbody th{vertical-align:middle}
+#exit-heatmap .heat-filters,#exit-heatmap .heat-guide{background:#faf7f0;border:1px solid #d8cfc6;border-radius:8px;padding:10px 14px;margin:10px 0}

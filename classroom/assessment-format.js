@@ -1,5 +1,5 @@
-import {toMathML} from './assessment-mathml.js?v=20261222-readable1';
-import {groupNumbers} from './assessment-number-format.js?v=20261222-readable1';
+import {toMathML} from './assessment-mathml.js?v=20261228-advanced-final1';
+import {groupNumbers} from './assessment-number-format.js?v=20261228-advanced-final1';
 // All formatting is display-only. Never interpret bank content as HTML.
 const glyphs={'¼':[1,4],'½':[1,2],'¾':[3,4],'⅐':[1,7],'⅑':[1,9],'⅒':[1,10],'⅓':[1,3],'⅔':[2,3],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8],'↉':[0,3]};
 const fracGlyph=/[¼½¾⅐-⅞↉]/gu;
