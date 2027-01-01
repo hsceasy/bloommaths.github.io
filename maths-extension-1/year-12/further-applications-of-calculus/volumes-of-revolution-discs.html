@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../../../"><title>Volumes of revolution: discs – Further Applications of Calculus | NSW Year 12 Maths Extension 1 | Viorosa Maths</title><meta name="description" content="Free NSW Year 12 Maths Extension 1 notes: Volumes of revolution: discs (Further Applications of Calculus). Key ideas, worked examples and practice."><meta name="robots" content="index, follow"><link rel="canonical" href="https://www.viorosamaths.com/maths-extension-1/year-12/further-applications-of-calculus/volumes-of-revolution-discs.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Viorosa Maths"><meta property="og:title" content="Volumes of revolution: discs – Further Applications of Calculus | NSW Year 12 Maths Extension 1"><meta property="og:description" content="Free NSW Year 12 Maths Extension 1 notes: Volumes of revolution: discs (Further Applications of Calculus). Key ideas, worked examples and practice."><meta property="og:url" content="https://www.viorosamaths.com/maths-extension-1/year-12/further-applications-of-calculus/volumes-of-revolution-discs.html"><meta property="og:image" content="https://www.viorosamaths.com/assets/viorosa-social-card.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NSW Year 12 Maths Extension 1", "item": "https://www.viorosamaths.com/year-12-mathematics-extension-1.html"}, {"@type": "ListItem", "position": 2, "name": "Course notes", "item": "https://www.viorosamaths.com/maths-extension-1/year-12/course-notes.html"}, {"@type": "ListItem", "position": 3, "name": "Further Applications of Calculus", "item": "https://www.viorosamaths.com/year12_extension1_further-applications-of-calculus_hub.html?view=notes"}, {"@type": "ListItem", "position": 4, "name": "Volumes of revolution: discs", "item": "https://www.viorosamaths.com/maths-extension-1/year-12/further-applications-of-calculus/volumes-of-revolution-discs.html"}]}, {"@type": "LearningResource", "name": "Volumes of revolution: discs – Further Applications of Calculus | NSW Year 12 Maths Extension 1", "description": "Free NSW Year 12 Maths Extension 1 notes: Volumes of revolution: discs (Further Applications of Calculus). Key ideas, worked examples and practice.", "url": "https://www.viorosamaths.com/maths-extension-1/year-12/further-applications-of-calculus/volumes-of-revolution-discs.html", "inLanguage": "en-AU", "educationalLevel": "Year 12", "learningResourceType": "Course notes", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Viorosa Maths", "url": "https://www.viorosamaths.com/"}}]}</script><link rel="stylesheet" href="viorosa-theme.css"><link rel="stylesheet" href="viorosa-wordmark.css"><script defer src="viorosa-privacy.js" data-policy="privacy.html" data-analytics="true"></script><meta name="viorosa-original-topic" content="year12_extension1_further-applications-of-calculus_hub.html"><meta name="viorosa-notes-key" content="viorosa-ext1-further-applicationsdone"><style>
+:root{--ink:#50404b;--mint:#e9eee3;--pink:#fce8ed;--lav:#f0e6f5;--blue:#ffe4d8}*{box-sizing:border-box}body{font-family:Arial, sans-serif;background:linear-gradient(140deg,#fff8fa,#fff9f3);color:var(--ink);margin:0;line-height:1.55}.wrap{max-width:1020px;margin:auto;padding:24px}header{background:linear-gradient(110deg,var(--pink),var(--lav),var(--mint));border-radius:24px;padding:30px;margin:15px 0 20px}h1{margin:0 0 6px}h2{margin-top:0}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.nav button,.btn{border:1px solid #dfd6ce;background:white;border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-weight:750;cursor:pointer}.nav button.active,.btn.primary{background:#a64e65;border-color:#a64e65;color:white}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.toolbar select{font:inherit;padding:10px;border:1px solid #776b72;border-radius:10px;background:white}.panel{display:none;background:white;border:1px solid #ffe4d8;border-radius:20px;padding:23px;margin:15px 0}.panel.active{display:block}.question{border:1px solid #ffe4d8;border-radius:15px;padding:19px;margin:15px 0;background:#fff}.question img{display:block;width:100%;max-width:620px;height:auto;margin:14px auto}.question table{border-collapse:collapse;margin:12px 0}.question th,.question td{border:1px solid #776b72;padding:8px 13px}.muted{color:#776b72}.answer{background:#e9eee3;padding:12px;border-radius:10px;margin:8px 0}.opt{display:block;margin:8px 0;padding:10px;border:1px solid #ffe4d8;border-radius:10px;cursor:pointer}.feedback{font-weight:700;margin:8px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:bold;color:#50404b}.meta{font-size:.88rem;color:#776b72}.selector{padding:10px;border:1px solid #776b72;border-radius:10px;max-width:100%}@media(max-width:640px){.wrap{padding:12px}header{padding:20px}.panel{padding:13px}}
+/* Exam-paper style: neutral, upright question wording */
+.question, .question p, .question b, .question strong, .question td, .question th { color:#50404b !important; font-style:normal !important; }
+.question p {font-size:1rem;line-height:1.65;}
+.question .meta {font-style:normal !important;color:#776b72 !important;font-weight:600;}
+.question > p:first-of-type {font-weight:400;}
+.question table {background:white;}
+.question th {background:#fff9f3;}
+.question details summary {color:#50404b;}
+@media(max-width:600px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.question .prompt{font-weight:400;color:#50404b;font-style:normal}.question table{width:auto;max-width:100%}.question .part{margin:7px 0}.question .mark{float:right;color:#776b72}/* Unit-specific pastel theme; preserve the shared purple navigation tabs. */
+:root{--unit-accent:#a86540;--unit-light:#fff0e1}
+body{background:linear-gradient(140deg,#fff8f0,#fff9f3)}
+header{background:linear-gradient(110deg,#ffe6d0,#fff,#fff2df);border:1px solid var(--unit-light)}
+header h1{color:var(--unit-accent)}
+.answer{background:var(--unit-light)}
+.panel{border-color:var(--unit-light)}
+</style>
+<style>body{background:#fffcf7;} </style>
+<style>.vm-note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.vm-note-card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:#f2e9f6;color:#654c70!important;text-decoration:none;border:1px solid #e6d8e9}.vm-note-card:nth-child(3n+2){background:#fff0e5}.vm-note-card:nth-child(3n){background:#fff3dc}.vm-note-card span{font-size:.9em}.vm-note-card:hover{text-decoration:underline}</style>
+<style id="vm-standard-hub-header">header.vm-standard-hero{box-sizing:border-box;background:linear-gradient(120deg,#f0e6f5,#fff,#fce5ef);border:0;border-radius:24px;padding:30px;margin:0;font:16px/1.6 system-ui,sans-serif;color:#50404b;text-align:left}header.vm-standard-hero .eyebrow{font:800 12px/1.6 system-ui,sans-serif;letter-spacing:.12em;color:#a64e65;text-transform:uppercase}header.vm-standard-hero h1{font:700 clamp(2rem,5vw,3rem)/1.6 system-ui,sans-serif;color:#50404b;margin:6px 0;letter-spacing:normal}header.vm-standard-hero p{font:400 16px/1.6 system-ui,sans-serif;color:#50404b;margin:1em 0}.vm-standard-back{display:inline-block;margin:0 0 14px;padding:10px 15px;border:1px solid #dcc8e3;border-radius:12px;background:white;color:#884056;text-decoration:none;font:700 16px/1.6 system-ui,sans-serif}.vm-standard-back:focus-visible{outline:2px solid #a64e65;outline-offset:3px}@media(max-width:650px){header.vm-standard-hero{padding:20px}}</style>
+<style id="vm-unified-css">.vm-progress-box{box-sizing:border-box;margin:24px 0;padding:20px;border:1px solid #ded0e8;border-radius:16px;background:#f8f2fb;color:#59465e;font:16px/1.5 system-ui,sans-serif}.vm-progress-box h2{font:700 20px/1.4 system-ui;margin:0 0 12px;color:#59465e}.vm-progress-box label{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}.vm-progress-box input{appearance:auto;width:20px;height:20px;accent-color:#a74d68;flex:none}.vm-progress-box p{margin:8px 0;color:#78627e}.vm-progress-box a{color:#853e59;font-weight:600}.vm-unified-tick{display:inline-block;margin-left:8px;color:#47754e;font-weight:700}.vm-progress-summary{font:600 15px/1.5 system-ui;color:#59465e;margin:12px 0}</style>
+<style id="y12-adv-refresh-style">
+.vm-course-flower{display:flex;align-items:center;gap:12px;margin:14px 0 20px;padding:12px 16px;border:1px solid #ead9df;border-radius:14px;background:#fff8f5;color:#77596e}
+.vm-course-flower svg{width:58px;height:82px;flex:none}
+.vm-course-flower .flower-caption{font-size:14px;font-weight:600}
+.vm-course-flower .flower-caption small{display:block;font-weight:400;color:#806e78;margin-top:3px}
+.y12-worked-example{padding:14px 18px;border-radius:12px;background:#fff0e5;border:1px solid #eadbd3;margin:12px 0;color:#50404b}
+.y12-worked-example h4{margin:0 0 8px;color:#87465a;font-size:1rem}
+.try-card{padding:14px 18px;border-radius:12px;background:#f5eef8;border:1px solid #e4d8e9;margin:12px 0;color:#50404b}
+.try-card h4{margin:0 0 8px;color:#87465a;font-size:1rem}
+.try-card details{margin-top:10px}
+.y12-mistake-card{border:1px solid #eadbd3;border-radius:12px;padding:14px;margin:12px 0;background:#fffaf7}
+.y12-mistake-card strong{display:block;color:#87465a;margin-bottom:5px}
+.y12-mistake-card .y12-mistake-meta{font-size:.85rem;color:#776b72;margin-top:8px}
+.y12-mistake-actions{margin:14px 0}
+.y12-mistake-actions button{border:1px solid #dfd6ce;background:#fff;border-radius:10px;padding:9px 13px;color:#50404b;font:inherit;cursor:pointer}
+</style>
+<style>.vm-lesson-flower[hidden]{display:none!important}.vm-lesson-flower:not([hidden]){display:inline-block!important;vertical-align:middle;width:25px;height:29px}</style>
+<style id="vm-y12-banner"> .hero{position:relative;overflow:hidden;padding:38px 34px;background:linear-gradient(115deg,#ffe4d8,#f9edc9 75%,#f0e6f5);border:1px solid #eadbd3;border-radius:24px;color:#50404b}
+.hero-copy{position:relative;z-index:1;max-width:76%}
+.hero h1{font:500 clamp(2rem,5vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:#50404b}
+.hero svg{position:absolute;right:15px;bottom:0;width:23%;height:95%;max-width:230px}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#87465a}
+.tagline{font:italic 1.25rem Georgia,serif;color:#87465a}
+.hero{padding:25px 20px}
+.hero-copy{max-width:100%}
+.hero svg{opacity:.18;width:40%}
+header.hero{margin:0 0 20px;text-align:left;box-sizing:border-box} @media(max-width:650px){header.hero{padding:25px 20px}.hero-copy{max-width:100%}.hero svg{opacity:.18;width:40%}}</style>
+<style>.panel[hidden]{display:none!important}</style>
+<style>#p0.panel{border:0;background:#fff;padding:0;box-shadow:none}#p0>h2{font:500 1.85rem/1.3 Georgia,serif;margin:0 0 22px}#p0>#lesson-progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#p0>details.surface{border:1px solid #ead5c9!important;border-radius:15px!important;background:#fcf7f3!important;padding:0!important;margin:12px 0!important;overflow:hidden}#p0>details.surface>summary{padding:19px 16px!important;color:#87465a!important;background:transparent!important;font-weight:700;line-height:1.5}#p0>details.surface>summary::marker{color:#87465a}#p0 .vm-lesson-number{color:#927466;margin-right:10px;font-size:.92em}#p0>details.surface[open]>summary{border-bottom:1px solid #ead5c9}#p0>details.surface>.lesson-body{padding:16px}#p0 .vm-example-label{display:block;color:#87465a;font-weight:700;margin:12px 0 5px}#p0 .vm-solution-label{border-top:1px solid #ead5c9;padding-top:12px}#p0 .y12-worked-example .answer,#p0 .try-card .answer{background:transparent;padding:0;margin:8px 0;line-height:1.85}#p0 .vm-working-line{display:block;margin:5px 0;overflow-wrap:anywhere}#p0 .try-card summary{color:#87465a}</style>
+<style>#p0 .vm-note-card,#p0 .vm-note-card *{text-decoration:none!important}#p0 .vm-note-card{cursor:default!important;display:block!important;border-bottom:0!important}#p0 .vm-step{display:block!important;margin:0 0 .65em!important;line-height:1.75;text-decoration:none!important;overflow-wrap:break-word}#p0 .vm-clear-frac{display:inline-flex!important;flex-direction:column!important;vertical-align:middle!important;align-items:stretch!important;text-align:center!important;line-height:1.25!important;margin:0 .15em;white-space:nowrap;text-decoration:none!important}#p0 .vm-clear-frac>span{display:block!important;padding:0 .18em;text-decoration:none!important}#p0 .vm-clear-frac>span:first-child{border-bottom:1px solid currentColor!important}#p0 sub{display:inline!important;vertical-align:sub!important;font-size:.75em!important;position:static!important}#p0 sup{display:inline!important;vertical-align:super!important;font-size:.75em!important;position:static!important}#p0 .vm-step:last-child{margin-bottom:0!important}
+#p0 .vm-note-card,#p0 .vm-note-card *{text-decoration:none!important} #p0 .vm-note-card .vm-clear-frac>span:first-child{border-bottom:1px solid currentColor!important}</style>
+<style>.int-options{display:grid;gap:8px;margin:12px 0}.int-options label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #ddd;border-radius:8px;display:block}.int-options input{margin-right:10px}.int-options .correct{background:#e5f2e3;border-color:#70a276}.int-options .wrong{background:#fce5e5;border-color:#c66}</style>
+<style>#int-diag label.correct{background:#e8f4e9;border-radius:6px;padding:4px 8px;color:#20552c} #int-diag label.wrong{background:#fce8e8;border-radius:6px;padding:4px 8px;color:#842929}</style>
+<style id="vm-extension-blush">body{background:#fdf7f8!important}#p0.panel{background:transparent!important}#p0>details.surface{background:#fff0f4!important;border-color:#ead9df!important}#p0>details.surface>summary{background:#f3e6ea!important;color:#795264!important}#p0 .lesson-body{background:#fff0f4!important}#p0 .vm-note-card{background:#e8eff4!important;color:#50404b!important;border:1px solid #d6e0e8!important}#p0 .y12-worked-example{background:#e6eddf!important;border-color:#d6e0cf!important}#p0 .try-card{background:#fae9dd!important;border-color:#ead6c8!important}#p0 .try-card details{background:transparent!important}#p5 .question{background:#e4edf3!important;border-color:#d2dfe8!important}#p5 .question .opt{background:transparent!important;border-color:#bdccd7!important}#p5 .question>p:first-of-type,#p5 .question .prompt{font-weight:700!important}#p5 .question .answer{background:transparent!important}#p4.panel{background:#f7e9ed!important}#p0 .vm-note-card a{color:#795264!important}#p0 .lesson-body figure{max-width:100%;overflow-x:auto}#p0 .lesson-body figure svg{max-width:100%;height:auto}#p0 .vm-example-label{font-weight:700;color:#795264}</style>
+<style id="ext1-panel-visibility-fix">main > .panel:not([hidden]){display:block!important}main > .panel[hidden]{display:none!important}</style>
+<style id="vr-fraction-style">.vr-stacked-frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;text-align:center;line-height:1.15;font-size:.92em;margin:0 .12em;white-space:nowrap;}.vr-frac-top{border-bottom:1px solid currentColor;padding:0 .17em .08em;}.vr-frac-bottom{padding:.08em .17em 0;}</style>
+<style id="vr-question-heading-fix">fieldset.surface > .vr-question-legend{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important}fieldset.surface > .vr-question-heading{font-weight:750;color:#50404b;line-height:1.4;margin:0 0 12px;padding:0}fieldset.surface > .vr-question-heading + p{margin-top:0!important;margin-bottom:14px!important}</style>
+<style>
+.ext-option{display:block;padding:8px;border-radius:8px}.ext-option:has(input:checked){background:#e4eddf}.ext-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.ext-controls label{display:grid;gap:4px}.ext-tab-flower{color:#a66c91;font-size:1em}.feedback{white-space:pre-line} #diagHistory,#examHistory{margin-top:14px} .ext-question-visual svg{max-width:340px;height:auto}
+</style>
+<style>.ext-correct{background:#e4eddf!important}.ext-wrong{background:#f8dfe8!important}</style>
+<style>.vr-stacked-frac{vertical-align:middle;max-width:100%;white-space:nowrap}.vr-stacked-frac .vr-stacked-frac{font-size:.88em}.vr-frac-top,.vr-frac-bottom{line-height:1.35} .vr-math-root-body{padding-inline:2px} sup{line-height:0}</style>
+<style id="ext-responsive-audit6">
+main, main > .panel, .lesson-body, fieldset.surface, .ext-er {min-width:0;max-width:100%;box-sizing:border-box}
+#p0 .lesson-body figure, .ext-question-visual {max-width:100%;margin-inline:auto;overflow-x:auto}
+#p0 .lesson-body figure svg:not(.vm-lesson-flower), .ext-question-visual svg {display:block;max-width:100%;height:auto;margin-inline:auto;position:static}
+#p0 .lesson-body figure img,.ext-question-visual img {max-width:100%;height:auto}
+#p0 .vm-lesson-flower:not([hidden]) {display:inline-block!important;width:25px!important;height:29px!important;max-width:25px!important;vertical-align:middle;flex:none}
+.ext-tab-flower {display:inline-block;font-size:.85em;line-height:1;vertical-align:middle}
+fieldset.surface label.ext-option {min-height:44px;box-sizing:border-box;align-items:center!important;cursor:pointer}
+fieldset.surface label.ext-option input[type=radio] {width:18px;height:18px;flex:0 0 18px}
+fieldset.surface .vr-option-text {min-width:0;max-width:100%;overflow-wrap:break-word;overflow-x:auto}
+.ext-controls select,.ext-controls input,.ext-controls button {min-height:44px;max-width:100%;box-sizing:border-box;font:inherit}
+.ext-er textarea {min-height:100px;max-width:100%;font:inherit}
+#p0 .try-card {background:#f9edc9!important;border-color:#eadbb1!important}
+#p0 .vm-note-card {background:#f8dfe8!important;border-color:#ead0db!important}
+#p0 .y12-worked-example {background:#e4eddf!important;border-color:#d6e0cf!important}
+#p0 .lesson-body table {display:block;max-width:100%;overflow-x:auto}
+#p0 .lesson-body .answer, .ext-er .answer, fieldset.surface .feedback {max-width:100%;overflow-x:auto;overflow-wrap:break-word}
+@media(max-width:600px){main > .panel{padding-inline:10px!important}#p0>details.surface>.lesson-body{padding:12px!important}fieldset.surface label.ext-option{padding:10px 6px!important;gap:8px!important}.ext-controls{align-items:stretch;gap:8px}.ext-controls label{flex:1 1 125px;min-width:0}.ext-controls button{flex:1 1 100%}.ext-er{padding:12px}.viorosa-nav,.viorosa-nav-links{flex-wrap:wrap;gap:8px}#p0 .vm-note-card,#p0 .y12-worked-example,#p0 .try-card{padding-inline:12px!important}}
+</style>
+<style id="extension1-final-notes">.try-card{background:#fff5d6!important;border:1px solid #e7d5a0!important;border-radius:12px;padding:14px;margin:12px 0}.try-card details{margin-top:8px}.extension-example-visual{margin:12px 0;text-align:center}.extension-example-visual figcaption{font-size:.9em;color:inherit}.answer h4{margin-bottom:8px}</style>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+<style type=\"text/css\">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+<style>.vm-lesson-flower[hidden], [hidden]{display:none!important}.lesson-body figure svg{position:static;max-width:420px}.feedback{background:#edf2e9;padding:12px;border-radius:10px}.vm-lesson-flower{width:25px;height:29px}</style>
+<style>.ext-question-visual svg{max-width:100%;height:auto}.feedback{white-space:pre-line}</style>
+<style id="vr-maths-spacing">fieldset{min-width:0} #diag fieldset,#skills fieldset,#exam fieldset,fieldset.surface{background:#e4edf3!important;border:1px solid #d4e0e8!important;border-radius:16px!important;margin:18px 0!important;padding:20px!important;color:#50404b}fieldset legend{font-weight:750;color:#50404b;padding:0 8px}fieldset p{line-height:1.85}fieldset label{display:flex!important;align-items:baseline;gap:10px;padding:9px 8px!important;line-height:1.85;cursor:pointer}fieldset label input[type=radio]{flex:none;accent-color:#a64e65;margin:0} .vr-stacked-frac{margin-inline:.14em;vertical-align:middle} .vr-math-root{display:inline-flex;align-items:baseline;white-space:nowrap;vertical-align:middle}.vr-math-root-body{border-top:1px solid currentColor;padding:0 .12em;line-height:1.3}.vr-math-root-sign{font-size:1.18em;line-height:1} @media(max-width:600px){#diag fieldset,#skills fieldset,#exam fieldset,fieldset.surface{padding:12px!important}}</style>
+<style id="vr-y12-review">main > #p1.panel,main > #p2.panel,main > #p5.panel{background:#fff0f4!important;border-color:#ead9df!important}#diag,#skills,#exam{background:transparent!important}#diag fieldset label,#skills fieldset label,#exam fieldset label{display:block!important;line-height:1.85}fieldset label input[type=radio]{margin-right:8px!important;vertical-align:middle}.vr-stacked-frac{vertical-align:middle!important;margin-inline:.06em!important}#p1 button,#p2 button,#p5 button{background:#dce8d4!important;border:1px solid #b8cbb0!important;border-radius:12px!important;padding:11px 20px!important;color:#344b32!important;font:inherit;font-weight:650;cursor:pointer}.vr-method{line-height:1.65}.vr-power{font-size:.72em;vertical-align:super;line-height:0}</style>
+<style>.ext-diagnostic-analysis details{margin:10px 0;padding:12px;border-radius:12px;background:#f4edf5}.ext-diagnostic-analysis .ext-analysis-good{background:#e6f0e4}.ext-diagnostic-analysis .ext-analysis-revise{background:#f8e5e7}.ext-diagnostic-analysis summary{cursor:pointer;font-weight:600}</style>
+<style id="vr-audit4">#diag label.ext-option.ext-wrong,#skills label.ext-option.ext-wrong,#exam label.ext-option.ext-wrong{background:#f8dce0!important;color:#a32636!important}#diag label.ext-option.ext-correct,#skills label.ext-option.ext-correct,#exam label.ext-option.ext-correct{background:#e0f0df!important;color:#246344!important}.ext-warning{color:#a32636}</style>
+<style id="ext-assessment-parity">#diag fieldset.surface,#skills fieldset.surface,#exam fieldset.surface{display:block;position:relative;min-inline-size:0;background:#e4edf3!important;border:1px solid #c6d7e1!important;border-radius:14px!important;padding:22px!important;margin:0 0 18px!important} :is(#diag,#skills,#exam) fieldset>legend{float:left;width:100%;box-sizing:border-box;padding:0!important;margin:0 0 14px!important;background:transparent!important;color:#51434c!important;font-size:1.08rem!important;font-weight:700!important;line-height:1.5!important} :is(#diag,#skills,#exam) fieldset>legend+*{clear:both} .ext-controls,.sq-controls{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end} .ext-controls label,.sq-controls label{display:grid;gap:5px;flex:0 1 auto;font-weight:600} .ext-controls select,.sq-controls select,.ext-controls input{font:inherit;border:1px solid #c6d7e1;border-radius:8px;padding:8px;background:#fffdf8;color:#51434c} :is(#diag,#skills,#exam) button,.ext-controls button,.sq-controls button{font:inherit;font-weight:600;border:1px solid #b9ccd8;border-radius:10px;padding:10px 18px;background:#dce9e0;color:#354c40;cursor:pointer} :is(#diag,#skills,#exam) button:disabled{opacity:.6;cursor:default} @media(max-width:650px){#diag fieldset.surface,#skills fieldset.surface,#exam fieldset.surface{padding:15px!important}.ext-controls label,.sq-controls label{flex:1 1 135px}} </style>
+<style id="viorosa-cream-canvas">
+/* Viorosa: cream canvas, pastel active learning sections */
+html body{background:#fffcf7!important;background-image:none!important}
+body .hero,body .ca30-hero{background:#fffcf7!important;background-image:none!important}
+body .vic-hub,body .growth-center,body .growth-rail{background:transparent!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button{background:#fffcf7!important;background-image:none!important;color:#50404b!important}
+body :is(.ca-tabs,.y8tabs,.resource-tabs,#vm-tabs,[role=tablist],nav[aria-label="Topic resources"]) button:is([aria-selected=true],[aria-pressed=true],[aria-expanded=true]){background:var(--vm-section,#f6e2e9)!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,section.panel[id=diagnostic],section.panel[id=notes],section.panel[id=practice],section.panel[id=test],.vic-hub>details.hub-section){background:var(--vm-section,#f6e2e9)!important;background-image:none!important}
+body :is(section[data-panel],section[data-y8panel],section.hub-tab,.vic-hub>details.hub-section)>:is(article,.resource-block){background:transparent!important;box-shadow:none!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms):not([open]){background:#fffcf7!important}
+body :is(details#vm-lesson-outline,details.vm-explore,details.vm-related,details.viorosa-key-terms,details.vm-terms,details.vic-key-terms)[open]{background:#eee3f5!important}
+body :is(.vm-ca-idea,.g8-idea,.ca10-key,.vic-note-key,.vic-key){background:#f8dfe8!important}
+body :is(.vm-ca-worked,.g8-worked,.ca10-example,.vic-note-example,.vic-mini-lesson .example){background:#e4eddf!important}
+body :is(.vm-ca-try,.g8-try,.ca10-try,.vic-note-try,.vic-mini-lesson .practice){background:#f9edc9!important}
+body [hidden]{display:none!important}
+
+</style><link rel="stylesheet" href="nsw-extension1-notes.css"><link rel="stylesheet" href="nsw-senior-related-lessons.css"></head><body class="vm-standalone-note vm-extension1-note"><nav aria-label="Viorosa Maths navigation" class="viorosa-nav"><a class="viorosa-wordmark viorosa-master-wordmark" href="index.html">viorosa<span>M A T H S</span></a><div class="viorosa-nav-links"><a href="nsw.html">NSW curriculum</a><a href="stage-6.html">Stage 6</a></div></nav><main class="wrap"><nav class="vm-notes-breadcrumb" aria-label="Breadcrumb"><a data-vm-ext1-route href="year-12-mathematics-extension-1.html" >NSW Year 12 Maths Extension 1</a> <span aria-hidden="true">›</span> <a data-vm-ext1-route href="maths-extension-1/year-12/course-notes.html" >Course notes</a> <span aria-hidden="true">›</span> <a data-vm-ext1-route href="year12_extension1_further-applications-of-calculus_hub.html?view=notes" >Further Applications of Calculus</a> <span aria-hidden="true">›</span> <span aria-current="page">Volumes of revolution: discs</span></nav><header class="vm-notes-hero"><p class="eyebrow">NSW Year 12 Mathematics Extension 1 · Further Applications of Calculus</p><h1>Volumes of revolution: discs</h1><p>Lesson 9 of 16 · Course notes</p></header><nav class="vm-note-actions" aria-label="Topic activities"><a data-vm-ext1-route href="year12_extension1_further-applications-of-calculus_hub.html?view=notes" class="vm-notes-button" >Topic notes</a><a data-vm-ext1-route href="year12_extension1_further-applications-of-calculus_hub.html?view=diagnostic" class="vm-notes-button" >Diagnostic</a><a data-vm-ext1-route href="year12_extension1_further-applications-of-calculus_hub.html?view=skills" class="vm-notes-button" >Skill practice</a><a data-vm-ext1-route href="year12_extension1_further-applications-of-calculus_hub.html?view=exam" class="vm-notes-button" >Exam practice</a></nav><section id="p0" class="panel active"><details class="surface"><summary>Key terms</summary><p>Differential equation: equation involving derivatives. Initial condition: known value at a specified input. Slope field: local gradient segments. Equilibrium: constant solution. Carrying capacity: limiting population. Disc: circular cross-section. Washer: annular cross-section. Range: horizontal distance travelled.</p></details><details open class="surface lesson-fold"><summary>Lesson notes <svg aria-label="Mini-lesson complete" class="vm-lesson-flower" height="29" hidden="" role="img" style="vertical-align:middle;margin-left:10px" viewbox="0 0 30 36" width="25"><path d="M15 33V17M15 28Q4 20 5 28Q10 32 15 28M15 25Q26 17 25 25Q20 29 15 25" fill="#a4b49a" stroke="#819575" stroke-width="1.2"></path><g fill="#e6b8c5" stroke="#b57e94" stroke-width=".7"><ellipse cx="15" cy="7" rx="4" ry="6"></ellipse><ellipse cx="15" cy="7" rx="4" ry="6" transform="rotate(72 15 13)"></ellipse><ellipse cx="15" cy="7" rx="4" ry="6" transform="rotate(144 15 13)"></ellipse><ellipse cx="15" cy="7" rx="4" ry="6" transform="rotate(216 15 13)"></ellipse><ellipse cx="15" cy="7" rx="4" ry="6" transform="rotate(288 15 13)"></ellipse></g><circle cx="15" cy="13" fill="#d6b36c" r="3"></circle></svg></summary><div class="lesson-body"><h3>Key ideas</h3><div class="vm-note-card"><p><strong>What are we learning to do?</strong></p><p>Rotate y=x from x=0 to 3 around the x-axis. Find the volume.</p><p class="vr-method"><strong>How to approach this:</strong> A slice perpendicular to the axis is a disc; square its radius, multiply by π and integrate over the interval.</p><p>Rotate the region between y=f(x) and the x-axis around the x-axis. A thin vertical slice becomes a circular disc of radius |f(x)| and thickness dx. Its volume is π[f(x)]² dx. Add all slices by integrating from a to b.</p><figure><svg aria-label="A vertical slice rotates into a disc; the shaded triangle generates a cone." role="img" style="width:100%;max-width:460px" viewbox="0 0 360 220"><path d="M30 190H340 M40 205V15" fill="none" stroke="#555"></path><text x="342" y="205">x</text><text x="20" y="15">y</text><path d="M40 190L280 40V190Z" fill="#e6d9ef" stroke="#a68dbd"></path><ellipse cx="200" cy="190" fill="#c9b7df" fill-opacity=".6" rx="8" ry="100" stroke="#a68dbd"></ellipse><path d="M200 190V90" stroke="#555"></path><text x="208" y="140">radius</text></svg><figcaption>A vertical slice rotates into a disc; the shaded triangle generates a cone.</figcaption></figure><figure class="extension-visual-23"><svg role="img" aria-label="Side view of the solid formed by rotating y = √x about the x-axis. A thin disc has area πx and thickness Δx." style="width:100%;max-width:560px;height:auto" xmlns:xlink="http://www.w3.org/1999/xlink"   viewBox="0 0 403.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="v23_8_figure_1">
+  <g id="v23_8_patch_1">
+   <path d="M 0 223.2 
+L 403.2 223.2 
+L 403.2 0 
+L 0 0 
+L 0 223.2 
+z
+" style="fill: none"/>
+  </g>
+  <g id="v23_8_axes_1">
+   <g id="v23_8_patch_2">
+    <path d="M 46.64 181.24 
+L 384.525 181.24 
+L 384.525 10.8 
+L 46.64 10.8 
+L 46.64 181.24 
+z
+" style="fill: none"/>
+   </g>
+   <g id="v23_8_FillBetweenPolyCollection_1">
+    <defs>
+     <path id="v23_8_m8684c1e431" d="M 46.64 -127.18 
+L 46.64 -127.18 
+L 48.337915 -121.926882 
+L 50.035829 -119.750969 
+L 51.733744 -118.081333 
+L 53.431658 -116.673764 
+L 55.129573 -115.433671 
+L 56.827487 -114.312541 
+L 58.525402 -113.281556 
+L 60.223317 -112.321939 
+L 61.921231 -111.420646 
+L 63.619146 -110.568182 
+L 65.31706 -109.757379 
+L 67.014975 -108.982666 
+L 68.712889 -108.239614 
+L 70.410804 -107.524632 
+L 72.108719 -106.834762 
+L 73.806633 -106.167528 
+L 75.504548 -105.52084 
+L 77.202462 -104.892908 
+L 78.900377 -104.28219 
+L 80.598291 -103.687342 
+L 82.296206 -103.107189 
+L 83.994121 -102.540693 
+L 85.692035 -101.986931 
+L 87.38995 -101.445083 
+L 89.087864 -100.91441 
+L 90.785779 -100.394249 
+L 92.483693 -99.883998 
+L 94.181608 -99.383113 
+L 95.879523 -98.891094 
+L 97.577437 -98.407488 
+L 99.275352 -97.931877 
+L 100.973266 -97.463877 
+L 102.671181 -97.003135 
+L 104.369095 -96.549322 
+L 106.06701 -96.102135 
+L 107.764925 -95.661292 
+L 109.462839 -95.226531 
+L 111.160754 -94.797606 
+L 112.858668 -94.374289 
+L 114.556583 -93.956365 
+L 116.254497 -93.543633 
+L 117.952412 -93.135905 
+L 119.650327 -92.733002 
+L 121.348241 -92.334758 
+L 123.046156 -91.941014 
+L 124.74407 -91.551621 
+L 126.441985 -91.166438 
+L 128.139899 -90.785331 
+L 129.837814 -90.408174 
+L 131.535729 -90.034847 
+L 133.233643 -89.665234 
+L 134.931558 -89.299228 
+L 136.629472 -88.936724 
+L 138.327387 -88.577624 
+L 140.025302 -88.221835 
+L 141.723216 -87.869265 
+L 143.421131 -87.519829 
+L 145.119045 -87.173446 
+L 146.81696 -86.830035 
+L 148.514874 -86.489523 
+L 150.212789 -86.151837 
+L 151.910704 -85.816908 
+L 153.608618 -85.484669 
+L 155.306533 -85.155056 
+L 157.004447 -84.828009 
+L 158.702362 -84.503468 
+L 160.400276 -84.181377 
+L 162.098191 -83.86168 
+L 163.796106 -83.544325 
+L 165.49402 -83.229262 
+L 167.191935 -82.916441 
+L 168.889849 -82.605816 
+L 170.587764 -82.297341 
+L 172.285678 -81.990971 
+L 173.983593 -81.686664 
+L 175.681508 -81.38438 
+L 177.379422 -81.084077 
+L 179.077337 -80.785719 
+L 180.775251 -80.489266 
+L 182.473166 -80.194685 
+L 184.17108 -79.901939 
+L 185.868995 -79.610994 
+L 187.56691 -79.321818 
+L 189.264824 -79.034379 
+L 190.962739 -78.748646 
+L 192.660653 -78.464588 
+L 194.358568 -78.182178 
+L 196.056482 -77.901386 
+L 197.754397 -77.622184 
+L 199.452312 -77.344547 
+L 201.150226 -77.068449 
+L 202.848141 -76.793863 
+L 204.546055 -76.520765 
+L 206.24397 -76.249132 
+L 207.941884 -75.97894 
+L 209.639799 -75.710166 
+L 211.337714 -75.442788 
+L 213.035628 -75.176786 
+L 214.733543 -74.912136 
+L 216.431457 -74.648821 
+L 218.129372 -74.386818 
+L 219.827286 -74.126109 
+L 221.525201 -73.866676 
+L 223.223116 -73.608498 
+L 224.92103 -73.351559 
+L 226.618945 -73.095841 
+L 228.316859 -72.841326 
+L 230.014774 -72.587997 
+L 231.712688 -72.335839 
+L 233.410603 -72.084834 
+L 235.108518 -71.834968 
+L 236.806432 -71.586225 
+L 238.504347 -71.33859 
+L 240.202261 -71.092049 
+L 241.900176 -70.846586 
+L 243.59809 -70.602188 
+L 245.296005 -70.358842 
+L 246.99392 -70.116533 
+L 248.691834 -69.875249 
+L 250.389749 -69.634976 
+L 252.087663 -69.395703 
+L 253.785578 -69.157416 
+L 255.483492 -68.920104 
+L 257.181407 -68.683754 
+L 258.879322 -68.448356 
+L 260.577236 -68.213897 
+L 262.275151 -67.980367 
+L 263.973065 -67.747755 
+L 265.67098 -67.516049 
+L 267.368894 -67.28524 
+L 269.066809 -67.055317 
+L 270.764724 -66.82627 
+L 272.462638 -66.598089 
+L 274.160553 -66.370764 
+L 275.858467 -66.144285 
+L 277.556382 -65.918644 
+L 279.254296 -65.693831 
+L 280.952211 -65.469837 
+L 282.650126 -65.246653 
+L 284.34804 -65.02427 
+L 286.045955 -64.802681 
+L 287.743869 -64.581875 
+L 289.441784 -64.361846 
+L 291.139698 -64.142585 
+L 292.837613 -63.924084 
+L 294.535528 -63.706334 
+L 296.233442 -63.48933 
+L 297.931357 -63.273062 
+L 299.629271 -63.057524 
+L 301.327186 -62.842707 
+L 303.025101 -62.628606 
+L 304.723015 -62.415212 
+L 306.42093 -62.20252 
+L 308.118844 -61.990521 
+L 309.816759 -61.779209 
+L 311.514673 -61.568578 
+L 313.212588 -61.358621 
+L 314.910503 -61.149331 
+L 316.608417 -60.940703 
+L 318.306332 -60.73273 
+L 320.004246 -60.525406 
+L 321.702161 -60.318724 
+L 323.400075 -60.11268 
+L 325.09799 -59.907266 
+L 326.795905 -59.702478 
+L 328.493819 -59.49831 
+L 330.191734 -59.294755 
+L 331.889648 -59.09181 
+L 333.587563 -58.889467 
+L 335.285477 -58.687722 
+L 336.983392 -58.486569 
+L 338.681307 -58.286004 
+L 340.379221 -58.086021 
+L 342.077136 -57.886615 
+L 343.77505 -57.687782 
+L 345.472965 -57.489515 
+L 347.170879 -57.291811 
+L 348.868794 -57.094665 
+L 350.566709 -56.898072 
+L 352.264623 -56.702027 
+L 353.962538 -56.506526 
+L 355.660452 -56.311565 
+L 357.358367 -56.117138 
+L 359.056281 -55.923241 
+L 360.754196 -55.729871 
+L 362.452111 -55.537023 
+L 364.150025 -55.344693 
+L 365.84794 -55.152876 
+L 367.545854 -54.961568 
+L 369.243769 -54.770766 
+L 370.941683 -54.580466 
+L 372.639598 -54.390663 
+L 374.337513 -54.201353 
+L 376.035427 -54.012534 
+L 377.733342 -53.8242 
+L 379.431256 -53.636349 
+L 381.129171 -53.448976 
+L 382.827085 -53.262079 
+L 384.525 -53.075652 
+L 384.525 -201.284348 
+L 384.525 -201.284348 
+L 382.827085 -201.097921 
+L 381.129171 -200.911024 
+L 379.431256 -200.723651 
+L 377.733342 -200.5358 
+L 376.035427 -200.347466 
+L 374.337513 -200.158647 
+L 372.639598 -199.969337 
+L 370.941683 -199.779534 
+L 369.243769 -199.589234 
+L 367.545854 -199.398432 
+L 365.84794 -199.207124 
+L 364.150025 -199.015307 
+L 362.452111 -198.822977 
+L 360.754196 -198.630129 
+L 359.056281 -198.436759 
+L 357.358367 -198.242862 
+L 355.660452 -198.048435 
+L 353.962538 -197.853474 
+L 352.264623 -197.657973 
+L 350.566709 -197.461928 
+L 348.868794 -197.265335 
+L 347.170879 -197.068189 
+L 345.472965 -196.870485 
+L 343.77505 -196.672218 
+L 342.077136 -196.473385 
+L 340.379221 -196.273979 
+L 338.681307 -196.073996 
+L 336.983392 -195.873431 
+L 335.285477 -195.672278 
+L 333.587563 -195.470533 
+L 331.889648 -195.26819 
+L 330.191734 -195.065245 
+L 328.493819 -194.86169 
+L 326.795905 -194.657522 
+L 325.09799 -194.452734 
+L 323.400075 -194.24732 
+L 321.702161 -194.041276 
+L 320.004246 -193.834594 
+L 318.306332 -193.62727 
+L 316.608417 -193.419297 
+L 314.910503 -193.210669 
+L 313.212588 -193.001379 
+L 311.514673 -192.791422 
+L 309.816759 -192.580791 
+L 308.118844 -192.369479 
+L 306.42093 -192.15748 
+L 304.723015 -191.944788 
+L 303.025101 -191.731394 
+L 301.327186 -191.517293 
+L 299.629271 -191.302476 
+L 297.931357 -191.086938 
+L 296.233442 -190.87067 
+L 294.535528 -190.653666 
+L 292.837613 -190.435916 
+L 291.139698 -190.217415 
+L 289.441784 -189.998154 
+L 287.743869 -189.778125 
+L 286.045955 -189.557319 
+L 284.34804 -189.33573 
+L 282.650126 -189.113347 
+L 280.952211 -188.890163 
+L 279.254296 -188.666169 
+L 277.556382 -188.441356 
+L 275.858467 -188.215715 
+L 274.160553 -187.989236 
+L 272.462638 -187.761911 
+L 270.764724 -187.53373 
+L 269.066809 -187.304683 
+L 267.368894 -187.07476 
+L 265.67098 -186.843951 
+L 263.973065 -186.612245 
+L 262.275151 -186.379633 
+L 260.577236 -186.146103 
+L 258.879322 -185.911644 
+L 257.181407 -185.676246 
+L 255.483492 -185.439896 
+L 253.785578 -185.202584 
+L 252.087663 -184.964297 
+L 250.389749 -184.725024 
+L 248.691834 -184.484751 
+L 246.99392 -184.243467 
+L 245.296005 -184.001158 
+L 243.59809 -183.757812 
+L 241.900176 -183.513414 
+L 240.202261 -183.267951 
+L 238.504347 -183.02141 
+L 236.806432 -182.773775 
+L 235.108518 -182.525032 
+L 233.410603 -182.275166 
+L 231.712688 -182.024161 
+L 230.014774 -181.772003 
+L 228.316859 -181.518674 
+L 226.618945 -181.264159 
+L 224.92103 -181.008441 
+L 223.223116 -180.751502 
+L 221.525201 -180.493324 
+L 219.827286 -180.233891 
+L 218.129372 -179.973182 
+L 216.431457 -179.711179 
+L 214.733543 -179.447864 
+L 213.035628 -179.183214 
+L 211.337714 -178.917212 
+L 209.639799 -178.649834 
+L 207.941884 -178.38106 
+L 206.24397 -178.110868 
+L 204.546055 -177.839235 
+L 202.848141 -177.566137 
+L 201.150226 -177.291551 
+L 199.452312 -177.015453 
+L 197.754397 -176.737816 
+L 196.056482 -176.458614 
+L 194.358568 -176.177822 
+L 192.660653 -175.895412 
+L 190.962739 -175.611354 
+L 189.264824 -175.325621 
+L 187.56691 -175.038182 
+L 185.868995 -174.749006 
+L 184.17108 -174.458061 
+L 182.473166 -174.165315 
+L 180.775251 -173.870734 
+L 179.077337 -173.574281 
+L 177.379422 -173.275923 
+L 175.681508 -172.97562 
+L 173.983593 -172.673336 
+L 172.285678 -172.369029 
+L 170.587764 -172.062659 
+L 168.889849 -171.754184 
+L 167.191935 -171.443559 
+L 165.49402 -171.130738 
+L 163.796106 -170.815675 
+L 162.098191 -170.49832 
+L 160.400276 -170.178623 
+L 158.702362 -169.856532 
+L 157.004447 -169.531991 
+L 155.306533 -169.204944 
+L 153.608618 -168.875331 
+L 151.910704 -168.543092 
+L 150.212789 -168.208163 
+L 148.514874 -167.870477 
+L 146.81696 -167.529965 
+L 145.119045 -167.186554 
+L 143.421131 -166.840171 
+L 141.723216 -166.490735 
+L 140.025302 -166.138165 
+L 138.327387 -165.782376 
+L 136.629472 -165.423276 
+L 134.931558 -165.060772 
+L 133.233643 -164.694766 
+L 131.535729 -164.325153 
+L 129.837814 -163.951826 
+L 128.139899 -163.574669 
+L 126.441985 -163.193562 
+L 124.74407 -162.808379 
+L 123.046156 -162.418986 
+L 121.348241 -162.025242 
+L 119.650327 -161.626998 
+L 117.952412 -161.224095 
+L 116.254497 -160.816367 
+L 114.556583 -160.403635 
+L 112.858668 -159.985711 
+L 111.160754 -159.562394 
+L 109.462839 -159.133469 
+L 107.764925 -158.698708 
+L 106.06701 -158.257865 
+L 104.369095 -157.810678 
+L 102.671181 -157.356865 
+L 100.973266 -156.896123 
+L 99.275352 -156.428123 
+L 97.577437 -155.952512 
+L 95.879523 -155.468906 
+L 94.181608 -154.976887 
+L 92.483693 -154.476002 
+L 90.785779 -153.965751 
+L 89.087864 -153.44559 
+L 87.38995 -152.914917 
+L 85.692035 -152.373069 
+L 83.994121 -151.819307 
+L 82.296206 -151.252811 
+L 80.598291 -150.672658 
+L 78.900377 -150.07781 
+L 77.202462 -149.467092 
+L 75.504548 -148.83916 
+L 73.806633 -148.192472 
+L 72.108719 -147.525238 
+L 70.410804 -146.835368 
+L 68.712889 -146.120386 
+L 67.014975 -145.377334 
+L 65.31706 -144.602621 
+L 63.619146 -143.791818 
+L 61.921231 -142.939354 
+L 60.223317 -142.038061 
+L 58.525402 -141.078444 
+L 56.827487 -140.047459 
+L 55.129573 -138.926329 
+L 53.431658 -137.686236 
+L 51.733744 -136.278667 
+L 50.035829 -134.609031 
+L 48.337915 -132.433118 
+L 46.64 -127.18 
+z
+" style="stroke: #795c99; stroke-opacity: 0.13"/>
+    </defs>
+    <g clip-path="url(#v23_8_pb07f49f574)">
+     <use xlink:href="#v23_8_m8684c1e431" x="0" y="223.2" style="fill: #795c99; fill-opacity: 0.13; stroke: #795c99; stroke-opacity: 0.13"/>
+    </g>
+   </g>
+   <g id="v23_8_FillBetweenPolyCollection_2">
+    <defs>
+     <path id="v23_8_m876318c786" d="M 215.5825 -179.579687 
+L 215.5825 -74.780313 
+L 236.700312 -71.601739 
+L 236.700312 -182.758261 
+L 236.700312 -182.758261 
+L 215.5825 -179.579687 
+z
+" style="stroke: #43846e; stroke-opacity: 0.55"/>
+    </defs>
+    <g clip-path="url(#v23_8_pb07f49f574)">
+     <use xlink:href="#v23_8_m876318c786" x="0" y="223.2" style="fill: #43846e; fill-opacity: 0.55; stroke: #43846e; stroke-opacity: 0.55"/>
+    </g>
+   </g>
+   <g id="v23_8_matplotlib.axis_1">
+    <g id="v23_8_xtick_1">
+     <g id="v23_8_line2d_1">
+      <path d="M 46.64 181.24 
+L 46.64 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_2">
+      <defs>
+       <path id="v23_8_mc917ec9b55" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="46.64" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="46.64" y="195.838437" transform="rotate(-0 46.64 195.838437)">0.0</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_2">
+     <g id="v23_8_line2d_3">
+      <path d="M 88.875625 181.24 
+L 88.875625 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_4">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="88.875625" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="88.875625" y="195.838437" transform="rotate(-0 88.875625 195.838437)">0.5</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_3">
+     <g id="v23_8_line2d_5">
+      <path d="M 131.11125 181.24 
+L 131.11125 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_6">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="131.11125" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="131.11125" y="195.838437" transform="rotate(-0 131.11125 195.838437)">1.0</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_4">
+     <g id="v23_8_line2d_7">
+      <path d="M 173.346875 181.24 
+L 173.346875 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_8">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="173.346875" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="173.346875" y="195.838437" transform="rotate(-0 173.346875 195.838437)">1.5</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_5">
+     <g id="v23_8_line2d_9">
+      <path d="M 215.5825 181.24 
+L 215.5825 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_10">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="215.5825" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="215.5825" y="195.838437" transform="rotate(-0 215.5825 195.838437)">2.0</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_6">
+     <g id="v23_8_line2d_11">
+      <path d="M 257.818125 181.24 
+L 257.818125 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_12">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="257.818125" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="257.818125" y="195.838437" transform="rotate(-0 257.818125 195.838437)">2.5</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_7">
+     <g id="v23_8_line2d_13">
+      <path d="M 300.05375 181.24 
+L 300.05375 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_14">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="300.05375" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="300.05375" y="195.838437" transform="rotate(-0 300.05375 195.838437)">3.0</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_8">
+     <g id="v23_8_line2d_15">
+      <path d="M 342.289375 181.24 
+L 342.289375 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_16">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="342.289375" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="342.289375" y="195.838437" transform="rotate(-0 342.289375 195.838437)">3.5</text>
+     </g>
+    </g>
+    <g id="v23_8_xtick_9">
+     <g id="v23_8_line2d_17">
+      <path d="M 384.525 181.24 
+L 384.525 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_18">
+      <g>
+       <use xlink:href="#v23_8_mc917ec9b55" x="384.525" y="181.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="384.525" y="195.838437" transform="rotate(-0 384.525 195.838437)">4.0</text>
+     </g>
+    </g>
+    <g id="v23_8_text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #493d51" x="215.5825" y="209.516562" transform="rotate(-0 215.5825 209.516562)">x</text>
+    </g>
+   </g>
+   <g id="v23_8_matplotlib.axis_2">
+    <g id="v23_8_ytick_1">
+     <g id="v23_8_line2d_19">
+      <path d="M 46.64 170.124348 
+L 384.525 170.124348 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_20">
+      <defs>
+       <path id="v23_8_m6c1a2ae012" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#v23_8_m6c1a2ae012" x="46.64" y="170.124348" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.64" y="173.923567" transform="rotate(-0 39.64 173.923567)">−2</text>
+     </g>
+    </g>
+    <g id="v23_8_ytick_2">
+     <g id="v23_8_line2d_21">
+      <path d="M 46.64 133.072174 
+L 384.525 133.072174 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_22">
+      <g>
+       <use xlink:href="#v23_8_m6c1a2ae012" x="46.64" y="133.072174" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.64" y="136.871393" transform="rotate(-0 39.64 136.871393)">−1</text>
+     </g>
+    </g>
+    <g id="v23_8_ytick_3">
+     <g id="v23_8_line2d_23">
+      <path d="M 46.64 96.02 
+L 384.525 96.02 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_24">
+      <g>
+       <use xlink:href="#v23_8_m6c1a2ae012" x="46.64" y="96.02" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.64" y="99.819219" transform="rotate(-0 39.64 99.819219)">0</text>
+     </g>
+    </g>
+    <g id="v23_8_ytick_4">
+     <g id="v23_8_line2d_25">
+      <path d="M 46.64 58.967826 
+L 384.525 58.967826 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_26">
+      <g>
+       <use xlink:href="#v23_8_m6c1a2ae012" x="46.64" y="58.967826" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.64" y="62.767045" transform="rotate(-0 39.64 62.767045)">1</text>
+     </g>
+    </g>
+    <g id="v23_8_ytick_5">
+     <g id="v23_8_line2d_27">
+      <path d="M 46.64 21.915652 
+L 384.525 21.915652 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="v23_8_line2d_28">
+      <g>
+       <use xlink:href="#v23_8_m6c1a2ae012" x="46.64" y="21.915652" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="v23_8_text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.64" y="25.714871" transform="rotate(-0 39.64 25.714871)">2</text>
+     </g>
+    </g>
+    <g id="v23_8_text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #493d51" x="18.818125" y="96.02" transform="rotate(-90 18.818125 96.02)">y</text>
+    </g>
+   </g>
+   <g id="v23_8_line2d_29">
+    <path d="M 46.64 96.02 
+L 384.525 96.02 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #777777; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_line2d_30">
+    <path d="M 46.64 181.24 
+L 46.64 10.8 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #777777; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_line2d_31">
+    <path d="M 46.64 96.02 
+L 48.337915 90.766882 
+L 50.035829 88.590969 
+L 51.733744 86.921333 
+L 53.431658 85.513764 
+L 56.827487 83.152541 
+L 60.223317 81.161939 
+L 63.619146 79.408182 
+L 68.712889 77.079614 
+L 73.806633 75.007528 
+L 80.598291 72.527342 
+L 87.38995 70.285083 
+L 95.879523 67.731094 
+L 106.06701 64.942135 
+L 116.254497 62.383633 
+L 128.139899 59.625331 
+L 141.723216 56.709265 
+L 157.004447 53.668009 
+L 173.983593 50.526664 
+L 192.660653 47.304588 
+L 213.035628 44.016786 
+L 235.108518 40.674968 
+L 260.577236 37.053897 
+L 287.743869 33.421875 
+L 318.306332 29.57273 
+L 350.566709 25.738072 
+L 384.525 21.915652 
+L 384.525 21.915652 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #795c99; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_line2d_32">
+    <path d="M 46.64 96.02 
+L 48.337915 101.273118 
+L 50.035829 103.449031 
+L 51.733744 105.118667 
+L 53.431658 106.526236 
+L 56.827487 108.887459 
+L 60.223317 110.878061 
+L 63.619146 112.631818 
+L 68.712889 114.960386 
+L 73.806633 117.032472 
+L 80.598291 119.512658 
+L 87.38995 121.754917 
+L 95.879523 124.308906 
+L 106.06701 127.097865 
+L 116.254497 129.656367 
+L 128.139899 132.414669 
+L 141.723216 135.330735 
+L 157.004447 138.371991 
+L 173.983593 141.513336 
+L 192.660653 144.735412 
+L 213.035628 148.023214 
+L 235.108518 151.365032 
+L 260.577236 154.986103 
+L 287.743869 158.618125 
+L 318.306332 162.46727 
+L 350.566709 166.301928 
+L 384.525 170.124348 
+L 384.525 170.124348 
+" clip-path="url(#v23_8_pb07f49f574)" style="fill: none; stroke: #795c99; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_patch_3">
+    <path d="M 46.64 181.24 
+L 46.64 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_patch_4">
+    <path d="M 46.64 181.24 
+L 384.525 181.24 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="v23_8_patch_5">
+    <path d="M 258.084271 30.319635 
+Q 237.784124 36.923987 218.547161 43.182448 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 222.969671 43.846831 
+L 218.547161 43.182448 
+L 221.732173 40.04307 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="v23_8_text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #493d51" x="257.818125" y="25.62087" transform="rotate(-0 257.818125 25.62087)">radius √x</text>
+   </g>
+   <g id="v23_8_text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #493d51" x="219.806062" y="166.41913" transform="rotate(-0 219.806062 166.41913)">Δx</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="v23_8_pb07f49f574">
+   <rect x="46.64" y="10.8" width="337.885" height="170.44"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Side view of the solid formed by rotating y = √x about the x-axis. A thin disc has area πx and thickness Δx.</figcaption></figure></div><div class="y12-worked-example"><h4>Worked Example 1</h4><p>Rotate y=x from x=0 to 3 around the x-axis. Find the volume.</p><div class="answer"><p><strong>Why this method works:</strong> A thin slice perpendicular to the axis of rotation forms a disc. Its area is π times the radius squared; integrate those areas along the axis.</p><p><strong>Step 1:</strong> Radius=x.</p><p><strong>Step 2:</strong> V=π∫₀³ x² dx.</p><p><strong>Step 3:</strong> V=π[x³/3]₀³.</p><p><strong>Step 4:</strong> V=9π cubic units.</p></div><div class="answer"><h4>Worked Example 2</h4><p>Rotate the region under y=2x, 0≤x≤2, about the x-axis. Find the volume.</p><p><strong>Step 1:</strong> Each disc has radius 2x and area 4πx².</p><p><strong>Step 2:</strong> Integrate: V=4π∫₀²x² dx.</p><p><strong>Step 3:</strong> V=4π[ x³/3 ]₀²=32π/3 cubic units.</p><p><strong>Common mistake:</strong> Square the radius, not the entire integral.</p></div></div><div class="try-card"><h4>Now You Try</h4><p>Rotate the region under y=3x from 0 to 2 around the x-axis.</p><details><summary>Show solution</summary><p class="vr-method"><strong>Approach:</strong> A slice perpendicular to the axis is a disc; square its radius, multiply by π and integrate over the interval.</p><p>V=π∫₀² 9x² dx=24π cubic units.</p></details></div><div class="try-card"><h4>Extension challenge</h4><p>Rotate the region under y=√(4−x²), 0≤x≤2, about the x-axis. Find the volume.</p><details><summary>Show worked solution</summary><p class="vr-method"><strong>Approach:</strong> A slice perpendicular to the axis is a disc; square its radius, multiply by π and integrate over the interval.</p><p>Disc radius is √(4−x²), so area is π(4−x²).</p><p>V=π∫₀²(4−x²) dx=π[4x−x³/3]₀².</p><p>V=π(8−8/3)=16π/3 cubic units. This is a hemisphere of radius 2.</p></details></div><label><span id="classroom-data-i-8" class="classroom-lesson-anchor"></span><input class="ext-complete" data-i="8" type="checkbox"/> Mark mini-lesson complete</label></div></details><p class="vm-ext1-completion-error" role="status" hidden></p></section><nav class="vm-lesson-directions" aria-label="Lesson navigation"><a data-vm-ext1-route href="maths-extension-1/year-12/further-applications-of-calculus/solving-a-logistic-equation.html" class="vm-notes-button" >← Solving a logistic equation</a><a data-vm-ext1-route href="maths-extension-1/year-12/further-applications-of-calculus/volumes-around-the-y-axis.html" class="vm-notes-button vm-notes-next" >Next: Volumes around the y-axis →</a></nav><details class="vm-senior-related" id="related-lessons"><summary>Related lessons</summary><ul><li><a href="year10-core/vol_lesson-6.html"><span class="vm-related-course">Year 10 · Volume</span><span class="vm-related-title">Cylinders</span></a></li><li><a href="maths-advanced/year-12/integral-calculus/fundamental-theorem-of-calculus.html"><span class="vm-related-course">Year 12 Advanced</span><span class="vm-related-title">Fundamental Theorem of Calculus</span></a></li><li><a href="maths-advanced/year-12/integral-calculus/signed-and-total-area.html"><span class="vm-related-course">Year 12 Advanced</span><span class="vm-related-title">Signed and total area</span></a></li><li><a data-vm-ext1-route href="maths-extension-1/year-12/further-applications-of-calculus/volumes-around-the-y-axis.html"><span class="vm-related-course">Year 12 Extension 1</span><span class="vm-related-title">Volumes around the y-axis</span></a></li><li><a data-vm-ext1-route href="maths-extension-1/year-12/further-applications-of-calculus/washers-and-hollow-solids.html"><span class="vm-related-course">Year 12 Extension 1</span><span class="vm-related-title">Washers and hollow solids</span></a></li></ul></details><footer class="vm-notes-footer">Viorosa Maths · Confidence that grows.</footer></main><script defer src="nsw-extension1-notes-navigation.js"></script><script defer src="nsw-extension1-notes-completion.js"></script><script type="module" src="classroom/nsw-extension1-notes-progress.js"></script></body></html>

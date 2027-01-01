@@ -1,0 +1,12 @@
+/* Related lesson navigation — scoped to individual senior notes only. */
+.vm-senior-related{box-sizing:border-box;margin:24px 0 20px;padding:0;border:1px solid #eadbd3;border-radius:15px;background:#f9eff2;color:#50404b;max-width:100%;overflow:hidden}
+.vm-senior-related>summary{box-sizing:border-box;cursor:pointer;padding:14px 17px;color:#78475b;font-weight:700;line-height:1.4;white-space:normal;list-style:revert}
+.vm-senior-related>summary:focus-visible,.vm-senior-related a:focus-visible{outline:2px solid #87465a;outline-offset:-3px}
+.vm-senior-related>ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0 13px 14px}
+.vm-senior-related:not([open])>ul{display:none}
+.vm-senior-related li{margin:0;padding:0;min-width:0}
+.vm-senior-related a{box-sizing:border-box;display:flex;flex-direction:column;gap:2px;min-height:44px;height:100%;border:1px solid #e0d3dd;border-radius:9px;padding:10px 12px;background:#f0e6f5;color:#574569;text-decoration:none;overflow-wrap:anywhere}
+.vm-senior-related a:hover .vm-related-title{text-decoration:underline;text-underline-offset:2px}
+.vm-related-course{font-size:.83rem;font-weight:600;color:#6c5965}
+.vm-related-title{font-size:.98rem;font-weight:650;line-height:1.4}
+@media(max-width:600px){.vm-senior-related>ul{grid-template-columns:1fr}.vm-senior-related>summary{padding:14px}.vm-senior-related>ul{padding:0 9px 10px}}

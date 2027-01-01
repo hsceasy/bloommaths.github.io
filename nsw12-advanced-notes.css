@@ -1,0 +1,33 @@
+/* Scoped to NSW Year 12 standalone lessons and their existing topic links. */
+.vm-notes-lesson-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.vm-notes-lesson-link:hover{color:#87465a}
+.vm-notes-directory a{font-weight:650;color:#87465a}
+.vm-standalone-note{margin:0!important;background:#fffcf7!important;color:#50404b;font-family:Arial,sans-serif;line-height:1.55}
+.vm-standalone-note *{box-sizing:border-box}
+.vm-standalone-note .wrap{max-width:1020px;margin:auto;padding:24px;background:transparent!important}
+.vm-standalone-note .vm-notes-hero{background:linear-gradient(110deg,#fce8ed,#f0e6f5,#e9eee3)!important;border:1px solid #eadbd3;border-radius:24px;padding:25px;margin:15px 0 20px}
+.vm-standalone-note .vm-notes-hero h1{font-family:Georgia,serif;color:#50404b;margin:0;line-height:1.25;font-size:clamp(1.7rem,4vw,2.5rem)}
+.vm-standalone-note .vm-notes-hero p{margin:6px 0}
+.vm-standalone-note .eyebrow{font-size:.86rem;color:#776b72;font-weight:650}
+.vm-notes-breadcrumb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem}
+.vm-notes-breadcrumb a,.vm-index-topic-nav a,.vm-index-lessons a{color:#87465a;text-decoration:underline;text-underline-offset:3px}
+.vm-note-actions,.vm-lesson-directions{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:16px 0}
+.vm-lesson-directions{justify-content:space-between}
+.vm-notes-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d7c9dd;border-radius:12px;padding:9px 13px;background:#f0e6f5;color:#574569;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+.vm-notes-next{background:#a64e65;color:white;border-color:#a64e65}
+.vm-notes-button:hover{filter:brightness(.96)}
+.vm-standalone-note #p0{display:block!important;background:transparent!important;border:0;padding:0;margin:16px 0}
+.vm-standalone-note #p0>details{margin:12px 0}
+.vm-standalone-note #p0 img{max-width:100%;height:auto}
+.vm-standalone-note #p0 svg{max-width:100%}
+.vm-standalone-note .vm-lesson-flower{width:25px!important;height:29px!important}
+.vm-standalone-note .vm-lesson-flower[hidden]{display:none!important}
+.vm-standalone-note .vm-notes-footer{font-size:.88rem;color:#776b72;text-align:center;margin:28px 0}
+.vm-notes-index .vm-index-topic{margin:18px 0;border:1px solid #eadbd3;border-radius:18px;background:#f9eff2;padding:19px}
+.vm-index-topic h2{font-family:Georgia,serif;color:#50404b;margin:0 0 8px}
+.vm-index-topic-nav ul{display:flex;flex-wrap:wrap;list-style:none;gap:9px 16px;padding:0;margin:10px 0}
+.vm-index-topic-nav a{display:inline-block;padding:5px 2px;font-weight:650}
+.vm-index-lessons{columns:2;column-gap:35px;padding-left:25px}
+.vm-index-lessons li{break-inside:avoid;padding:5px 0}
+.vm-standalone-note a:focus-visible,.vm-notes-lesson-link:focus-visible{outline:2px solid #87465a;outline-offset:3px}
+@media(max-width:640px){.vm-standalone-note .wrap{padding:12px!important}.vm-standalone-note .vm-notes-hero{padding:19px}.vm-index-lessons{columns:1}.vm-note-actions a{flex:1 1 42%}.vm-lesson-directions a{flex:1 1 100%}}
