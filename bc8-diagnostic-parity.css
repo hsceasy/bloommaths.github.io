@@ -1,0 +1,43 @@
+/* British Columbia Grade 8 only: the NSW Year 7 floral assessment standard.
+   The selectors are deliberately scoped so no other course changes. */
+body[data-province="bc"][data-page="diagnostic"]{background:#fffcf7;color:#493843}
+body[data-province="bc"][data-page="diagnostic"] main.wrap{max-width:850px;padding:26px 18px 55px}
+body[data-province="bc"][data-page="diagnostic"] h1{font-family:Georgia,serif;color:#77536d;font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.15}
+body[data-province="bc"][data-page="diagnostic"] .bc8-assessment-heading{background:#f3e5e8;border:1px solid #e9d6dc;border-radius:20px;padding:20px 16px;margin:0 0 15px}
+body[data-province="bc"][data-page="diagnostic"] .notice{background:#faf1d7;border:1px solid #eadfbe;box-shadow:none;font-size:.92rem}
+body[data-province="bc"][data-page="diagnostic"] #test{background:transparent;border:0;box-shadow:none;padding:8px 0}
+body[data-province="bc"][data-page="diagnostic"] .bc8-timer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;background:#eee7f3;border:1px solid #ded1e6;border-radius:12px;padding:10px 14px}
+.bc8-timer-toggle{display:flex;align-items:center;gap:8px;font-weight:650;font-size:.9rem;cursor:pointer}
+.bc8-timer-toggle input{width:18px;height:18px;accent-color:#875b75}
+#bc8-elapsed{font-variant-numeric:tabular-nums;font-weight:700;color:#77536d}
+#bc8-progress{margin:12px 0;height:10px;background:#e8ded5}
+#bc8-progress #progress{background:#87a581}
+body[data-province="bc"][data-page="diagnostic"] #options{display:grid;grid-template-columns:1fr;gap:16px;margin:15px 0 22px}
+body[data-province="bc"][data-page="diagnostic"] .question-card{min-width:0;margin:0;padding:20px;background:#faf6ed;border:1px solid #e4d9e8;border-radius:16px}
+body[data-province="bc"][data-page="diagnostic"] .question-card small{color:#71636b;font-weight:650}
+body[data-province="bc"][data-page="diagnostic"] .question-card h3{font-size:1.06rem;line-height:1.55;margin:8px 0 14px;overflow-wrap:anywhere}
+body[data-province="bc"][data-page="diagnostic"] .question-card .option{display:block;max-width:100%;width:100%;min-height:46px;margin:8px 0;padding:10px 14px;border:1px solid #ded4cb;border-radius:11px;background:#fffaf5;color:#493843;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+body[data-province="bc"][data-page="diagnostic"] .question-card .option.selected{background:#e2efdf!important;border:2px solid #8aa584!important;color:#344b3b!important}
+body[data-province="bc"][data-page="diagnostic"] .option:hover:not(:disabled){border-color:#987a9d}
+body[data-province="bc"][data-page="diagnostic"] .option:focus-visible{outline:3px solid #77536d;outline-offset:2px}
+body[data-province="bc"][data-page="diagnostic"] .option:last-child{background:#f0e8f4;color:#77536d}
+body[data-province="bc"][data-page="diagnostic"] .diagram,body[data-province="bc"][data-page="results"] .diagram{max-width:440px;margin:12px auto;overflow-x:auto}
+body[data-province="bc"][data-page="diagnostic"] .diagram svg,body[data-province="bc"][data-page="results"] .diagram svg{display:block;width:100%;height:auto;max-height:340px}
+body[data-province="bc"][data-page="diagnostic"] #prev{background:#eae2f3;color:#77536d}
+body[data-province="bc"][data-page="diagnostic"] #next{background:#875b75;color:#fff}
+body[data-province="bc"][data-page="diagnostic"] #count:focus{outline:2px solid #77536d;outline-offset:3px}
+body[data-province="bc"][data-page="results"]{background:#fff9f4;color:#493843}
+body[data-province="bc"][data-page="results"] .stats{gap:10px}
+body[data-province="bc"][data-page="results"] .bc8-quick-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 28px}
+body[data-province="bc"][data-page="results"] .bc8-review-button{background:#eae2f3;color:#493843;font-weight:650}
+body[data-province="bc"][data-page="results"] .skill .revision-actions a{background:#e8def1;border-color:#d8c9df}
+body[data-province="bc"][data-page="results"] .skill .revision-actions a.practice{background:#f8edce;border-color:#e6d6a5}
+body[data-province="bc"][data-page="results"] .bc8-review{scroll-margin-top:14px;margin-top:18px}
+body[data-province="bc"][data-page="results"] .bc8-review>summary{font-family:Georgia,serif;color:#77536d;font-size:1.35rem;font-weight:700}
+body[data-province="bc"][data-page="results"] .bc8-review details{background:#fbf6f1;border-radius:9px;margin:9px 0;border:1px solid #e5d8e1}
+body[data-province="bc"][data-page="results"] .correct{color:#43704a!important;font-weight:700}
+body[data-province="bc"][data-page="results"] .incorrect{color:#a52f3b!important;font-weight:700}
+body[data-province="bc"][data-page="results"] .bc8-correct-answer{font-weight:650}
+body[data-province="bc"][data-page="results"] .bc8-worked-solution{background:#eae2f3;padding:10px 12px;border-radius:9px;overflow-wrap:anywhere}
+@media(max-width:600px){body[data-province="bc"][data-page="diagnostic"] main.wrap{padding:18px 12px 40px}body[data-province="bc"][data-page="diagnostic"] .question-card{padding:14px}body[data-province="bc"][data-page="diagnostic"] .bc8-timer-row{padding:10px}body[data-province="bc"][data-page="diagnostic"] #test>.row:last-child>button{flex:1}body[data-province="bc"][data-page="results"] .bc8-quick-actions>a{flex:1;text-align:center}}
+@media print{body[data-province="bc"][data-page="results"] .bc8-quick-actions{display:none!important}body[data-province="bc"][data-page="results"] .bc8-review{break-inside:auto}}
