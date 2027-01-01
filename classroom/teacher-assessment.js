@@ -1,7 +1,8 @@
+import {classroomContext} from './co-teacher-workspace.js?v=20270101-cofull1';
 import {classroomConfig} from '../classroom-supabase.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import {mathElement,visualElement} from './assessment-format.js?v=20261228-advanced-final1';
-const db=createClient(classroomConfig().url,classroomConfig().key);
+let db=createClient(classroomConfig().url,classroomConfig().key);
 const $=id=>document.getElementById(id), params=new URLSearchParams(location.search), classId=params.get('class'), assessmentId=params.get('assessment');
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 const check=r=>{if(r.error)throw r.error;return r.data;};
@@ -13,7 +14,7 @@ try{
  if(!uuid.test(classId||'')||!uuid.test(assessmentId||''))throw Error('Invalid assessment');
  const user=check(await db.auth.getUser()).user;if(!user||user.is_anonymous)throw Error('Teacher session required');
  const teacher=check(await db.from('teachers').select('is_approved').eq('id',user.id).single());if(!teacher.is_approved)throw Error('Approval required');
- const classroom=check(await db.from('classes').select('id,class_name,curriculum,grade').eq('id',classId).eq('teacher_id',user.id).single());
+ const ctx=await classroomContext(db,user.id,classId);const classroom=ctx.classroom;db=ctx.client;
  $('back').href='dashboard.html?'+new URLSearchParams({class:classroom.id})+'#assessment-builder';
  const a=check(await db.from('assigned_assessments').select('id,title,is_published,due_date,time_limit_minutes').eq('id',assessmentId).eq('class_id',classroom.id).single());
  const qs=check(await db.from('assessment_questions').select('question_number,question_data,correct_answer,worked_solution').eq('assessment_id',a.id).order('question_number'));

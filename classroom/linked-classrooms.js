@@ -53,7 +53,7 @@ async function render(){const my=++epoch;app.replaceChildren();renderInvites(app
 async function renderClasses(root,my){const n=panel('My classes');root.append(n);
 const cards=grid();n.append(cards);for(const c of state.classes){
  const card=panel(c.name);card.append(p(meta(c)),p((c.owner?'Owner':'Co-teacher')+(c.active?'':' · Archived'),'collab-muted'));
- const r=row();r.append(button('Shared workspace',async()=>{inviteClass='';selectedClass=c.id;await render();}));if(c.owner)r.append(link('Open classroom','dashboard.html?class='+encodeURIComponent(c.id)));card.append(r);
+ const r=row();r.append(button('Shared workspace',async()=>{inviteClass='';selectedClass=c.id;await render();}));r.append(link('Open classroom','dashboard.html?class='+encodeURIComponent(c.id)));card.append(r);
  if(c.owner&&c.active)directInvite(card,r,c);
  cards.append(card);
 }if(!state.classes.length)blank(cards,'No classes yet. Create a class or accept an invitation.');
