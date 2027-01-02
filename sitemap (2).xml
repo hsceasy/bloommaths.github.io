@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.viorosamaths.com/</loc>
@@ -14,6 +14,9 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/equations_escape_extension.html</loc>
+  </url>
+  <url>
+    <loc>https://www.viorosamaths.com/free-maths-practice.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/hsc-exam-preparation.html</loc>
@@ -571,39 +574,6 @@
     <loc>https://www.viorosamaths.com/mixed_practice.html</loc>
   </url>
   <url>
-    <loc>https://www.viorosamaths.com/network-flow/conservation-of-flow.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/network-flow/directed-networks-and-capacity.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/network-flow/maximum-flow-and-minimum-cut.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/bearings.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/cosine-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/right-angled-trigonometry.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/sine-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/non-right-angled-trigonometry/triangle-area.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/normal-distribution-and-empirical-rule.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/normal-probability-and-expected-frequency.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/normal-distribution/standard-scores.html</loc>
-  </url>
-  <url>
     <loc>https://www.viorosamaths.com/nsw.html</loc>
   </url>
   <url>
@@ -680,9 +650,6 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year-11-mathematics-standard.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/year-11/earning-money/medicare-levy-and-net-pay.html</loc>
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year-12-mathematics-standard-2.html</loc>
@@ -1043,8 +1010,5 @@
   </url>
   <url>
     <loc>https://www.viorosamaths.com/year9_trigonometry_hub.html</loc>
-  </url>
-  <url>
-    <loc>https://www.viorosamaths.com/free-maths-practice.html</loc>
   </url>
 </urlset>
