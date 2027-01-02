@@ -239,7 +239,7 @@ window.addEventListener('vm-diff-exam-finished',()=>{current={id:id(),type:'Exam
 function capture(){if(!current)return;current.rows=[...paper.querySelectorAll('article')].map(a=>{const r=a.querySelector('input:checked'),s=a.querySelector('.diff-self-mark select'),t=a.querySelector('textarea');return {prompt:txt(a.querySelector('.vm-ex-stem')),selected:t?t.value.trim()||'Unanswered':txt(r?.closest('label'))||'Unanswered',correct:txt(a.querySelector('input[value="0"]')?.closest('label')),solution:txt(a.querySelector('details .answer')||a.querySelector('details')),mark:t?(s&&s.value!==''?Number(s.value):null):Number(r?.value==='0'),max:t?(Number(a.dataset.marks)||2):1}});if(current.rows.length)save(current)}
 paper.addEventListener('change',e=>{if(e.target.matches('.diff-self-mark select'))capture()});$('diff-start').addEventListener('click',()=>{current=null},true);render();
 })();
-</script><script defer src="nsw12-advanced-notes-navigation.js"></script></body><style id="viorosa-cream-canvas">
+</script><script defer src="nsw12-advanced-notes-navigation.js"></script><script defer src="nsw-senior-diagnostic-navigation.js" data-diagnostic="year12_advanced_differential-calculus_diagnostic.html"></script></body><style id="viorosa-cream-canvas">
 /* Viorosa: cream canvas, pastel active learning sections */
 html body{background:#fffcf7!important;background-image:none!important}
 body .hero,body .ca30-hero{background:#fffcf7!important;background-image:none!important}
